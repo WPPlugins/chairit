@@ -1,0 +1,1861 @@
+/* ChairIt - blok Afspraak maken. Neemt lettertype en tekstkleur van het thema over; accentkleur instelbaar. */
+.chairit-booking {
+	--chairit-accent: #1f2937;
+	--chairit-on-accent: #fff;
+	--chairit-line: rgba(127, 127, 127, 0.22);
+	--chairit-soft: rgba(127, 127, 127, 0.07);
+	--chairit-radius: 14px;
+	position: relative;
+	min-height: 120px;
+}
+
+.chairit-booking *,
+.chairit-booking *::before,
+.chairit-booking *::after {
+	box-sizing: border-box;
+}
+
+.chairit-booking button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+.chairit-booking button:disabled {
+	cursor: default;
+}
+
+/* Thema's (zoals Kadence) geven knoppen bij hover en focus een eigen tekst- en achtergrondkleur; neem dat niet over. */
+.chairit-booking :is(
+	.chairit-booking__service,
+	.chairit-booking__day:not([aria-pressed="true"]),
+	.chairit-booking__card,
+	.chairit-booking__arrow,
+	.chairit-booking__back,
+	.chairit-booking__link,
+	.chairit-booking__progress-item,
+	.chairit-booking__close,
+	.chairit-booking__pill:not([aria-pressed="true"]),
+	.chairit-booking__button.is-secondary,
+	.chairit-booking__tabs button:not([aria-selected="true"])
+):is(:hover, :focus, :active) {
+	color: inherit;
+}
+
+.chairit-booking :is(
+	.chairit-booking__day:not([aria-pressed="true"]),
+	.chairit-booking__card,
+	.chairit-booking__arrow,
+	.chairit-booking__back,
+	.chairit-booking__link,
+	.chairit-booking__progress-item,
+	.chairit-booking__pill:not([aria-pressed="true"]),
+	.chairit-booking__button.is-secondary,
+	.chairit-booking__tabs button:not([aria-selected="true"])
+):is(:hover, :focus, :active) {
+	background-color: transparent;
+}
+
+.chairit-booking :focus-visible {
+	outline: 2px solid var(--chairit-accent);
+	outline-offset: 2px;
+}
+
+.chairit-booking .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Laden (voordat het script start) */
+.chairit-booking__loading {
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+	padding: 48px 0;
+}
+
+.chairit-booking__loading span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.25;
+	animation: chairit-pulse 1s infinite ease-in-out;
+}
+
+.chairit-booking__loading span:nth-child(2) {
+	animation-delay: 0.15s;
+}
+
+.chairit-booking__loading span:nth-child(3) {
+	animation-delay: 0.3s;
+}
+
+@keyframes chairit-pulse {
+	50% {
+		opacity: 0.8;
+		transform: translateY(-3px);
+	}
+}
+
+/* Voortgang */
+.chairit-booking__progress {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 28px;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.chairit-booking__progress li {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding-top: 10px;
+	border-top: 3px solid var(--chairit-line);
+	transition: border-color 0.3s ease;
+}
+
+.chairit-booking__progress li.is-done,
+.chairit-booking__progress li.is-current {
+	border-top-color: var(--chairit-accent);
+}
+
+.chairit-booking__progress-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	background: none;
+	border: 0;
+	text-align: left;
+}
+
+.chairit-booking__progress-dot {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	font-size: 11px;
+	font-weight: 600;
+	border: 1px solid var(--chairit-line);
+}
+
+.chairit-booking__progress li.is-current .chairit-booking__progress-dot,
+.chairit-booking__progress li.is-done .chairit-booking__progress-dot {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__progress-label {
+	overflow: hidden;
+	font-size: 0.85em;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	opacity: 0.6;
+}
+
+.chairit-booking__progress li.is-current .chairit-booking__progress-label {
+	font-weight: 600;
+	opacity: 1;
+}
+
+.chairit-booking__progress button:hover .chairit-booking__progress-label {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+/* Indeling: stap + samenvatting */
+.chairit-booking__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 32px;
+	align-items: start;
+}
+
+.chairit-booking__layout.is-single {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 620px;
+	margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+	.chairit-booking__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.chairit-booking__summary {
+		position: static;
+		padding: 16px 18px;
+	}
+
+	.chairit-booking__progress-label {
+		display: none;
+	}
+
+}
+
+.chairit-booking__panel {
+	animation: chairit-in 0.35s ease both;
+}
+
+@keyframes chairit-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chairit-booking__panel,
+	.chairit-booking__loading span,
+	.chairit-booking__check circle,
+	.chairit-booking__check path,
+	.chairit-booking__skeleton span {
+		animation: none !important;
+	}
+}
+
+.chairit-booking__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-bottom: 20px;
+}
+
+.chairit-booking__title {
+	flex: 1 1 100%;
+	margin: 0;
+	font-size: 1.5em;
+	line-height: 1.25;
+}
+
+.chairit-booking__title:focus {
+	outline: none;
+}
+
+.chairit-booking__back,
+.chairit-booking__link {
+	padding: 0;
+	background: none;
+	border: 0;
+	font-size: 0.875em;
+	opacity: 0.65;
+}
+
+.chairit-booking__back:hover,
+.chairit-booking__link:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+.chairit-booking__error {
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: rgba(220, 38, 38, 0.08);
+	color: #b91c1c;
+	font-size: 0.9em;
+}
+
+.chairit-booking__muted {
+	opacity: 0.65;
+}
+
+/* Kaarten (vestiging, behandelaar) */
+.chairit-booking__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.chairit-booking__card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 18px;
+	text-align: left;
+	background: transparent;
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.chairit-booking__card:hover {
+	border-color: var(--chairit-accent);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.25);
+}
+
+.chairit-booking__card[aria-pressed="true"] {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 1px var(--chairit-accent);
+}
+
+.chairit-booking__card-photo {
+	display: block;
+	width: calc(100% + 36px);
+	margin: -18px -18px 8px;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--chairit-radius) var(--chairit-radius) 0 0;
+}
+
+.chairit-booking__card-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.chairit-booking__dialog .chairit-booking__card-photo {
+	width: calc(100% + 28px);
+	margin: -14px -14px 8px;
+}
+
+.chairit-booking__card-title {
+	font-weight: 600;
+}
+
+.chairit-booking__card-text {
+	display: -webkit-box;
+	overflow: hidden;
+	font-size: 0.875em;
+	line-height: 1.45;
+	opacity: 0.65;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.chairit-booking__avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 6px;
+	border-radius: 50%;
+	background: var(--chairit-avatar, var(--chairit-accent));
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+
+.chairit-booking__avatar.has-photo {
+	overflow: hidden;
+	background: var(--chairit-soft);
+}
+
+.chairit-booking__avatar.has-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.chairit-booking__avatar.is-any {
+	background: var(--chairit-soft);
+	color: inherit;
+	font-size: 18px;
+	border: 1px dashed var(--chairit-line);
+}
+
+/* Tabbladen (doelgroep) */
+.chairit-booking__tabs {
+	display: inline-flex;
+	gap: 4px;
+	margin-bottom: 24px;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--chairit-soft);
+}
+
+.chairit-booking__tabs button {
+	padding: 8px 18px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	font-weight: 500;
+	opacity: 0.7;
+}
+
+.chairit-booking__tabs button[aria-selected="true"] {
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+	opacity: 1;
+}
+
+/* Behandelingen */
+.chairit-booking__group + .chairit-booking__group {
+	margin-top: 24px;
+}
+
+.chairit-booking__group-title {
+	margin: 0 0 8px;
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.chairit-booking__list {
+	overflow: hidden;
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+}
+
+.chairit-booking__service {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	padding: 16px 18px;
+	text-align: left;
+	background: transparent;
+	border: 0;
+	border-top: 1px solid var(--chairit-line);
+	transition: background-color 0.15s ease;
+}
+
+.chairit-booking__service:first-child {
+	border-top: 0;
+}
+
+.chairit-booking__service:hover,
+.chairit-booking__service[aria-pressed="true"] {
+	background: var(--chairit-soft);
+}
+
+.chairit-booking__service-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.chairit-booking__service-name {
+	font-weight: 600;
+}
+
+.chairit-booking__service-meta {
+	overflow: hidden;
+	font-size: 0.875em;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	opacity: 0.65;
+}
+
+.chairit-booking__service-price {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.chairit-booking__chevron {
+	font-size: 1.4em;
+	line-height: 1;
+	opacity: 0.35;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.chairit-booking__service:hover .chairit-booking__chevron {
+	opacity: 0.8;
+	transform: translateX(3px);
+}
+
+/* Meerdere behandelingen: vinkje, niet te combineren, balk met "Verder" */
+.chairit-booking__hint {
+	margin: 0 0 14px;
+	font-size: 0.875em;
+	opacity: 0.7;
+}
+
+.chairit-booking__tick {
+	position: relative;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border: 1.5px solid var(--chairit-line);
+	border-radius: 7px;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chairit-booking__service.is-selected .chairit-booking__tick {
+	background: var(--chairit-accent);
+	border-color: var(--chairit-accent);
+}
+
+.chairit-booking__service.is-selected .chairit-booking__tick::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 7px;
+	width: 5px;
+	height: 10px;
+	border: solid var(--chairit-on-accent);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.chairit-booking__service:disabled {
+	opacity: 0.45;
+}
+
+.chairit-booking__service:disabled:hover {
+	background: transparent;
+}
+
+/* Balk met "Verder" onder de behandelingen; in de pop-up vast onderaan het venster. Op de pagina zweeft een kopie onderaan het scherm zolang de balk buiten beeld is. */
+.chairit-booking.is-floating-basket {
+	position: fixed;
+	bottom: 16px;
+	left: 50%;
+	z-index: 99990;
+	width: min(720px, calc(100% - 32px));
+	min-height: 0;
+	transform: translateX(-50%);
+}
+
+.chairit-booking.is-floating-basket[hidden] {
+	display: none;
+}
+
+.chairit-booking.is-floating-basket .chairit-booking__basket {
+	margin: 0;
+}
+
+.chairit-booking__basket {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 18px;
+	padding: 14px 14px 14px 18px;
+	background: var(--chairit-surface, #fff);
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+}
+
+.chairit-booking.is-floating-basket .chairit-booking__basket,
+.chairit-booking__dialog .chairit-booking__basket {
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.chairit-booking__basket-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.chairit-booking__basket-main strong {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.chairit-booking__basket-meta {
+	font-size: 0.875em;
+	opacity: 0.7;
+}
+
+.chairit-booking__basket .chairit-booking__button {
+	flex: none;
+}
+
+.chairit-booking__dialog .chairit-booking__basket {
+	position: sticky;
+	bottom: 0;
+}
+
+.chairit-booking__summary-service.is-total {
+	margin-top: 6px;
+	padding-top: 8px;
+	border-top: 1px solid var(--chairit-line);
+	font-weight: 600;
+}
+
+/* Datum en tijd */
+.chairit-booking__week {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+.chairit-booking__arrow {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--chairit-line);
+	border-radius: 50%;
+	background: transparent;
+	font-size: 1.3em;
+	line-height: 1;
+}
+
+.chairit-booking__arrow:disabled {
+	opacity: 0.3;
+}
+
+.chairit-booking__days {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.chairit-booking__day {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	padding: 10px 2px;
+	border: 1px solid var(--chairit-line);
+	border-radius: 12px;
+	background: transparent;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chairit-booking__day:not(:disabled):hover {
+	border-color: var(--chairit-accent);
+}
+
+.chairit-booking__day:disabled {
+	opacity: 0.35;
+	border-style: dashed;
+}
+
+.chairit-booking__day[aria-pressed="true"] {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__day-name,
+.chairit-booking__day-month {
+	font-size: 0.7em;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.chairit-booking__day-number {
+	font-size: 1.25em;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.chairit-booking__slots-day {
+	margin: 0 0 12px;
+	font-weight: 600;
+}
+
+.chairit-booking__period + .chairit-booking__period {
+	margin-top: 18px;
+}
+
+.chairit-booking__period-title {
+	margin: 0 0 8px;
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.chairit-booking__slot-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 8px;
+}
+
+.chairit-booking__slot {
+	padding: 10px 4px;
+	font-size: 0.95em;
+	white-space: nowrap;
+	border: 1px solid var(--chairit-line);
+	border-radius: 10px;
+	background: transparent;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	transition: all 0.15s ease;
+}
+
+.chairit-booking__slot:hover {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__empty {
+	padding: 28px;
+	border: 1px dashed var(--chairit-line);
+	border-radius: var(--chairit-radius);
+	text-align: center;
+}
+
+.chairit-booking__empty p {
+	margin: 0 0 12px;
+	opacity: 0.75;
+}
+
+.chairit-booking__skeleton {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+	gap: 8px;
+}
+
+.chairit-booking__skeleton span {
+	height: 42px;
+	border-radius: 10px;
+	background: linear-gradient(90deg, var(--chairit-soft) 25%, rgba(127, 127, 127, 0.16) 50%, var(--chairit-soft) 75%);
+	background-size: 200% 100%;
+	animation: chairit-shimmer 1.2s infinite linear;
+}
+
+@keyframes chairit-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@media (max-width: 560px) {
+	.chairit-booking__week {
+		gap: 4px;
+	}
+
+	.chairit-booking__arrow {
+		width: 28px;
+		height: 28px;
+		font-size: 1.1em;
+	}
+
+	.chairit-booking__days {
+		gap: 3px;
+	}
+
+	.chairit-booking__day {
+		padding: 8px 0;
+		border-radius: 10px;
+	}
+
+	.chairit-booking__day-name {
+		font-size: 0.6em;
+		letter-spacing: 0;
+	}
+
+	.chairit-booking__day-number {
+		font-size: 1em;
+	}
+
+	.chairit-booking__day-month {
+		display: none;
+	}
+
+	.chairit-booking__slot-grid {
+		grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+	}
+
+	.chairit-booking__title {
+		font-size: 1.3em;
+	}
+}
+
+/* Formulier */
+.chairit-booking__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 4px 16px;
+}
+
+.chairit-booking__field:nth-child(3),
+.chairit-booking__field:nth-child(4) {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+	.chairit-booking__fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.chairit-booking__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 10px;
+}
+
+.chairit-booking__field label {
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.chairit-booking__field input,
+.chairit-booking__field textarea {
+	width: 100%;
+	padding: 12px 14px;
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--chairit-line);
+	border-radius: 10px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chairit-booking__field input:focus,
+.chairit-booking__field textarea:focus {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 3px rgba(127, 127, 127, 0.15);
+	outline: none;
+}
+
+.chairit-booking__field input[aria-invalid="true"] {
+	border-color: #dc2626;
+}
+
+.chairit-booking__help {
+	font-size: 0.8em;
+	opacity: 0.6;
+}
+
+.chairit-booking__field-error {
+	font-size: 0.8em;
+	color: #b91c1c;
+}
+
+.chairit-booking__field-error:empty {
+	display: none;
+}
+
+.chairit-booking__honeypot {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.chairit-booking__privacy {
+	margin: 8px 0 20px;
+	font-size: 0.8em;
+	opacity: 0.65;
+}
+
+/* Knoppen */
+.chairit-booking__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 20px;
+	border: 1px solid var(--chairit-accent);
+	border-radius: 999px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.chairit-booking__button:hover {
+	transform: translateY(-1px);
+}
+
+.chairit-booking__button.is-primary {
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__button.is-secondary {
+	background: transparent;
+	color: inherit;
+	border-color: var(--chairit-line);
+}
+
+.chairit-booking__button.is-danger {
+	background: #b91c1c;
+	border-color: #b91c1c;
+	color: #fff;
+}
+
+.chairit-booking__button.is-large {
+	width: 100%;
+	padding: 16px 24px;
+	font-size: 1.05em;
+}
+
+.chairit-booking__button.is-busy {
+	opacity: 0.7;
+}
+
+.chairit-booking__button.is-busy::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: chairit-spin 0.7s linear infinite;
+}
+
+@keyframes chairit-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Samenvatting */
+.chairit-booking__summary {
+	position: sticky;
+	top: 24px;
+	padding: 22px;
+	border-radius: var(--chairit-radius);
+	background: var(--chairit-soft);
+}
+
+.chairit-booking__summary-title {
+	margin: 0 0 14px;
+	font-size: 0.7em;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.chairit-booking__summary-empty {
+	margin: 0;
+	font-size: 0.9em;
+	opacity: 0.65;
+}
+
+.chairit-booking__summary-service {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--chairit-line);
+	font-weight: 600;
+}
+
+.chairit-booking__summary dl {
+	margin: 0;
+}
+
+.chairit-booking__summary-row {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--chairit-line);
+	font-size: 0.9em;
+}
+
+.chairit-booking__summary-row:last-child {
+	border-bottom: 0;
+}
+
+.chairit-booking__summary-row dt {
+	font-size: 0.8em;
+	opacity: 0.6;
+}
+
+.chairit-booking__summary-row dd {
+	margin: 2px 0 0;
+}
+
+/* Bevestiging en afspraak bekijken */
+.chairit-booking__done {
+	text-align: center;
+}
+
+.chairit-booking__check {
+	width: 76px;
+	height: 76px;
+	margin: 8px auto 20px;
+}
+
+.chairit-booking__check svg {
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--chairit-accent);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.chairit-booking__check circle {
+	stroke-dasharray: 151;
+	stroke-dashoffset: 151;
+	animation: chairit-draw 0.6s ease forwards;
+}
+
+.chairit-booking__check path {
+	stroke-width: 3.5;
+	stroke-dasharray: 40;
+	stroke-dashoffset: 40;
+	animation: chairit-draw 0.4s 0.5s ease forwards;
+}
+
+.chairit-booking__check.is-pending path {
+	display: none;
+}
+
+@keyframes chairit-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.chairit-booking__lead {
+	margin: 8px 0 24px;
+	opacity: 0.8;
+}
+
+.chairit-booking__details {
+	margin: 0 0 24px;
+	padding: 6px 20px;
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+	text-align: left;
+}
+
+.chairit-booking__details > div {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 12px;
+	padding: 12px 0;
+	border-top: 1px solid var(--chairit-line);
+}
+
+.chairit-booking__details > div:first-child {
+	border-top: 0;
+}
+
+.chairit-booking__details dt {
+	font-size: 0.875em;
+	opacity: 0.6;
+}
+
+.chairit-booking__details dd {
+	margin: 0;
+}
+
+.chairit-booking__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.chairit-booking__status {
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--chairit-soft);
+	font-size: 0.8em;
+	font-weight: 600;
+}
+
+.chairit-booking__status.is-confirmed {
+	background: rgba(22, 163, 74, 0.12);
+	color: #15803d;
+}
+
+.chairit-booking__status.is-pending,
+.chairit-booking__status.is-awaiting_payment {
+	background: rgba(234, 179, 8, 0.16);
+	color: #a16207;
+}
+
+.chairit-booking__status.is-cancelled,
+.chairit-booking__status.is-declined {
+	background: rgba(220, 38, 38, 0.1);
+	color: #b91c1c;
+}
+
+.chairit-booking__cancel {
+	margin: 0 0 20px;
+	text-align: center;
+}
+
+.chairit-booking__cancel-confirm {
+	display: none;
+}
+
+.chairit-booking__cancel.is-asking > .chairit-booking__button {
+	display: none;
+}
+
+.chairit-booking__cancel.is-asking .chairit-booking__cancel-confirm {
+	display: block;
+}
+
+/* ==== Online betalen (Pro) ==== */
+.chairit-booking__pay {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	margin: 4px 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.chairit-booking__pay legend {
+	margin: 0 0 8px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.chairit-booking__pay-option {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr);
+	gap: 10px;
+	align-items: start;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+	text-align: left;
+	cursor: pointer;
+}
+
+.chairit-booking__pay-option:has(input:checked) {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 1px var(--chairit-accent);
+}
+
+.chairit-booking__pay-option input {
+	position: static;
+	width: 18px;
+	height: 18px;
+	min-height: 0;
+	margin: 2px 0 0;
+	padding: 0;
+	opacity: 1;
+	accent-color: var(--chairit-accent);
+}
+
+.chairit-booking__pay-option span {
+	display: block;
+	line-height: 1.4;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.chairit-booking__pay-option small {
+	display: block;
+	margin-top: 2px;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.chairit-booking__pay-required,
+.chairit-booking__pay-test {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.chairit-booking__pay-test {
+	opacity: 0.7;
+}
+
+.chairit-booking__pay-note {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-radius: var(--chairit-radius);
+	background: var(--chairit-soft);
+}
+
+.chairit-booking__pay-note.is-paid,
+.chairit-booking__pay-note.is-refunded {
+	background: rgba(22, 163, 74, 0.1);
+}
+
+.chairit-booking__pay-note.is-failed {
+	background: rgba(220, 38, 38, 0.08);
+}
+
+/* ==== Vinkjes (nieuwsbrief, onthouden) ==== */
+.chairit-booking__optins {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 4px 0 12px;
+}
+
+/* Thema-onafhankelijk: vaste kolom voor het vinkje, tekst links uitgelijnd. */
+.chairit-booking__optin {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr);
+	gap: 10px;
+	align-items: start;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	font-size: 0.9em;
+	line-height: 1.4;
+	text-align: left;
+	cursor: pointer;
+}
+
+.chairit-booking__optin input {
+	position: static;
+	width: 18px;
+	height: 18px;
+	min-height: 0;
+	margin: 1px 0 0;
+	padding: 0;
+	opacity: 1;
+	accent-color: var(--chairit-accent);
+}
+
+.chairit-booking__optin span {
+	display: block;
+	width: auto;
+	height: auto;
+	margin: 0;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+/* Annuleerbeleid boven de privacyregel */
+.chairit-booking__policy {
+	margin: 8px 0 0;
+	font-size: 0.85em;
+	opacity: 0.8;
+}
+
+.chairit-booking__policy + .chairit-booking__privacy {
+	margin-top: 4px;
+}
+
+/* ==== Opnieuw boeken ==== */
+.chairit-booking__rebook {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 16px;
+	margin: 0 0 20px;
+	padding: 14px 16px;
+	border: 1px dashed var(--chairit-accent);
+	border-radius: var(--chairit-radius);
+	animation: chairit-in 0.3s ease both;
+}
+
+.chairit-booking__rebook-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.chairit-booking__rebook-label {
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.chairit-booking__rebook-meta {
+	font-size: 0.875em;
+	opacity: 0.7;
+}
+
+.chairit-booking__rebook .chairit-booking__button {
+	padding: 9px 16px;
+}
+
+/* ==== Alles op één scherm ==== */
+.chairit-booking__section {
+	margin: 0 0 14px;
+	padding: 20px 22px;
+	border: 1px solid var(--chairit-line);
+	border-radius: var(--chairit-radius);
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+	animation: chairit-in 0.3s ease both;
+}
+
+.chairit-booking__section.is-done {
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+.chairit-booking__section.is-disabled {
+	opacity: 0.45;
+}
+
+.chairit-booking__section-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.chairit-booking__section.is-done .chairit-booking__section-head {
+	margin-bottom: 6px;
+}
+
+.chairit-booking__section-num {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	border: 1px solid var(--chairit-line);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.chairit-booking__section:not(.is-disabled) .chairit-booking__section-num,
+.chairit-booking__section.is-done .chairit-booking__section-num {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__section-title {
+	margin: 0;
+	font-size: 1.1em;
+	line-height: 1.3;
+}
+
+.chairit-booking__section-title:focus {
+	outline: none;
+}
+
+.chairit-booking__section-body > :last-child {
+	margin-bottom: 0;
+}
+
+.chairit-booking__chosen {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+	padding-left: 38px;
+}
+
+.chairit-booking__chosen strong {
+	font-weight: 600;
+}
+
+.chairit-booking__section fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.chairit-booking__section .chairit-booking__muted {
+	margin: 0 0 12px;
+}
+
+/* Behandelaars als compacte knoppen */
+.chairit-booking__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.chairit-booking__pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 14px 5px 5px;
+	border: 1px solid var(--chairit-line);
+	border-radius: 999px;
+	background: transparent;
+	font-weight: 500;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chairit-booking__pill:hover {
+	border-color: var(--chairit-accent);
+}
+
+.chairit-booking__pill[aria-pressed="true"] {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking__avatar.is-small {
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	font-size: 11px;
+}
+
+.chairit-booking__pill[aria-pressed="true"] .chairit-booking__avatar.is-any {
+	color: var(--chairit-accent);
+	background: var(--chairit-on-accent);
+	border-color: transparent;
+}
+
+/* Gekozen tijd blijft zichtbaar gemarkeerd */
+.chairit-booking__slot.is-selected {
+	border-color: var(--chairit-accent);
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent);
+}
+
+.chairit-booking.is-single .chairit-booking__tabs {
+	margin-bottom: 16px;
+}
+
+@media (max-width: 560px) {
+	.chairit-booking__section {
+		padding: 14px 12px;
+	}
+
+	.chairit-booking__day {
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	.chairit-booking__day-name {
+		max-width: 100%;
+		overflow: hidden;
+		text-transform: none;
+	}
+
+	.chairit-booking__chosen {
+		padding-left: 0;
+	}
+}
+
+/* ==== Pop-up ==== */
+.chairit-booking.is-popup {
+	min-height: 0;
+	margin-bottom: 1.5em;
+}
+
+html.chairit-modal-open {
+	overflow: hidden;
+}
+
+.chairit-booking__open {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 13px 26px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--chairit-accent);
+	color: var(--chairit-on-accent) !important;
+	font-weight: 600;
+	line-height: 1.2;
+	box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chairit-booking__open:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Het venster heeft een eigen, rustige opmaak zodat het op elk thema leesbaar is. */
+.chairit-booking__dialog {
+	--chairit-line: #e5e7eb;
+	--chairit-soft: #f6f7f9;
+	--chairit-radius: 12px;
+	width: min(520px, calc(100vw - 32px));
+	max-width: none;
+	max-height: min(760px, calc(100vh - 48px));
+	margin: auto;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 18px;
+	background: #fff;
+	color: #111827;
+	font-size: 15px;
+	line-height: 1.5;
+	box-shadow: 0 30px 60px -20px rgba(17, 24, 39, 0.45);
+}
+
+.chairit-booking__dialog[open] {
+	display: flex;
+	flex-direction: column;
+	animation: chairit-pop 0.22s ease both;
+}
+
+.chairit-booking__dialog::backdrop {
+	background: rgba(17, 24, 39, 0.55);
+	backdrop-filter: blur(3px);
+}
+
+@keyframes chairit-pop {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.98);
+	}
+}
+
+.chairit-booking__dialog-head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 14px 14px 22px;
+	border-bottom: 1px solid var(--chairit-line);
+}
+
+.chairit-booking__dialog-title {
+	font-weight: 600;
+}
+
+.chairit-booking__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	font-size: 22px;
+	line-height: 1;
+	opacity: 0.6;
+	transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.chairit-booking__close:hover {
+	background: var(--chairit-soft);
+	opacity: 1;
+}
+
+.chairit-booking__dialog-body {
+	flex: 1;
+	min-height: 0;
+	padding: 18px 22px 22px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* Compacte voortgang */
+.chairit-booking__steps-compact {
+	margin-bottom: 14px;
+}
+
+.chairit-booking__steps-bar {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.chairit-booking__steps-bar span {
+	flex: 1;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--chairit-line);
+	transition: background-color 0.3s ease;
+}
+
+.chairit-booking__steps-bar span.is-done,
+.chairit-booking__steps-bar span.is-current {
+	background: var(--chairit-accent);
+}
+
+.chairit-booking__steps-label {
+	margin: 0;
+	font-size: 0.85em;
+	color: #6b7280;
+}
+
+.chairit-booking__steps-label strong {
+	color: #111827;
+	font-weight: 600;
+}
+
+/* Keuzes tot nu toe */
+.chairit-booking__strip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 18px;
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: var(--chairit-soft);
+	font-size: 0.9em;
+}
+
+.chairit-booking__strip-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.chairit-booking__strip-meta {
+	color: #6b7280;
+}
+
+.chairit-booking__strip-price {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Alles wat kleiner in de pop-up */
+.chairit-booking__dialog .chairit-booking__layout {
+	display: block;
+}
+
+.chairit-booking__dialog .chairit-booking__header {
+	margin-bottom: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__title {
+	font-size: 1.25em;
+}
+
+.chairit-booking__dialog .chairit-booking__cards {
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 8px;
+}
+
+.chairit-booking__dialog .chairit-booking__card {
+	padding: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__avatar:not(.is-small) {
+	width: 40px;
+	height: 40px;
+}
+
+.chairit-booking__dialog .chairit-booking__service {
+	padding: 12px 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__button.is-large {
+	padding: 14px 20px;
+	font-size: 1em;
+}
+
+.chairit-booking__dialog .chairit-booking__done {
+	padding-top: 4px;
+}
+
+/* Vaste maten, zodat grote thema-lettertypes de pop-up niet opblazen */
+.chairit-booking__dialog p,
+.chairit-booking__dialog label,
+.chairit-booking__dialog input,
+.chairit-booking__dialog textarea,
+.chairit-booking__dialog button {
+	font-size: 15px;
+	letter-spacing: normal;
+}
+
+.chairit-booking__dialog .chairit-booking__steps-label {
+	font-size: 13px;
+}
+
+.chairit-booking__dialog .chairit-booking__back {
+	font-size: 13px;
+}
+
+.chairit-booking__dialog .chairit-booking__period-title {
+	font-size: 11px;
+	letter-spacing: 0.12em;
+}
+
+.chairit-booking__dialog .chairit-booking__slots-day {
+	font-size: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__slot-grid {
+	gap: 6px;
+}
+
+.chairit-booking__dialog .chairit-booking__slot {
+	padding: 8px 4px;
+	font-size: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__close {
+	font-size: 24px;
+}
+
+.chairit-booking__dialog .chairit-booking__privacy {
+	font-size: 12px;
+}
+
+.chairit-booking__dialog .chairit-booking__policy {
+	font-size: 13px;
+}
+
+.chairit-booking__dialog .chairit-booking__optin span,
+.chairit-booking__dialog .chairit-booking__rebook-meta {
+	font-size: 13px;
+}
+
+.chairit-booking__dialog .chairit-booking__rebook-label {
+	font-size: 11px;
+}
+
+.chairit-booking__dialog .chairit-booking__rebook .chairit-booking__button {
+	font-size: 14px;
+}
+
+/* Behandelaars als rijen: avatar links, naam en tekst rechts */
+.chairit-booking__dialog .chairit-booking__cards.is-staff {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.chairit-booking__dialog .chairit-booking__cards.is-staff .chairit-booking__card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 12px;
+	row-gap: 0;
+	align-items: center;
+	padding: 10px 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__cards.is-staff .chairit-booking__avatar {
+	grid-row: span 2;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	font-size: 13px;
+}
+
+.chairit-booking__dialog .chairit-booking__cards.is-staff .chairit-booking__card-text {
+	font-size: 13px;
+	-webkit-line-clamp: 1;
+}
+
+.chairit-booking__dialog .chairit-booking__card:hover {
+	transform: none;
+}
+
+/* Bevestiging en beheer */
+.chairit-booking__dialog .chairit-booking__check {
+	width: 56px;
+	height: 56px;
+	margin: 4px auto 12px;
+}
+
+.chairit-booking__dialog .chairit-booking__lead {
+	margin: 4px 0 16px;
+	font-size: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__details {
+	margin-bottom: 16px;
+	padding: 2px 14px;
+	font-size: 14px;
+}
+
+.chairit-booking__dialog .chairit-booking__details dt {
+	font-size: 12px;
+}
+
+/* Formulier: thema-randen en -hoogtes neutraliseren */
+.chairit-booking__dialog fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.chairit-booking__dialog .chairit-booking__field input,
+.chairit-booking__dialog .chairit-booking__field textarea {
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 9px 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	background: #fff;
+	color: #111827;
+	box-shadow: none;
+	line-height: 1.4;
+}
+
+.chairit-booking__dialog .chairit-booking__field input:focus,
+.chairit-booking__dialog .chairit-booking__field textarea:focus {
+	border-color: var(--chairit-accent);
+	outline: 2px solid var(--chairit-accent);
+	outline-offset: -1px;
+}
+
+.chairit-booking__dialog .chairit-booking__field label {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.chairit-booking__dialog .chairit-booking__help,
+.chairit-booking__dialog .chairit-booking__field-error {
+	font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chairit-booking__dialog[open] {
+		animation: none;
+	}
+}
+
+/* Mobiel: paneel dat van onderen omhoog schuift */
+@media (max-width: 560px) {
+	.chairit-booking__dialog {
+		width: 100%;
+		max-height: 92vh;
+		max-height: 92dvh;
+		margin: auto 0 0;
+		border-radius: 18px 18px 0 0;
+	}
+
+	.chairit-booking__dialog[open] {
+		animation-name: chairit-sheet;
+	}
+
+	.chairit-booking__dialog-body {
+		padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+	}
+
+	.chairit-booking__dialog-head {
+		padding-left: 16px;
+	}
+
+	/* Minder dan 16px laat iOS inzoomen bij het typen. */
+	.chairit-booking__dialog .chairit-booking__field input,
+	.chairit-booking__dialog .chairit-booking__field textarea {
+		font-size: 16px;
+	}
+}
+
+@keyframes chairit-sheet {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+.chairit-booking__dialog .chairit-booking__hint {
+	margin-bottom: 10px;
+	font-size: 12px;
+}

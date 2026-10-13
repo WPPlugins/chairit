@@ -1,0 +1,33 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/opening-hours\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Standort"
+            ],
+            "Opening hours": [
+                "\u00d6ffnungszeiten"
+            ],
+            "Show whether the location is open now": [
+                "Anzeigen, ob der Standort gerade ge\u00f6ffnet ist"
+            ],
+            "First active location": [
+                "Erster aktiver Standort"
+            ],
+            "Show location name": [
+                "Name des Standorts anzeigen"
+            ],
+            "Show upcoming changes": [
+                "Bevorstehende \u00c4nderungen anzeigen"
+            ]
+        }
+    }
+}

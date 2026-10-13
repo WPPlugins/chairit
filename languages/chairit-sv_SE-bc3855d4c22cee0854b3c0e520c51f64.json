@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/agenda\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "sv_SE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Salong"
+            ],
+            "Accent colour": [
+                "Accentf\u00e4rg"
+            ],
+            "Team agenda": [
+                "Teamkalender"
+            ],
+            "The location shown first. Staff members can switch locations in the agenda.": [
+                "Salongen som visas f\u00f6rst. Medarbetare kan byta salong i kalendern."
+            ],
+            "Their own location": [
+                "Sin egen salong"
+            ],
+            "Only logged-in staff members (role \"Salon staff\" or administrators) see the agenda. Everyone else sees a login button. This page is never cached.": [
+                "Bara inloggade medarbetare (rollen \"Salongspersonal\" eller administrat\u00f6rer) ser kalendern. Alla andra ser en inloggningsknapp. Sidan cachas aldrig."
+            ],
+            "Colour": [
+                "F\u00e4rg"
+            ],
+            "The agenda of all staff members appears here for logged-in staff. Visitors and clients see a login button.": [
+                "H\u00e4r visas alla medarbetares kalender f\u00f6r inloggade medarbetare. Bes\u00f6kare och kunder ser en inloggningsknapp."
+            ]
+        }
+    }
+}

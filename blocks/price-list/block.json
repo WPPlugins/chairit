@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chairit/price-list",
+	"title": "Price list",
+	"category": "chairit",
+	"icon": "money-alt",
+	"description": "Shows your treatments with prices and duration, grouped by category, with tabs for women, men and kids.",
+	"keywords": [ "prices", "treatments", "services", "menu", "chairit" ],
+	"textdomain": "chairit",
+	"attributes": {
+		"audience": {
+			"type": "string",
+			"default": ""
+		},
+		"categoryId": {
+			"type": "integer",
+			"default": 0
+		},
+		"locationId": {
+			"type": "integer",
+			"default": 0
+		},
+		"showDuration": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "chairit-price-list-editor",
+	"viewScript": "chairit-price-list-view",
+	"style": "chairit-price-list"
+}

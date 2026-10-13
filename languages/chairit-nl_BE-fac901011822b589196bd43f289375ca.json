@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_BE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Locations": [
+                "Vestigingen"
+            ],
+            "Columns": [
+                "Kolommen"
+            ],
+            "Show whether the location is open now": [
+                "Tonen of de vestiging nu open is"
+            ],
+            "Show phone number": [
+                "Telefoonnummer tonen"
+            ],
+            "Show route link": [
+                "Routelink tonen"
+            ],
+            "Show booking button": [
+                "Knop om te boeken tonen"
+            ],
+            "Booking page": [
+                "Boekingspagina"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "Laat leeg om de pagina met het boekingsformulier te gebruiken."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Link naar de pagina met het blok \"Afspraak maken\"."
+            ]
+        }
+    }
+}

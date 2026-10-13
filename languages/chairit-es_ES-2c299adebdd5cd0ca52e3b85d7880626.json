@@ -1,0 +1,90 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/booking\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Centro"
+            ],
+            "All locations": [
+                "Todos los centros"
+            ],
+            "Treatment": [
+                "Servicio"
+            ],
+            "Staff member": [
+                "Profesional"
+            ],
+            "Date and time": [
+                "Fecha y hora"
+            ],
+            "Treatments": [
+                "Servicios"
+            ],
+            "Your details": [
+                "Tus datos"
+            ],
+            "Book an appointment": [
+                "Pedir cita"
+            ],
+            "Booking": [
+                "Reserva"
+            ],
+            "Leave empty to let visitors choose.": [
+                "D\u00e9jalo vac\u00edo para que elijan los visitantes."
+            ],
+            "Display": [
+                "Visualizaci\u00f3n"
+            ],
+            "On the page": [
+                "En la p\u00e1gina"
+            ],
+            "As a pop-up, opened with a button": [
+                "Como ventana emergente, que se abre con un bot\u00f3n"
+            ],
+            "Button text": [
+                "Texto del bot\u00f3n"
+            ],
+            "Tip: a menu item or link to #chairit-booking also opens the pop-up.": [
+                "Consejo: un elemento de men\u00fa o enlace a #chairit-booking tambi\u00e9n abre la ventana emergente."
+            ],
+            "Layout": [
+                "Dise\u00f1o"
+            ],
+            "Steps: one choice per screen": [
+                "Pasos: una elecci\u00f3n por pantalla"
+            ],
+            "Everything on one screen": [
+                "Todo en una pantalla"
+            ],
+            "Everything, with tabs": [
+                "Todo, con pesta\u00f1as"
+            ],
+            "Women only": [
+                "Solo mujer"
+            ],
+            "Men only": [
+                "Solo hombre"
+            ],
+            "Kids only": [
+                "Solo ni\u00f1os"
+            ],
+            "Accent colour": [
+                "Color de acento"
+            ],
+            "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website.": [
+                "Aqu\u00ed los visitantes reservan un servicio, todo en una pantalla. El formulario de reserva se muestra en la web."
+            ],
+            "Visitors book a treatment here. The booking form is shown on the website.": [
+                "Aqu\u00ed los visitantes reservan un servicio. El formulario de reserva se muestra en la web."
+            ]
+        }
+    }
+}

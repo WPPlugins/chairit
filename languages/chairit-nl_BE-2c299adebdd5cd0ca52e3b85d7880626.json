@@ -1,0 +1,90 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/booking\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl_BE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Vestiging"
+            ],
+            "All locations": [
+                "Alle vestigingen"
+            ],
+            "Treatment": [
+                "Behandeling"
+            ],
+            "Staff member": [
+                "Behandelaar"
+            ],
+            "Date and time": [
+                "Datum en tijd"
+            ],
+            "Treatments": [
+                "Behandelingen"
+            ],
+            "Your details": [
+                "Je gegevens"
+            ],
+            "Book an appointment": [
+                "Afspraak maken"
+            ],
+            "Booking": [
+                "Boeken"
+            ],
+            "Leave empty to let visitors choose.": [
+                "Leeg laten om bezoekers te laten kiezen."
+            ],
+            "Display": [
+                "Weergave"
+            ],
+            "On the page": [
+                "Op de pagina"
+            ],
+            "As a pop-up, opened with a button": [
+                "Als pop-up, te openen met een knop"
+            ],
+            "Button text": [
+                "Tekst op de knop"
+            ],
+            "Tip: a menu item or link to #chairit-booking also opens the pop-up.": [
+                "Tip: een menu-item of link naar #chairit-booking opent de pop-up ook."
+            ],
+            "Layout": [
+                "Opbouw"
+            ],
+            "Steps: one choice per screen": [
+                "Stappen: \u00e9\u00e9n keuze per scherm"
+            ],
+            "Everything on one screen": [
+                "Alles op \u00e9\u00e9n scherm"
+            ],
+            "Everything, with tabs": [
+                "Alles, met tabbladen"
+            ],
+            "Women only": [
+                "Alleen dames"
+            ],
+            "Men only": [
+                "Alleen heren"
+            ],
+            "Kids only": [
+                "Alleen kinderen"
+            ],
+            "Accent colour": [
+                "Accentkleur"
+            ],
+            "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website.": [
+                "Hier boeken bezoekers een behandeling, met alles op \u00e9\u00e9n scherm. Het boekingsformulier verschijnt op de website."
+            ],
+            "Visitors book a treatment here. The booking form is shown on the website.": [
+                "Hier boeken bezoekers een behandeling. Het boekingsformulier verschijnt op de website."
+            ]
+        }
+    }
+}

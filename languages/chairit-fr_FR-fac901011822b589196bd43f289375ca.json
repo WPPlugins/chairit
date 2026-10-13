@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Locations": [
+                "\u00c9tablissements"
+            ],
+            "Columns": [
+                "Colonnes"
+            ],
+            "Show whether the location is open now": [
+                "Indiquer si l\u2019\u00e9tablissement est ouvert maintenant"
+            ],
+            "Show phone number": [
+                "Afficher le num\u00e9ro de t\u00e9l\u00e9phone"
+            ],
+            "Show route link": [
+                "Afficher le lien d\u2019itin\u00e9raire"
+            ],
+            "Show booking button": [
+                "Afficher le bouton de r\u00e9servation"
+            ],
+            "Booking page": [
+                "Page de r\u00e9servation"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "Laissez vide pour utiliser la page contenant le formulaire de r\u00e9servation."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Lien vers la page avec le bloc \u00ab Prendre rendez-vous \u00bb."
+            ]
+        }
+    }
+}

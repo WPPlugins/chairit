@@ -1,0 +1,90 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/booking\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Location": [
+                "\u00c9tablissement"
+            ],
+            "All locations": [
+                "Tous les \u00e9tablissements"
+            ],
+            "Treatment": [
+                "Prestation"
+            ],
+            "Staff member": [
+                "Collaborateur"
+            ],
+            "Date and time": [
+                "Date et heure"
+            ],
+            "Treatments": [
+                "Prestations"
+            ],
+            "Your details": [
+                "Vos coordonn\u00e9es"
+            ],
+            "Book an appointment": [
+                "Prendre rendez-vous"
+            ],
+            "Booking": [
+                "R\u00e9servation"
+            ],
+            "Leave empty to let visitors choose.": [
+                "Laissez vide pour laisser les visiteurs choisir."
+            ],
+            "Display": [
+                "Affichage"
+            ],
+            "On the page": [
+                "Sur la page"
+            ],
+            "As a pop-up, opened with a button": [
+                "En fen\u00eatre pop-up, ouverte avec un bouton"
+            ],
+            "Button text": [
+                "Texte du bouton"
+            ],
+            "Tip: a menu item or link to #chairit-booking also opens the pop-up.": [
+                "Astuce : un \u00e9l\u00e9ment de menu ou un lien vers #chairit-booking ouvre aussi la fen\u00eatre pop-up."
+            ],
+            "Layout": [
+                "Mise en page"
+            ],
+            "Steps: one choice per screen": [
+                "\u00c9tapes : un choix par \u00e9cran"
+            ],
+            "Everything on one screen": [
+                "Tout sur un seul \u00e9cran"
+            ],
+            "Everything, with tabs": [
+                "Tout, avec des onglets"
+            ],
+            "Women only": [
+                "Femmes uniquement"
+            ],
+            "Men only": [
+                "Hommes uniquement"
+            ],
+            "Kids only": [
+                "Enfants uniquement"
+            ],
+            "Accent colour": [
+                "Couleur d\u2019accent"
+            ],
+            "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website.": [
+                "Les visiteurs r\u00e9servent ici une prestation, tout sur un seul \u00e9cran. Le formulaire de r\u00e9servation s\u2019affiche sur le site."
+            ],
+            "Visitors book a treatment here. The booking form is shown on the website.": [
+                "Les visiteurs r\u00e9servent ici une prestation. Le formulaire de r\u00e9servation s\u2019affiche sur le site."
+            ]
+        }
+    }
+}

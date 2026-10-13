@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nb_NO",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Locations": [
+                "Salonger"
+            ],
+            "Columns": [
+                "Kolonner"
+            ],
+            "Show whether the location is open now": [
+                "Vis om salongen er \u00e5pen n\u00e5"
+            ],
+            "Show phone number": [
+                "Vis telefonnummer"
+            ],
+            "Show route link": [
+                "Vis lenke til veibeskrivelse"
+            ],
+            "Show booking button": [
+                "Vis bestillingsknapp"
+            ],
+            "Booking page": [
+                "Bestillingsside"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "La feltet st\u00e5 tomt for \u00e5 bruke siden med bestillingsskjemaet."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Lenke til siden med blokken \u00abBestill time\u00bb."
+            ]
+        }
+    }
+}

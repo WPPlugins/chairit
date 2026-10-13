@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/agenda\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Centro"
+            ],
+            "Accent colour": [
+                "Color de acento"
+            ],
+            "Team agenda": [
+                "Agenda del equipo"
+            ],
+            "The location shown first. Staff members can switch locations in the agenda.": [
+                "El centro que se muestra primero. El personal puede cambiar de centro en la agenda."
+            ],
+            "Their own location": [
+                "Su propio centro"
+            ],
+            "Only logged-in staff members (role \"Salon staff\" or administrators) see the agenda. Everyone else sees a login button. This page is never cached.": [
+                "Solo el personal que ha iniciado sesi\u00f3n (rol \"Personal del sal\u00f3n\" o administradores) ve la agenda. Los dem\u00e1s ven un bot\u00f3n para iniciar sesi\u00f3n. Esta p\u00e1gina nunca se guarda en cach\u00e9."
+            ],
+            "Colour": [
+                "Color"
+            ],
+            "The agenda of all staff members appears here for logged-in staff. Visitors and clients see a login button.": [
+                "Aqu\u00ed aparece la agenda de todos los profesionales para el personal que ha iniciado sesi\u00f3n. Los visitantes y clientes ven un bot\u00f3n para iniciar sesi\u00f3n."
+            ]
+        }
+    }
+}

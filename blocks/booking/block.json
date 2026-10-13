@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chairit/booking",
+	"title": "Book an appointment",
+	"category": "chairit",
+	"icon": "calendar-alt",
+	"description": "Lets visitors book a treatment online: choose a treatment, staff member, date and time.",
+	"keywords": [ "booking", "appointment", "reservation", "agenda", "chairit" ],
+	"textdomain": "chairit",
+	"attributes": {
+		"locationId": {
+			"type": "integer",
+			"default": 0
+		},
+		"audience": {
+			"type": "string",
+			"default": ""
+		},
+		"display": {
+			"type": "string",
+			"enum": [ "inline", "popup" ],
+			"default": "inline"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "steps", "single" ],
+			"default": "steps"
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "chairit-booking-editor",
+	"viewScript": "chairit-booking-view",
+	"style": "chairit-booking"
+}

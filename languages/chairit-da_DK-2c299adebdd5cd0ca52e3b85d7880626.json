@@ -1,0 +1,90 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/booking\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "da_DK",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Salon"
+            ],
+            "All locations": [
+                "Alle saloner"
+            ],
+            "Treatment": [
+                "Behandling"
+            ],
+            "Staff member": [
+                "Medarbejder"
+            ],
+            "Date and time": [
+                "Dato og tidspunkt"
+            ],
+            "Treatments": [
+                "Behandlinger"
+            ],
+            "Your details": [
+                "Dine oplysninger"
+            ],
+            "Book an appointment": [
+                "Book tid"
+            ],
+            "Booking": [
+                "Booking"
+            ],
+            "Leave empty to let visitors choose.": [
+                "Lad feltet v\u00e6re tomt for at lade bes\u00f8gende v\u00e6lge."
+            ],
+            "Display": [
+                "Visning"
+            ],
+            "On the page": [
+                "P\u00e5 siden"
+            ],
+            "As a pop-up, opened with a button": [
+                "Som pop-up, der \u00e5bnes med en knap"
+            ],
+            "Button text": [
+                "Knaptekst"
+            ],
+            "Tip: a menu item or link to #chairit-booking also opens the pop-up.": [
+                "Tip: et menupunkt eller et link til #chairit-booking \u00e5bner ogs\u00e5 pop-up'en."
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Steps: one choice per screen": [
+                "Trin: \u00e9t valg pr. sk\u00e6rm"
+            ],
+            "Everything on one screen": [
+                "Alt p\u00e5 \u00e9n sk\u00e6rm"
+            ],
+            "Everything, with tabs": [
+                "Alt, med faner"
+            ],
+            "Women only": [
+                "Kun dame"
+            ],
+            "Men only": [
+                "Kun herre"
+            ],
+            "Kids only": [
+                "Kun b\u00f8rn"
+            ],
+            "Accent colour": [
+                "Accentfarve"
+            ],
+            "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website.": [
+                "Her booker bes\u00f8gende en behandling, alt p\u00e5 \u00e9n sk\u00e6rm. Bookingformularen vises p\u00e5 webstedet."
+            ],
+            "Visitors book a treatment here. The booking form is shown on the website.": [
+                "Her booker bes\u00f8gende en behandling. Bookingformularen vises p\u00e5 webstedet."
+            ]
+        }
+    }
+}

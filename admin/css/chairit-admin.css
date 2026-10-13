@@ -1,0 +1,1807 @@
+/* ChairIt - admin styles */
+.chairit-table tr.inactive td {
+	color: #787c82;
+}
+
+.chairit-swatch {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-right: 8px;
+	border-radius: 50%;
+	vertical-align: -1px;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.chairit-locations label {
+	display: inline-block;
+	margin: 2px 0;
+}
+
+/*
+ * Openingstijden: panelen met compacte tabellen (Tailwind-achtig).
+ * Accentkleur = kleurenschema van het beheer; verder alleen grijstinten.
+ */
+.chairit-admin {
+	--chairit-accent: var(--wp-admin-theme-color, #2271b1);
+	--chairit-gray-50: #f9fafb;
+	--chairit-gray-100: #f3f4f6;
+	--chairit-gray-200: #e5e7eb;
+	--chairit-gray-300: #d1d5db;
+	--chairit-gray-400: #9ca3af;
+	--chairit-gray-500: #6b7280;
+	--chairit-gray-700: #374151;
+	--chairit-gray-900: #111827;
+}
+
+.chairit-section {
+	max-width: 1120px;
+	margin: 32px 0 0;
+}
+
+.chairit-section__header h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--chairit-gray-900);
+}
+
+.chairit-section__header p {
+	margin: 4px 0 12px;
+	color: var(--chairit-gray-500);
+}
+
+.chairit-section .notice.inline {
+	margin: 0 0 12px;
+}
+
+.chairit-panel {
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.chairit-panel__footer {
+	padding: 10px 16px;
+	background: var(--chairit-gray-50);
+	border-top: 1px solid var(--chairit-gray-200);
+}
+
+/* Tabel */
+.chairit-grid {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.chairit-grid th,
+.chairit-grid td {
+	padding: 10px 16px;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--chairit-gray-200);
+}
+
+.chairit-grid thead th {
+	padding-top: 8px;
+	padding-bottom: 8px;
+	background: var(--chairit-gray-50);
+	color: var(--chairit-gray-500);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.chairit-grid tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.chairit-grid tbody tr:hover > * {
+	background: var(--chairit-gray-50);
+}
+
+.chairit-grid tbody th {
+	font-weight: 500;
+	color: var(--chairit-gray-900);
+}
+
+.chairit-grid .column-day {
+	width: 120px;
+}
+
+.chairit-grid .column-open {
+	width: 56px;
+}
+
+.chairit-grid .column-date {
+	width: 136px;
+}
+
+.chairit-grid .column-note {
+	width: 180px;
+}
+
+.chairit-grid .column-actions {
+	width: 1%;
+	white-space: nowrap;
+	text-align: right;
+}
+
+/* Invoervelden */
+.chairit-admin .chairit-input {
+	height: 32px;
+	min-height: 32px;
+	padding: 0 8px;
+	font-size: 13px;
+	line-height: 30px;
+	color: var(--chairit-gray-900);
+	background-color: #fff;
+	border: 1px solid var(--chairit-gray-300);
+	border-radius: 6px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.chairit-admin .chairit-input:focus {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 1px var(--chairit-accent);
+	outline: 0;
+}
+
+.chairit-admin input[type="time"].chairit-input {
+	width: 92px;
+}
+
+.chairit-admin input[type="date"].chairit-input,
+.chairit-admin .column-note .chairit-input {
+	width: 100%;
+}
+
+.chairit-admin select.chairit-input {
+	width: 150px;
+	padding-right: 28px;
+}
+
+/* Tijdvakken naast elkaar */
+.chairit-inline,
+.chairit-exception__hours {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.chairit-ranges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.chairit-range {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-right: 4px;
+}
+
+.chairit-range__sep {
+	color: var(--chairit-gray-400);
+}
+
+.chairit-range__remove {
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	font-size: 16px;
+	line-height: 18px;
+	color: var(--chairit-gray-400);
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.chairit-range__remove:hover,
+.chairit-range__remove:focus {
+	color: #b91c1c;
+	background: var(--chairit-gray-100);
+}
+
+/* Ghost-knoppen (toevoegen, kopiëren, verwijderen) */
+.chairit-ghost-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 28px;
+	padding: 0 8px;
+	font-size: 12px;
+	color: var(--chairit-gray-500);
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.chairit-ghost-button:hover,
+.chairit-ghost-button:focus {
+	color: var(--chairit-accent);
+	background: var(--chairit-gray-100);
+}
+
+.chairit-ghost-button:focus-visible {
+	outline: 2px solid var(--chairit-accent);
+	outline-offset: 1px;
+}
+
+.chairit-ghost-button.is-danger:hover,
+.chairit-ghost-button.is-danger:focus {
+	color: #b91c1c;
+	background: #fef2f2;
+}
+
+.chairit-ghost-button .dashicons,
+.wp-core-ui .chairit-add-exception .dashicons {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.chairit-add-exception.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Schakelaar: echte checkbox (onzichtbaar) over een getekende baan. */
+.chairit-switch {
+	position: relative;
+	display: inline-flex;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.chairit-switch input[type="checkbox"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.chairit-switch__track {
+	position: relative;
+	width: 36px;
+	height: 20px;
+	border-radius: 10px;
+	background: var(--chairit-gray-200);
+	transition: background-color 0.15s ease;
+}
+
+.chairit-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: transform 0.15s ease;
+}
+
+.chairit-switch input:checked + .chairit-switch__track {
+	background: var(--chairit-accent);
+}
+
+.chairit-switch input:checked + .chairit-switch__track::after {
+	transform: translateX(16px);
+}
+
+.chairit-switch input:focus-visible + .chairit-switch__track {
+	outline: 2px solid var(--chairit-accent);
+	outline-offset: 2px;
+}
+
+/* Label "Gesloten" */
+.chairit-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--chairit-gray-700);
+	background: var(--chairit-gray-100);
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px var(--chairit-gray-200);
+}
+
+/* Gesloten dagen */
+.chairit-closed-label {
+	display: none;
+}
+
+.chairit-day.is-closed th {
+	color: var(--chairit-gray-500);
+}
+
+.chairit-day.is-closed .chairit-ranges,
+.chairit-day.is-closed .chairit-add-range,
+.chairit-day.is-closed .chairit-copy-day,
+.chairit-exception.is-closed .chairit-ranges,
+.chairit-exception.is-closed .chairit-add-range {
+	display: none;
+}
+
+.chairit-day.is-closed .chairit-closed-label,
+.chairit-exception.is-closed .chairit-closed-label {
+	display: inline-flex;
+}
+
+/* Uitzonderingen */
+.chairit-exceptions-empty td {
+	padding: 20px 16px;
+	color: var(--chairit-gray-500);
+	text-align: center;
+}
+
+.chairit-exceptions:has(.chairit-exception) .chairit-exceptions-empty {
+	display: none;
+}
+
+@media (max-width: 782px) {
+	.chairit-copy-day__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+}
+
+/* ==== Behandelingen ==== */
+.chairit-muted {
+	color: var(--chairit-gray-500);
+}
+
+.chairit-intro {
+	margin: 4px 0 16px;
+	color: var(--chairit-gray-500);
+}
+
+.chairit-admin > .chairit-panel {
+	max-width: 1120px;
+}
+
+.chairit-truncate {
+	display: block;
+	max-width: 520px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-size: 12px;
+}
+
+.chairit-grid .row-actions {
+	margin-top: 2px;
+}
+
+.chairit-grid tr.inactive td,
+.chairit-grid tr.inactive strong {
+	color: var(--chairit-gray-400);
+}
+
+.chairit-grid .column-audience {
+	width: 110px;
+}
+
+.chairit-grid .column-duration {
+	width: 110px;
+	white-space: nowrap;
+}
+
+.chairit-grid .column-price {
+	width: 130px;
+	white-space: nowrap;
+}
+
+.chairit-grid td.column-price {
+	font-weight: 500;
+	color: var(--chairit-gray-900);
+	font-variant-numeric: tabular-nums;
+}
+
+.chairit-grid .column-staff {
+	width: 180px;
+}
+
+.chairit-grid .column-count,
+.chairit-grid .column-order,
+.chairit-grid .column-status {
+	width: 110px;
+}
+
+.chairit-grid .chairit-category-row th {
+	padding-top: 14px;
+	padding-bottom: 6px;
+	background: #fff;
+	color: var(--chairit-gray-900);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.chairit-grid tbody.chairit-category-group + tbody.chairit-category-group .chairit-category-row th {
+	border-top: 1px solid var(--chairit-gray-200);
+}
+
+.chairit-grid tbody tr.chairit-category-row:hover > * {
+	background: #fff;
+}
+
+.chairit-grid .chairit-empty td {
+	padding: 40px 16px;
+	text-align: center;
+	color: var(--chairit-gray-500);
+}
+
+.chairit-empty .dashicons {
+	display: block;
+	width: 32px;
+	height: 32px;
+	margin: 0 auto 8px;
+	font-size: 32px;
+	color: var(--chairit-gray-300);
+}
+
+.chairit-empty strong {
+	color: var(--chairit-gray-900);
+}
+
+/* Filtertabs (doelgroep) */
+.chairit-filter-tabs {
+	display: inline-flex;
+	gap: 4px;
+	margin: 8px 0 16px;
+	padding: 4px;
+	background: var(--chairit-gray-100);
+	border-radius: 8px;
+}
+
+.chairit-filter-tabs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 6px;
+	color: var(--chairit-gray-500);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.chairit-filter-tabs a:hover {
+	color: var(--chairit-gray-900);
+}
+
+.chairit-filter-tabs a.is-current {
+	background: #fff;
+	color: var(--chairit-gray-900);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.chairit-count {
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--chairit-gray-200);
+	color: var(--chairit-gray-700);
+	font-size: 11px;
+	line-height: 18px;
+}
+
+/* Doelgroeplabels: rustige tinten */
+.chairit-badge.is-women {
+	color: #9f1239;
+	background: #fff1f2;
+	box-shadow: inset 0 0 0 1px #fecdd3;
+}
+
+.chairit-badge.is-men {
+	color: #075985;
+	background: #f0f9ff;
+	box-shadow: inset 0 0 0 1px #bae6fd;
+}
+
+.chairit-badge.is-children {
+	color: #92400e;
+	background: #fffbeb;
+	box-shadow: inset 0 0 0 1px #fde68a;
+}
+
+/* Rondjes met initialen */
+.chairit-avatars {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 3px;
+}
+
+.chairit-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--chairit-avatar, var(--chairit-gray-400));
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.chairit-avatar.is-more {
+	background: var(--chairit-gray-200);
+	color: var(--chairit-gray-700);
+}
+
+/* Formulier: doelgroep als gesegmenteerde knoppen */
+.chairit-segmented {
+	display: inline-flex;
+	margin: 0;
+	padding: 3px;
+	background: var(--chairit-gray-100);
+	border-radius: 8px;
+}
+
+.chairit-segmented label {
+	position: relative;
+	margin: 0;
+}
+
+.chairit-segmented input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.chairit-segmented span {
+	display: block;
+	padding: 5px 14px;
+	border-radius: 6px;
+	color: var(--chairit-gray-500);
+	font-weight: 500;
+}
+
+.chairit-segmented input:checked + span {
+	background: #fff;
+	color: var(--chairit-gray-900);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.chairit-segmented input:focus-visible + span {
+	outline: 2px solid var(--chairit-accent);
+	outline-offset: 1px;
+}
+
+/* Formulier: invoer met voor- of achtervoegsel (min, valuta) */
+.chairit-duration,
+.chairit-processing,
+.chairit-price,
+.chairit-category {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.chairit-affix {
+	display: inline-flex;
+	align-items: stretch;
+	overflow: hidden;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.chairit-affix:focus-within {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 1px var(--chairit-accent);
+}
+
+.chairit-affix input[type="number"],
+.chairit-affix input[type="text"] {
+	width: 90px;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.chairit-affix input:focus {
+	box-shadow: none;
+}
+
+.chairit-affix__text {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 10px;
+	background: var(--chairit-gray-50);
+	color: var(--chairit-gray-500);
+	border-left: 1px solid var(--chairit-gray-200);
+}
+
+.chairit-affix.is-prefix .chairit-affix__text {
+	border-left: 0;
+	border-right: 1px solid var(--chairit-gray-200);
+}
+
+.chairit-price.is-on-request .chairit-affix {
+	opacity: 0.4;
+}
+
+.chairit-chips {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.chairit-chip {
+	padding: 4px 10px;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--chairit-gray-700);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.chairit-chip:hover {
+	border-color: var(--chairit-gray-300);
+	background: var(--chairit-gray-50);
+}
+
+.chairit-chip.is-active {
+	border-color: var(--chairit-accent);
+	color: var(--chairit-accent);
+}
+
+.chairit-new-category {
+	display: none;
+}
+
+.chairit-category.is-new .chairit-new-category {
+	display: inline-block;
+}
+
+.chairit-category.is-new .chairit-new-category-toggle {
+	display: none;
+}
+
+/* Wie voert deze behandeling uit */
+.chairit-staff-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 8px;
+	padding: 16px;
+}
+
+.chairit-staff-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.chairit-staff-option:hover {
+	border-color: var(--chairit-gray-300);
+}
+
+.chairit-staff-option:has(input:checked) {
+	border-color: var(--chairit-accent);
+	box-shadow: 0 0 0 1px var(--chairit-accent);
+}
+
+.chairit-staff-option input {
+	margin: 0;
+}
+
+.chairit-staff-option__name {
+	font-weight: 500;
+	color: var(--chairit-gray-900);
+}
+
+.chairit-staff-option.is-inactive {
+	opacity: 0.6;
+}
+
+.chairit-panel__empty {
+	margin: 0;
+	padding: 20px 16px;
+	color: var(--chairit-gray-500);
+}
+
+.chairit-panel__footer .chairit-ghost-button + .chairit-ghost-button {
+	margin-left: 4px;
+}
+
+/* Behandelaar: behandelingen per categorie */
+.chairit-service-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 12px 24px;
+	max-width: 900px;
+}
+
+.chairit-service-picker fieldset legend {
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.chairit-service-picker label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 3px 0;
+}
+
+/* Roosters */
+.chairit-section__actions {
+	margin: 0 0 8px;
+}
+
+.chairit-section[hidden] {
+	display: none;
+}
+
+/* ==== Afspraken ==== */
+.chairit-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	max-width: 1120px;
+	margin: 8px 0 16px;
+}
+
+.chairit-toolbar .chairit-filter-tabs {
+	margin: 0;
+}
+
+.chairit-count.is-attention {
+	background: #d63638;
+	color: #fff;
+}
+
+.chairit-grid .column-time {
+	width: 90px;
+	white-space: nowrap;
+}
+
+.chairit-grid .column-status {
+	width: 170px;
+}
+
+.chairit-appointments td {
+	vertical-align: top;
+}
+
+.chairit-appointments a {
+	text-decoration: none;
+}
+
+.chairit-note {
+	font-style: italic;
+}
+
+.chairit-staff-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.chairit-staff-chip .chairit-avatar {
+	width: 22px;
+	height: 22px;
+	font-size: 10px;
+}
+
+.chairit-badge.is-status-confirmed {
+	color: #166534;
+	background: #f0fdf4;
+	box-shadow: inset 0 0 0 1px #bbf7d0;
+}
+
+.chairit-badge.is-status-pending,
+.chairit-badge.is-status-awaiting_payment {
+	color: #854d0e;
+	background: #fefce8;
+	box-shadow: inset 0 0 0 1px #fde68a;
+}
+
+.chairit-badge.is-status-cancelled,
+.chairit-badge.is-status-declined {
+	color: #991b1b;
+	background: #fef2f2;
+	box-shadow: inset 0 0 0 1px #fecaca;
+}
+
+/* Online betalen (Pro) */
+.chairit-badge.is-payment-paid {
+	color: #1e40af;
+	background: #eff6ff;
+	box-shadow: inset 0 0 0 1px #bfdbfe;
+}
+
+.chairit-badge.is-payment-refunded {
+	color: #374151;
+	background: #f3f4f6;
+	box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.chairit-badge.is-payment-error {
+	color: #991b1b;
+	background: #fef2f2;
+	box-shadow: inset 0 0 0 1px #fecaca;
+}
+
+.chairit-appointments .column-actions {
+	white-space: nowrap;
+}
+
+.chairit-appointments .column-actions .button + .button {
+	margin-left: 4px;
+}
+
+/* ==== Klanten ==== */
+.chairit-search {
+	display: flex;
+	gap: 6px;
+}
+
+.chairit-search input[type="search"] {
+	min-width: 240px;
+}
+
+.chairit-clients,
+.chairit-client-facts,
+.chairit-client-form,
+.chairit-danger {
+	max-width: 1120px;
+}
+
+.chairit-client {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.chairit-client .chairit-avatar {
+	width: 32px;
+	height: 32px;
+	font-size: 12px;
+}
+
+.chairit-grid .column-number {
+	width: 80px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.chairit-client-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.chairit-client-title .chairit-avatar {
+	width: 40px;
+	height: 40px;
+	font-size: 14px;
+}
+
+.chairit-client-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	margin: 16px 0;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 8px;
+}
+
+.chairit-fact {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0 -1px -1px 0;
+	padding: 12px 16px;
+	border-right: 1px solid var(--chairit-gray-200);
+	border-bottom: 1px solid var(--chairit-gray-200);
+}
+
+.chairit-fact__label {
+	color: var(--chairit-gray-500);
+	font-size: 12px;
+}
+
+.chairit-fact__value {
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.chairit-client-form {
+	margin-bottom: 24px;
+	padding: 4px 20px;
+}
+
+.chairit-client-form textarea {
+	margin: 6px 0 4px;
+}
+
+.chairit-client-form .submit {
+	margin: 0;
+	padding: 4px 0 16px;
+}
+
+.chairit-danger {
+	margin-top: 32px;
+	padding: 4px 20px 20px;
+	border: 1px solid #fecaca;
+	border-radius: 8px;
+	background: #fef2f2;
+}
+
+.chairit-danger h2 {
+	color: #991b1b;
+}
+
+.chairit-admin .button.chairit-button-danger {
+	border-color: #b91c1c;
+	color: #b91c1c;
+	background: #fff;
+}
+
+.chairit-admin .button.chairit-button-danger:hover {
+	border-color: #991b1b;
+	color: #fff;
+	background: #b91c1c;
+}
+
+/* No-show */
+.chairit-badge.is-status-no_show {
+	color: #9a3412;
+	background: #fff7ed;
+	box-shadow: inset 0 0 0 1px #fed7aa;
+	white-space: nowrap;
+}
+
+/* ==== Foto van een behandelaar ==== */
+.chairit-photo {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	overflow: hidden;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--chairit-avatar, #9ca3af) 18%, #fff);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chairit-avatar, #9ca3af) 30%, #fff);
+}
+
+.chairit-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.chairit-photo img[hidden],
+.chairit-photo__initials[hidden] {
+	display: none;
+}
+
+.chairit-photo__initials {
+	color: var(--chairit-avatar, #6b7280);
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.chairit-photo.is-small {
+	width: 28px;
+	height: 28px;
+	margin-right: 8px;
+	vertical-align: middle;
+}
+
+.chairit-photo.is-small .chairit-photo__initials {
+	font-size: 11px;
+}
+
+.chairit-staff-name {
+	display: inline-flex;
+	align-items: center;
+}
+
+.chairit-photo-field {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.chairit-photo-field__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.chairit-photo-field__remove {
+	color: #b32d2e;
+}
+
+.chairit-photo-field__remove[hidden] {
+	display: none;
+}
+
+/* Foto van een vestiging: rechthoekig, met winkelicoon als er geen foto is */
+.chairit-photo.is-location {
+	width: 112px;
+	height: 72px;
+	border-radius: 8px;
+}
+
+.chairit-photo.is-location.is-small {
+	width: 40px;
+	height: 28px;
+	border-radius: 5px;
+}
+
+.chairit-photo .dashicons {
+	color: var(--chairit-avatar, #6b7280);
+}
+
+.chairit-photo.is-location:not(.is-small) .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+}
+
+.chairit-photo.is-small .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+/* ==== Statistieken ==== */
+.chairit-stats {
+	--chairit-booked: var(--chairit-accent);
+	--chairit-noshow: #f59e0b;
+	--chairit-cancel: #d1d5db;
+	--chairit-revenue: #111827;
+	max-width: 1280px;
+}
+
+.chairit-stats__toolbar {
+	max-width: none;
+}
+
+.chairit-stats__custom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.chairit-stats__period {
+	margin: 0 0 16px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.chairit-stats__period .chairit-muted {
+	margin-left: 6px;
+	font-weight: 400;
+}
+
+.chairit-stats__empty {
+	padding: 48px 24px;
+	text-align: center;
+}
+
+.chairit-stats__empty .dashicons {
+	display: block;
+	width: 40px;
+	height: 40px;
+	margin: 0 auto 8px;
+	font-size: 40px;
+	color: var(--chairit-gray-300);
+}
+
+/* Kerncijfers */
+.chairit-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.chairit-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px 18px;
+	background: #fff;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.chairit-kpi__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--chairit-gray-500);
+	font-size: 13px;
+}
+
+.chairit-kpi__head .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: var(--chairit-accent);
+}
+
+.chairit-kpi__label {
+	flex: 1;
+}
+
+.chairit-kpi__value {
+	color: #111827;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.chairit-kpi__sub {
+	color: var(--chairit-gray-500);
+	font-size: 12px;
+}
+
+.chairit-kpi__delta {
+	padding: 1px 7px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.chairit-kpi__delta.is-up {
+	color: #166534;
+	background: #dcfce7;
+}
+
+.chairit-kpi__delta.is-down {
+	color: #991b1b;
+	background: #fee2e2;
+}
+
+.chairit-kpi__delta.is-flat,
+.chairit-kpi__delta.is-none {
+	color: var(--chairit-gray-500);
+	background: var(--chairit-gray-100);
+}
+
+.chairit-kpi__bar,
+.chairit-meter__track,
+.chairit-bars__track {
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--chairit-gray-100);
+}
+
+.chairit-kpi__bar span,
+.chairit-meter__track span,
+.chairit-bars__track span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--chairit-accent);
+}
+
+/* Panelen */
+.chairit-stats__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.chairit-stats__panel {
+	padding: 18px 20px 20px;
+}
+
+.chairit-stats__panel.is-wide {
+	grid-column: 1 / -1;
+}
+
+.chairit-stats__title {
+	margin: 0 0 16px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.chairit-stats__subtitle {
+	margin: 20px 0 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.chairit-stats__note {
+	margin: 12px 0 0;
+	color: var(--chairit-gray-500);
+	font-size: 12px;
+}
+
+/* Tijdlijn */
+.chairit-chart {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.chairit-chart .grid {
+	stroke: var(--chairit-gray-100);
+}
+
+.chairit-chart .axis {
+	fill: var(--chairit-gray-500);
+	font-size: 11px;
+}
+
+.chairit-chart .is-booked {
+	fill: var(--chairit-booked);
+}
+
+.chairit-chart .is-no-show {
+	fill: var(--chairit-noshow);
+}
+
+.chairit-chart .is-cancelled {
+	fill: var(--chairit-cancel);
+}
+
+.chairit-chart .hit {
+	fill: transparent;
+}
+
+.chairit-chart .bar:hover .hit {
+	fill: rgba(0, 0, 0, 0.03);
+}
+
+.chairit-chart .revenue {
+	fill: none;
+	stroke: var(--chairit-revenue);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+.chairit-chart .revenue-dot {
+	fill: #fff;
+	stroke: var(--chairit-revenue);
+	stroke-width: 2;
+	pointer-events: none;
+}
+
+.chairit-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+	color: var(--chairit-gray-700);
+	font-size: 12px;
+}
+
+.chairit-legend li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.chairit-legend__swatch {
+	display: inline-block;
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+
+.chairit-legend__swatch.is-booked,
+.chairit-legend__swatch.is-new,
+.chairit-legend__swatch.is-women {
+	background: var(--chairit-booked);
+}
+
+.chairit-legend__swatch.is-no-show,
+.chairit-legend__swatch.is-children {
+	background: var(--chairit-noshow);
+}
+
+.chairit-legend__swatch.is-cancelled {
+	background: var(--chairit-cancel);
+}
+
+.chairit-legend__swatch.is-revenue {
+	height: 2px;
+	border-radius: 0;
+	background: var(--chairit-revenue);
+}
+
+.chairit-legend__swatch.is-returning {
+	background: #10b981;
+}
+
+.chairit-legend__swatch.is-men {
+	background: #0ea5e9;
+}
+
+.chairit-legend__swatch.is-all {
+	background: #a78bfa;
+}
+
+/* Drukte per dag en uur */
+.chairit-heatmap {
+	display: grid;
+	gap: 4px;
+	overflow-x: auto;
+}
+
+.chairit-heatmap__row {
+	display: grid;
+	grid-template-columns: 32px repeat(var(--chairit-hours), minmax(22px, 1fr));
+	gap: 4px;
+	align-items: center;
+}
+
+.chairit-heatmap__hour,
+.chairit-heatmap__day {
+	color: var(--chairit-gray-500);
+	font-size: 11px;
+	text-align: center;
+}
+
+.chairit-heatmap__day {
+	text-align: left;
+	text-transform: capitalize;
+}
+
+.chairit-heatmap__cell {
+	height: 26px;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--chairit-accent) calc(var(--chairit-heat, 0) * 100%), var(--chairit-gray-100));
+}
+
+/* Balken (behandelingen, vooruit boeken) */
+.chairit-bars {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chairit-bars li {
+	margin: 0;
+}
+
+.chairit-bars__label {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 5px;
+	font-size: 13px;
+}
+
+.chairit-bars__track {
+	height: 8px;
+}
+
+.chairit-bars.is-compact {
+	gap: 9px;
+}
+
+/* Donut */
+.chairit-donut__wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 24px;
+}
+
+.chairit-donut {
+	width: 140px;
+	height: 140px;
+}
+
+.chairit-donut circle {
+	fill: none;
+	stroke-width: 16;
+}
+
+.chairit-donut .track {
+	stroke: var(--chairit-gray-100);
+}
+
+.chairit-donut .center {
+	fill: #111827;
+	font-size: 22px;
+	font-weight: 600;
+	text-anchor: middle;
+	dominant-baseline: middle;
+}
+
+.chairit-donut .caption {
+	fill: var(--chairit-gray-500);
+	font-size: 10px;
+	text-anchor: middle;
+}
+
+.chairit-donut .is-new,
+.chairit-donut .is-women {
+	stroke: var(--chairit-booked);
+}
+
+.chairit-donut .is-returning {
+	stroke: #10b981;
+}
+
+.chairit-donut .is-men {
+	stroke: #0ea5e9;
+}
+
+.chairit-donut .is-children {
+	stroke: var(--chairit-noshow);
+}
+
+.chairit-donut .is-all {
+	stroke: #a78bfa;
+}
+
+.chairit-donut__legend {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+.chairit-donut__legend li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.chairit-toplist {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+}
+
+.chairit-toplist li {
+	margin: 0 0 6px;
+}
+
+.chairit-toplist li .chairit-muted {
+	float: right;
+}
+
+/* Tabellen */
+.chairit-stats__table {
+	margin: -4px 0 0;
+	border: 0;
+}
+
+.chairit-meter {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-variant-numeric: tabular-nums;
+}
+
+.chairit-meter__track {
+	flex: 1;
+	max-width: 140px;
+}
+
+/* Moment van boeken */
+.chairit-columns {
+	display: grid;
+	grid-template-columns: repeat(24, minmax(0, 1fr));
+	gap: 4px;
+	align-items: end;
+	height: 140px;
+}
+
+.chairit-columns__col {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	height: 100%;
+}
+
+.chairit-columns__bar {
+	min-height: 2px;
+	border-radius: 3px 3px 0 0;
+	background: var(--chairit-accent);
+	opacity: 0.85;
+}
+
+.chairit-columns__col:hover .chairit-columns__bar {
+	opacity: 1;
+}
+
+.chairit-columns__label {
+	height: 16px;
+	margin-top: 4px;
+	color: var(--chairit-gray-500);
+	font-size: 11px;
+	text-align: center;
+}
+
+@media (max-width: 1100px) {
+	.chairit-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	.chairit-stats__grid,
+	.chairit-kpis {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ==== ChairIt Pro (gratis versie) ==== */
+.chairit-upgrade__list {
+	display: grid;
+	gap: 10px;
+	max-width: 720px;
+	margin: 16px 0 24px;
+	padding: 0;
+	list-style: none;
+}
+
+.chairit-upgrade__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid var(--chairit-gray-200);
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+.chairit-upgrade__list .dashicons {
+	flex: none;
+	color: var(--chairit-accent);
+}
+
+/* ==== Voorproefjes van Pro (gratis versie) ==== */
+.chairit-pro-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	vertical-align: middle;
+}
+
+.chairit-pro-preview {
+	max-width: 800px;
+	padding: 4px 16px 8px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.chairit-pro-preview__fields {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.chairit-pro-preview__cta a {
+	font-weight: 600;
+}
+
+.chairit-pro-preview-action {
+	opacity: 0.75;
+}
+
+.chairit-pro-preview-action .chairit-pro-badge {
+	margin-left: 4px;
+	font-size: 10px;
+}
+
+/* E-mails (Pro): per e-mail een kaart met onderwerp, kop en tekst. */
+.chairit-emails__intro {
+	max-width: 800px;
+}
+
+.chairit-emails .chairit-photo.chairit-emails__logo {
+	background: #fff;
+	border: 1px solid #dcdcde;
+}
+
+.chairit-emails .chairit-photo.chairit-emails__logo img {
+	object-fit: contain;
+}
+
+.chairit-emails__placeholders {
+	max-width: 800px;
+	margin: 16px 0 8px;
+}
+
+.chairit-emails__placeholders summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.chairit-emails__placeholders table {
+	margin-top: 8px;
+}
+
+.chairit-email {
+	max-width: 800px;
+	margin: 0 0 16px;
+	padding: 4px 16px 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.chairit-email h3 {
+	margin: 12px 0 0;
+}
+
+.chairit-email .form-table th {
+	width: 120px;
+}
+
+.chairit-email__badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: #edfaef;
+	color: #00632b;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.8;
+	vertical-align: middle;
+}
+
+.chairit-email__reset {
+	margin-left: 8px;
+}
+
+/* SMS (Pro): triggers, koppeling en logboek. */
+.chairit-sms__intro {
+	max-width: 800px;
+}
+
+.chairit-sms__triggers,
+.chairit-sms__log {
+	max-width: 1000px;
+}
+
+.chairit-sms__text {
+	color: #50575e;
+}
+
+.chairit-sms__actions {
+	white-space: nowrap;
+	text-align: right;
+}
+
+.chairit-sms__delete {
+	display: inline;
+	margin-left: 8px;
+}
+
+.chairit-sms__status {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+.chairit-sms__status.is-on {
+	background: #edfaef;
+	color: #00632b;
+}
+
+.chairit-sms__log .is-failed td:last-child {
+	color: #b32d2e;
+}
+
+.chairit-sms__event {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.chairit-sms__hours {
+	margin-top: 8px;
+}
+
+.chairit-sms__placeholders {
+	margin-top: 8px;
+}
+
+.chairit-sms__placeholders summary {
+	cursor: pointer;
+}
+
+.chairit-sms__placeholders ul {
+	margin: 8px 0 0;
+}
+
+/* Behandelaar: gekoppelde gebruiker kan de agenda nog niet openen. */
+.chairit-field-warning {
+	margin: 8px 0 0;
+	color: #996800;
+}
+
+/* Rooster: vaste pauze onder het weekpatroon */
+.chairit-break-field {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.chairit-break-field__label {
+	font-weight: 600;
+	margin-right: 4px;
+}
+
+.chairit-break-field .description {
+	flex-basis: 100%;
+	margin: 0;
+}

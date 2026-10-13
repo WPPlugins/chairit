@@ -1,0 +1,95 @@
+/* ChairIt - blok Openingstijden. Neemt lettertype en kleuren van het thema over. */
+.chairit-hours__name {
+	margin: 0 0 0.5em;
+	font-weight: 600;
+}
+
+.chairit-hours__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 1em;
+	padding: 0.25em 0.8em;
+	border-radius: 999px;
+	font-size: 0.9em;
+	background: rgba(127, 127, 127, 0.12);
+}
+
+.chairit-hours__status::before {
+	content: "";
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	background: #b32d2e;
+}
+
+.chairit-hours__status.is-open {
+	background: rgba(0, 163, 42, 0.12);
+}
+
+.chairit-hours__status.is-open::before {
+	background: #00a32a;
+}
+
+.chairit-hours__week {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+.chairit-hours__week th,
+.chairit-hours__week td {
+	padding: 0.4em 0;
+	border: 0;
+	border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+	text-align: left;
+	font-weight: 400;
+}
+
+.chairit-hours__week td {
+	text-align: right;
+}
+
+.chairit-hours__week tr.is-today th,
+.chairit-hours__week tr.is-today td {
+	font-weight: 700;
+}
+
+.chairit-hours__closed {
+	opacity: 0.7;
+}
+
+.chairit-hours__exceptions {
+	margin-top: 1.25em;
+}
+
+.chairit-hours__exceptions-title {
+	margin: 0 0 0.4em;
+	font-weight: 600;
+}
+
+.chairit-hours__exceptions ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chairit-hours__exceptions li {
+	padding: 0.25em 0;
+}
+
+.chairit-hours__note {
+	opacity: 0.7;
+}
+
+.chairit-hours .chairit-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

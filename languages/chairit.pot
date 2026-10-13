@@ -1,0 +1,4199 @@
+# Copyright (C) 2026 Ton Bogers
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ChairIt 1.0.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chairit\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-09T19:39:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: chairit\n"
+
+#. Plugin Name of the plugin
+#: chairit.php
+#: admin/class-chairit-admin.php:123
+#: admin/class-chairit-admin.php:124
+#: public/class-chairit-blocks.php:36
+msgid "ChairIt"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: chairit.php
+msgid "https://chair-it.nl"
+msgstr ""
+
+#. Description of the plugin
+#: chairit.php
+msgid "Online booking and appointment management for hair salons, barbershops and beauty, nail and lash studios."
+msgstr ""
+
+#. Author of the plugin
+#: chairit.php
+msgid "Ton Bogers"
+msgstr ""
+
+#: admin/class-chairit-admin-agenda.php:58
+#: admin/class-chairit-admin.php:134
+msgid "Agenda"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:75
+#: admin/class-chairit-admin-clients.php:104
+#: admin/class-chairit-admin-crud-page.php:191
+#: admin/class-chairit-admin-locations.php:53
+#: admin/class-chairit-admin-service-categories.php:53
+#: admin/class-chairit-admin-services.php:72
+#: admin/class-chairit-admin-staff.php:72
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:90
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:54
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:80
+#: includes/class-chairit-agenda.php:466
+#: includes/class-chairit-agenda.php:598
+#: includes/class-chairit-booking-api.php:321
+#: includes/class-chairit-booking.php:600
+#: public/class-chairit-booking-block.php:386
+msgid "This appointment could not be found."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:83
+msgid "Appointment confirmed. The client has been emailed."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:84
+msgid "Request declined. The client has been emailed."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:85
+msgid "Appointment cancelled. The client has been emailed."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:86
+msgid "Marked as no-show."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:87
+msgid "No-show undone."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:117
+#: admin/class-chairit-admin-appointments.php:190
+#: admin/class-chairit-admin-clients.php:408
+#: admin/class-chairit-admin.php:135
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:303
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:534
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:733
+msgid "Appointments"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:183
+msgid "Upcoming"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:184
+#: includes/class-chairit-appointments.php:49
+msgid "Awaiting confirmation"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:185
+msgid "Past"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:186
+#: includes/class-chairit-appointments.php:51
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:536
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:736
+msgid "Cancelled"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:212
+#: admin/class-chairit-admin-appointments.php:236
+#: admin/class-chairit-admin-clients.php:415
+#: includes/class-chairit-mailer.php:154
+#: includes/class-chairit-mailer.php:444
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:275
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:732
+#: public/class-chairit-agenda-block.php:289
+#: public/class-chairit-booking-block.php:331
+#: public/class-chairit-booking-block.php:391
+#: blocks/agenda/index.js:25
+#: blocks/booking/index.js:26
+#: blocks/opening-hours/index.js:43
+#: blocks/price-list/index.js:69
+#: blocks/team/index.js:38
+msgid "Location"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:213
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:276
+#: blocks/booking/index.js:29
+#: blocks/price-list/index.js:72
+#: blocks/team/index.js:40
+msgid "All locations"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:217
+msgid "Filter"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:232
+#: includes/class-chairit-mailer.php:442
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: public/class-chairit-agenda-block.php:324
+msgid "Time"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:233
+#: admin/class-chairit-admin-clients.php:259
+#: includes/class-chairit-mailer.php:449
+#: pro__premium_only/admin/class-chairit-admin-sms.php:432
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: public/class-chairit-agenda-block.php:309
+msgid "Client"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:234
+#: admin/class-chairit-admin-clients.php:413
+#: admin/class-chairit-admin-services.php:200
+#: includes/class-chairit-mailer.php:150
+#: includes/class-chairit-mailer.php:440
+#: includes/class-chairit-privacy.php:154
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: pro__premium_only/includes/class-chairit-email-templates.php:211
+#: public/class-chairit-agenda-block.php:319
+#: public/class-chairit-booking-block.php:332
+#: blocks/booking/index.js:13
+msgid "Treatment"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:235
+#: admin/class-chairit-admin-clients.php:414
+#: includes/class-chairit-mailer.php:153
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:732
+#: public/class-chairit-agenda-block.php:290
+#: public/class-chairit-booking-block.php:333
+#: blocks/booking/index.js:13
+msgid "Staff member"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:237
+#: admin/class-chairit-admin-clients.php:416
+#: admin/class-chairit-admin-locations.php:126
+#: admin/class-chairit-admin-service-categories.php:110
+#: admin/class-chairit-admin-staff.php:167
+#: includes/class-chairit-mailer.php:446
+#: includes/class-chairit-privacy.php:158
+#: pro__premium_only/admin/class-chairit-admin-sms.php:309
+#: pro__premium_only/admin/class-chairit-admin-sms.php:435
+#: pro__premium_only/admin/class-chairit-admin-sms.php:537
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: public/class-chairit-booking-block.php:395
+msgid "Status"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:238
+#: admin/class-chairit-admin-hours-fields.php:70
+#: admin/class-chairit-admin-hours-fields.php:144
+#: pro__premium_only/admin/class-chairit-admin-sms.php:310
+msgid "Actions"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:245
+msgid "No appointments here"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:246
+msgid "Appointments booked online appear here. Add the \"Book an appointment\" block to a page to get started."
+msgstr ""
+
+#. translators: %d: number of no-shows.
+#: admin/class-chairit-admin-appointments.php:318
+#, php-format
+msgid "%d× no-show"
+msgid_plural "%d× no-show"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-chairit-admin-appointments.php:334
+#: public/class-chairit-agenda-block.php:352
+msgid "Confirm"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:335
+#: public/class-chairit-agenda-block.php:353
+msgid "Decline"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:335
+msgid "Decline this request? The client will be emailed."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:338
+#: admin/class-chairit-admin-crud-page.php:360
+#: public/class-chairit-agenda-block.php:342
+msgid "Cancel"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:338
+msgid "Cancel this appointment? The client will be emailed."
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:342
+#: includes/class-chairit-appointments.php:53
+#: public/class-chairit-agenda-block.php:357
+msgid "No-show"
+msgstr ""
+
+#: admin/class-chairit-admin-appointments.php:345
+#: public/class-chairit-agenda-block.php:358
+msgid "Undo no-show"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:111
+#: includes/class-chairit-agenda.php:796
+#: includes/class-chairit-clients.php:152
+msgid "This client could not be found."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:111
+msgid "The client details have been deleted. Past appointments remain, without personal details."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:130
+msgid "Client saved."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:216
+#: admin/class-chairit-admin-clients.php:229
+#: admin/class-chairit-admin.php:136
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:214
+msgid "Clients"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:226
+msgid "Every client who books online appears here automatically, with their history. Add notes, such as the products you used or what the client prefers, to help them well next time."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:231
+#: admin/class-chairit-admin-services.php:179
+msgid "All"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:232
+#: admin/class-chairit-admin-clients.php:263
+#: admin/class-chairit-admin.php:271
+#: includes/class-chairit-privacy.php:132
+msgid "Newsletter"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:250
+msgid "Search clients"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:252
+msgid "Name, email or phone"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:260
+#: admin/class-chairit-admin-clients.php:346
+msgid "Visits"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:261
+#: admin/class-chairit-admin-clients.php:348
+msgid "Last visit"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:262
+#: admin/class-chairit-admin-clients.php:349
+msgid "Next appointment"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:270
+msgid "No clients found"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:270
+msgid "No clients yet"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:271
+msgid "Try another name, email address or phone number."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:271
+msgid "Clients appear here automatically after their first online booking."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:296
+msgid "Subscribed"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:305
+#: public/class-chairit-agenda-block.php:285
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: admin/class-chairit-admin-clients.php:308
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:310
+#: public/class-chairit-agenda-block.php:286
+msgid "Next"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:326
+msgid "All clients"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:344
+#: includes/class-chairit-privacy.php:120
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:58
+#: public/class-chairit-agenda-block.php:316
+#: public/class-chairit-booking-block.php:357
+msgid "Email"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:345
+#: admin/class-chairit-admin-locations.php:123
+#: admin/class-chairit-admin-locations.php:199
+#: includes/class-chairit-privacy.php:124
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:58
+#: public/class-chairit-agenda-block.php:317
+#: public/class-chairit-booking-block.php:358
+msgid "Phone"
+msgstr ""
+
+#. translators: %d: number of cancelled appointments.
+#: admin/class-chairit-admin-clients.php:346
+#, php-format
+msgid "%d cancelled"
+msgid_plural "%d cancelled"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cancelled appointments.
+#: admin/class-chairit-admin-clients.php:347
+#: admin/class-chairit-admin-pro-previews.php:33
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:355
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:535
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:737
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:125
+msgid "No-shows"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:350
+msgid "Usual treatment"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:351
+msgid "Usual staff member"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:352
+msgid "Client since"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:362
+msgid "Notes"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:363
+msgid "E.g. products and settings used, and what the client prefers."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:365
+msgid "Only visible to the salon. Do not write down health information (such as allergies) without the client’s explicit permission."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:370
+msgid "Has given permission to receive the newsletter"
+msgstr ""
+
+#. translators: %s: date.
+#: admin/class-chairit-admin-clients.php:371
+#, php-format
+msgid "Permission given on %s."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:373
+#: public/class-chairit-agenda-block.php:340
+msgid "Save"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:380
+#: admin/class-chairit-admin-clients.php:394
+msgid "Delete client details"
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:381
+msgid "Deletes the name, email address, phone number and notes of this client, for example at their request. Appointments remain in the agenda without personal details."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:393
+msgid "Delete all details of this client? This cannot be undone."
+msgstr ""
+
+#: admin/class-chairit-admin-clients.php:412
+#: includes/class-chairit-privacy.php:150
+#: public/class-chairit-booking-block.php:334
+#: blocks/booking/index.js:13
+msgid "Date and time"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:202
+msgid "Activated."
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:202
+msgid "Deactivated."
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:206
+msgid "Deleted."
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:225
+#: public/class-chairit-agenda-block.php:364
+msgid "Saved."
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:359
+msgid "Save changes"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:389
+#: pro__premium_only/admin/class-chairit-admin-sms.php:330
+msgid "Edit"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:393
+msgid "Deactivate"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:395
+msgid "Activate"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:402
+#: pro__premium_only/admin/class-chairit-admin-sms.php:337
+#: public/class-chairit-agenda-block.php:344
+msgid "Delete"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:415
+#: admin/class-chairit-admin-crud-page.php:427
+msgid "Active"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:415
+msgid "Inactive"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:452
+msgid "Photo"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:453
+msgid "Choose a photo"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:454
+msgid "Use this photo"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:461
+msgid "Choose photo"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:463
+msgid "Remove photo"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:477
+#: admin/class-chairit-admin-service-categories.php:109
+msgid "Order"
+msgstr ""
+
+#: admin/class-chairit-admin-crud-page.php:479
+msgid "Lower numbers are shown first."
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:42
+#: blocks/opening-hours/index.js:41
+msgid "Opening hours"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:43
+msgid "Your regular weekly schedule. Use several time slots only if the salon really closes in between; breaks of your staff are set in their schedule."
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:44
+msgid "The opening hours have not been set yet. A suggestion has been filled in; adjust it and save."
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:45
+#: admin/class-chairit-admin-hours-fields.php:125
+msgid "Open"
+msgstr ""
+
+#. translators: %s: day of the week.
+#: admin/class-chairit-admin-hours-fields.php:47
+#, php-format
+msgid "Open on %s"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:48
+#: admin/class-chairit-admin-locations.php:174
+#: public/class-chairit-opening-hours-block.php:288
+#: public/class-chairit-opening-hours-block.php:318
+#: public/class-chairit-opening-hours-block.php:387
+msgid "Closed"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:67
+#: public/class-chairit-agenda-block.php:287
+msgid "Day"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:69
+#: admin/class-chairit-admin-hours-fields.php:142
+msgid "Hours"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:97
+msgid "Copy these hours to all days"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:98
+msgid "Copy to all days"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:123
+msgid "Exceptions"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:124
+msgid "Closed on a public holiday, or open at different times (for example closing an hour earlier)? Add an exception. It always takes precedence over the weekly schedule. Past exceptions are hidden."
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:126
+msgid "Open on this date"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:127
+msgid "Closed all day"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:128
+msgid "Add exception"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:129
+msgid "No exceptions yet."
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:130
+msgid "Public holiday"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:139
+#: admin/class-chairit-admin-hours-fields.php:215
+#: includes/class-chairit-mailer.php:441
+#: pro__premium_only/admin/class-chairit-admin-sms.php:431
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: public/class-chairit-agenda-block.php:323
+msgid "Date"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:140
+#: admin/class-chairit-admin-hours-fields.php:221
+msgid "Until (optional)"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:143
+#: admin/class-chairit-admin-hours-fields.php:242
+#: includes/class-chairit-mailer.php:451
+#: includes/class-chairit-privacy.php:162
+#: public/class-chairit-agenda-block.php:333
+msgid "Note"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:246
+#: public/class-chairit-agenda-block.php:322
+#: public/class-chairit-booking-block.php:413
+msgid "Remove"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:276
+msgid "Add time slot"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:291
+#: includes/class-chairit-mailer.php:152
+msgid "Start time"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:293
+msgid "End time"
+msgstr ""
+
+#: admin/class-chairit-admin-hours-fields.php:294
+msgid "Remove time slot"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:23
+#: admin/class-chairit-admin-staff.php:165
+#: admin/class-chairit-admin-staff.php:296
+#: admin/class-chairit-admin-staff.php:297
+#: admin/class-chairit-admin.php:139
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:217
+#: pro__premium_only/blocks/locations/index.js:35
+msgid "Locations"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:33
+#: admin/class-chairit-admin-locations.php:42
+msgid "Add location"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:33
+msgid "Edit location"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:121
+#: admin/class-chairit-admin-locations.php:189
+#: admin/class-chairit-admin-service-categories.php:106
+#: admin/class-chairit-admin-service-categories.php:145
+#: admin/class-chairit-admin-services.php:300
+#: admin/class-chairit-admin-staff.php:164
+#: admin/class-chairit-admin-staff.php:212
+#: includes/class-chairit-privacy.php:116
+#: pro__premium_only/admin/class-chairit-admin-sms.php:306
+#: pro__premium_only/admin/class-chairit-admin-sms.php:489
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:58
+#: public/class-chairit-agenda-block.php:315
+#: public/class-chairit-booking-block.php:356
+msgid "Name"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:122
+#: admin/class-chairit-admin-locations.php:194
+msgid "Address"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:124
+#: public/class-chairit-agenda-block.php:284
+msgid "Today"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:125
+#: admin/class-chairit-admin-services.php:204
+#: admin/class-chairit-admin-staff.php:42
+#: admin/class-chairit-admin.php:133
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:215
+msgid "Staff"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:131
+msgid "No locations yet."
+msgstr ""
+
+#. translators: %s: name of the location.
+#: admin/class-chairit-admin-locations.php:146
+#, php-format
+msgid "Delete location \"%s\"?"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:172
+msgid "Opening hours not set"
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:207
+msgid "Optional. A photo of the salon or its entrance, shown in the Locations block. A landscape photo works best."
+msgstr ""
+
+#: admin/class-chairit-admin-locations.php:211
+msgid "Clients can book at this location."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:36
+#: pro__premium_only/includes/class-chairit-review-emails.php:155
+msgid "Thank-you email and reviews"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:39
+#: admin/class-chairit-admin-pro-previews.php:88
+#: pro__premium_only/includes/class-chairit-online-payments.php:728
+#: pro__premium_only/includes/class-chairit-online-payments.php:729
+msgid "Online payments"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:42
+#: pro__premium_only/admin/class-chairit-admin-sms.php:272
+#: pro__premium_only/includes/class-chairit-sms.php:112
+msgid "SMS"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:45
+#: pro__premium_only/admin/class-chairit-admin-emails.php:111
+#: pro__premium_only/includes/class-chairit-email-templates.php:42
+msgid "Emails"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:56
+#: admin/class-chairit-admin-pro-previews.php:133
+msgid "Pro"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:63
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:156
+msgid "Fewer empty chairs: remind clients of their appointment, and limit online booking for clients who did not show up before."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:64
+#: pro__premium_only/admin/class-chairit-admin-sms.php:491
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:128
+#: pro__premium_only/includes/class-chairit-reminders.php:70
+msgid "Reminder"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:64
+#: admin/class-chairit-admin-pro-previews.php:102
+#: admin/class-chairit-admin.php:238
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:128
+msgid "hours before the appointment"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:65
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:129
+msgid "After"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:65
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:129
+#: public/class-chairit-agenda-block.php:313
+msgid "no-shows"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:67
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:149
+msgid "Then the client"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:68
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:170
+msgid "can only request appointments"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:68
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:171
+msgid "cannot book online"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:77
+#: pro__premium_only/includes/class-chairit-review-emails.php:192
+msgid "After the appointment, clients receive a short thank-you with a button to leave a review. Regular clients receive it at most once every 30 days. You can change the text under Emails."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:78
+#: pro__premium_only/includes/class-chairit-review-emails.php:159
+msgid "Send"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:78
+#: pro__premium_only/includes/class-chairit-review-emails.php:168
+msgid "hours after the appointment"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:79
+#: pro__premium_only/includes/class-chairit-review-emails.php:175
+msgid "Review link"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:87
+#: pro__premium_only/includes/class-chairit-online-payments.php:740
+msgid "Clients can pay for their treatment when booking: with iDEAL, Bancontact, card and other methods you enable in Mollie. The money goes straight to your own Mollie account. When a client cancels in time, or you cancel or decline an appointment, ChairIt refunds the payment. Treatments with a \"from\" price or a price on request are always paid at the salon."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:88
+#: pro__premium_only/includes/class-chairit-online-payments.php:764
+msgid "Clients can pay online when booking"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:89
+#: pro__premium_only/includes/class-chairit-online-payments.php:730
+msgid "Mollie API key"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:91
+#: pro__premium_only/includes/class-chairit-online-payments.php:731
+msgid "Pay in advance"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:92
+#: pro__premium_only/includes/class-chairit-online-payments.php:795
+msgid "Nobody: clients choose"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:92
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:328
+#: pro__premium_only/includes/class-chairit-online-payments.php:796
+msgid "New clients"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:92
+#: pro__premium_only/includes/class-chairit-online-payments.php:797
+msgid "Clients who did not show up before"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:92
+#: includes/class-chairit-services.php:60
+#: pro__premium_only/includes/class-chairit-online-payments.php:798
+#: public/class-chairit-agenda-block.php:291
+msgid "Everyone"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:101
+msgid "Send text messages at moments you choose, such as a reminder 24 hours before the appointment, a thank-you after the visit, or a message when an appointment is confirmed or cancelled. With your own text, via your own account at Twilio."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:102
+#: pro__premium_only/admin/class-chairit-admin-sms.php:307
+#: pro__premium_only/admin/class-chairit-admin-sms.php:513
+#: public/class-chairit-booking-block.php:392
+msgid "When"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:103
+#: admin/class-chairit-admin-pro-previews.php:116
+#: pro__premium_only/admin/class-chairit-admin-emails.php:233
+#: pro__premium_only/admin/class-chairit-admin-sms.php:308
+#: pro__premium_only/admin/class-chairit-admin-sms.php:527
+msgid "Text"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:103
+#: pro__premium_only/includes/class-chairit-sms.php:316
+msgid "Hi {client_name}, this is a reminder of your appointment at {site_name} on {date} at {time}. Can’t make it? {link}"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:104
+#: pro__premium_only/admin/class-chairit-admin-sms.php:274
+#: pro__premium_only/admin/class-chairit-admin-sms.php:475
+msgid "Add trigger"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:113
+msgid "Write the emails in your own words: change the subject, heading and text of every email to clients and to the salon, put your logo above them, and send yourself a test email."
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:114
+#: pro__premium_only/admin/class-chairit-admin-emails.php:167
+msgid "Logo above the emails"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:114
+#: pro__premium_only/admin/class-chairit-admin-emails.php:174
+msgid "Choose logo"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:115
+#: pro__premium_only/admin/class-chairit-admin-emails.php:217
+msgid "Subject"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:117
+#: pro__premium_only/admin/class-chairit-admin-emails.php:243
+msgid "Save and send test email"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:131
+#: admin/class-chairit-admin-pro-previews.php:156
+msgid "Available in ChairIt Pro"
+msgstr ""
+
+#: admin/class-chairit-admin-pro-previews.php:132
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:41
+msgid "Export newsletter list (CSV)"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:23
+#: admin/class-chairit-admin.php:138
+msgid "Categories"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:33
+#: admin/class-chairit-admin-service-categories.php:42
+msgid "Add category"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:33
+msgid "Edit category"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:101
+msgid "Categories are the headings of your price list, in this order."
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:107
+#: admin/class-chairit-admin-service-categories.php:151
+#: admin/class-chairit-admin-services.php:322
+#: public/class-chairit-agenda-block.php:334
+msgid "Description"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:108
+#: admin/class-chairit-admin-services.php:42
+#: admin/class-chairit-admin-staff.php:168
+#: admin/class-chairit-admin-staff.php:462
+#: admin/class-chairit-admin.php:137
+#: blocks/booking/index.js:74
+msgid "Treatments"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:115
+msgid "No categories yet. You can also create one while adding a treatment."
+msgstr ""
+
+#. translators: %s: name of the category.
+#: admin/class-chairit-admin-service-categories.php:123
+#, php-format
+msgid "Delete category \"%s\"?"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:147
+#: admin/class-chairit-admin-services.php:402
+msgid "For example: Colour, Nails or Massage"
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:153
+msgid "Optional. Shown under the heading in the price list."
+msgstr ""
+
+#: admin/class-chairit-admin-service-categories.php:155
+msgid "Show this category in the price list."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:52
+#: admin/class-chairit-admin-services.php:61
+msgid "Add treatment"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:52
+msgid "Edit treatment"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:173
+msgid "Filter by audience"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:201
+#: admin/class-chairit-admin-services.php:306
+#: admin/class-chairit-admin-services.php:307
+#: public/class-chairit-agenda-block.php:336
+msgid "For"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:202
+#: admin/class-chairit-admin-services.php:328
+#: public/class-chairit-agenda-block.php:331
+#: public/class-chairit-booking-block.php:394
+msgid "Duration"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:203
+#: admin/class-chairit-admin-services.php:366
+#: includes/class-chairit-mailer.php:155
+#: includes/class-chairit-mailer.php:445
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+#: public/class-chairit-booking-block.php:393
+msgid "Price"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:211
+msgid "No treatments yet"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:212
+msgid "Build your price list: add treatments with a duration and a price."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:214
+msgid "Add your first treatment"
+msgstr ""
+
+#. translators: %s: name of the treatment.
+#: admin/class-chairit-admin-services.php:233
+#, php-format
+msgid "Delete treatment \"%s\"?"
+msgstr ""
+
+#. translators: %s: duration, for example "35 min".
+#: admin/class-chairit-admin-services.php:241
+#, php-format
+msgid "incl. %s processing time"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:261
+msgid "Nobody yet"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:302
+msgid "For example: Haircut, Manicure or Lash lift"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:316
+msgid "\"Everyone\" appears in every part of the price list."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:324
+msgid "Including advice and aftercare tips."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:334
+#: admin/class-chairit-admin-services.php:349
+#: admin/class-chairit-admin-staff.php:444
+#: public/class-chairit-agenda-block.php:332
+msgid "min"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:336
+msgid "Quick choice"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:354
+#: public/class-chairit-agenda-block.php:296
+msgid "Processing time"
+msgstr ""
+
+#. translators: 1: input for the minutes of processing time, 2: input for the minutes after the start.
+#: admin/class-chairit-admin-services.php:357
+#, php-format
+msgid "%1$s processing time, starting %2$s after the start"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:361
+msgid "For example while colour or a lash lift develops: the staff member is free for another client in the meantime, and the time can be booked online. 0 = no processing time."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:372
+msgid "Price type"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:376
+msgid "\"From\" shows e.g. \"from € 35\", for treatments where the price can vary."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:378
+msgid "Show in the price list and allow bookings."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:391
+#: blocks/price-list/index.js:59
+msgid "Category"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:393
+msgid "— No category —"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:400
+msgid "+ New category"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:403
+msgid "New category"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:418
+msgid "Who performs this treatment?"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:418
+msgid "Clients can only book this treatment with the selected staff members."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:424
+msgid "There are no staff members yet."
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:426
+msgid "Add a staff member"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:439
+#: admin/class-chairit-admin-staff.php:310
+msgid "inactive"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:445
+msgid "Select all"
+msgstr ""
+
+#: admin/class-chairit-admin-services.php:446
+msgid "Select none"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:52
+#: admin/class-chairit-admin-staff.php:61
+msgid "Add staff member"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:52
+msgid "Edit staff member"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:166
+#: admin/class-chairit-admin-staff.php:234
+msgid "WordPress user"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:173
+msgid "No staff members yet."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: admin/class-chairit-admin-staff.php:190
+#, php-format
+msgid "Delete staff member \"%s\"?"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:222
+msgid "Introduction"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:224
+msgid "A short, personal story. Clients see it when choosing a staff member and in the Team block."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:229
+msgid "Color"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:231
+msgid "Used to recognise this staff member in the schedule."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:240
+msgid "— None —"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:244
+msgid "Optional. Link a WordPress user so this staff member can log in to the team agenda. Give the user the role \"Salon staff\" (or Administrator)."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:249
+msgid "This user cannot open the agenda yet."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:251
+msgid "Change the role"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:256
+msgid "Clients can book this staff member."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:270
+msgid "Optional. A square photo works best. Without a photo, the initials are shown."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:314
+msgid "Where this staff member works."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:332
+msgid "No working days"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:332
+msgid "No schedule yet"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:354
+msgid "No schedule yet. The opening hours of this location have been filled in; adjust them and save."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:364
+#: admin/class-chairit-admin-staff.php:388
+msgid "No schedule yet. Switch on the days this staff member works at this location."
+msgstr ""
+
+#. translators: %s: name of the location.
+#: admin/class-chairit-admin-staff.php:380
+#, php-format
+msgid "Schedule at %s"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:381
+msgid "The regular working hours at this location. Clients can only book within these hours and the opening hours."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:383
+#: admin/class-chairit-admin-staff.php:406
+msgid "Works"
+msgstr ""
+
+#. translators: %s: day of the week.
+#: admin/class-chairit-admin-staff.php:385
+#, php-format
+msgid "Works on %s"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:386
+#: admin/class-chairit-admin-staff.php:408
+msgid "Day off"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:392
+msgid "Use the opening hours"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:404
+msgid "Absence"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:405
+msgid "Days off, holidays or sick leave, or different working hours on a specific day. Clients cannot book during absence. Past absence is hidden."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:407
+msgid "Works on this date"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:409
+msgid "Add absence"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:410
+msgid "No absence planned."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:411
+msgid "Holiday"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:432
+#: public/class-chairit-agenda-block.php:297
+msgid "Break"
+msgstr ""
+
+#. translators: 1: input for the start time, 2: input for the length in minutes.
+#: admin/class-chairit-admin-staff.php:435
+#, php-format
+msgid "Every working day at %1$s for %2$s"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:436
+msgid "Start of the break"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:443
+msgid "Length of the break"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:447
+msgid "Clients cannot book during the break. You can move it per day in the agenda, for example when an appointment runs late. 0 minutes = no break."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:467
+msgid "There are no treatments yet."
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:469
+msgid "Add a treatment"
+msgstr ""
+
+#: admin/class-chairit-admin-staff.php:489
+msgid "Clients can only book these treatments with this staff member."
+msgstr ""
+
+#: admin/class-chairit-admin-upgrade.php:55
+#: admin/class-chairit-admin.php:155
+msgid "ChairIt Pro"
+msgstr ""
+
+#: admin/class-chairit-admin-upgrade.php:56
+msgid "Everything in the free version stays free. ChairIt Pro adds tools for growing salons:"
+msgstr ""
+
+#: admin/class-chairit-admin-upgrade.php:73
+msgid "Start free trial"
+msgstr ""
+
+#: admin/class-chairit-admin-upgrade.php:75
+msgid "Upgrade to ChairIt Pro"
+msgstr ""
+
+#: admin/class-chairit-admin-upgrade.php:78
+msgid "ChairIt Pro will be available soon."
+msgstr ""
+
+#: admin/class-chairit-admin.php:140
+#: admin/class-chairit-admin.php:453
+msgid "Settings"
+msgstr ""
+
+#: admin/class-chairit-admin.php:205
+msgid "General"
+msgstr ""
+
+#: admin/class-chairit-admin.php:212
+msgid "Enabled"
+msgstr ""
+
+#: admin/class-chairit-admin.php:220
+msgid "Currency"
+msgstr ""
+
+#: admin/class-chairit-admin.php:229
+msgid "Online booking"
+msgstr ""
+
+#: admin/class-chairit-admin.php:234
+msgid "Confirmation"
+msgstr ""
+
+#: admin/class-chairit-admin.php:235
+msgid "Phone number"
+msgstr ""
+
+#: admin/class-chairit-admin.php:238
+msgid "Cancel online"
+msgstr ""
+
+#: admin/class-chairit-admin.php:238
+msgid "Clients can cancel via the link in their email until this many hours before the appointment. 0 = not online."
+msgstr ""
+
+#: admin/class-chairit-admin.php:239
+msgid "Book at least"
+msgstr ""
+
+#: admin/class-chairit-admin.php:239
+msgid "hours in advance"
+msgstr ""
+
+#: admin/class-chairit-admin.php:240
+msgid "Book up to"
+msgstr ""
+
+#: admin/class-chairit-admin.php:240
+msgid "days ahead"
+msgstr ""
+
+#: admin/class-chairit-admin.php:241
+msgid "Notifications to"
+msgstr ""
+
+#: admin/class-chairit-admin.php:241
+msgid "New bookings and cancellations are sent here. Empty = the site admin email address."
+msgstr ""
+
+#: admin/class-chairit-admin.php:267
+msgid "Clients and privacy"
+msgstr ""
+
+#: admin/class-chairit-admin.php:274
+msgid "Keep client details"
+msgstr ""
+
+#: admin/class-chairit-admin.php:283
+msgid "months after the last visit"
+msgstr ""
+
+#: admin/class-chairit-admin.php:284
+msgid "After this, name, email address, phone number and notes are deleted automatically; appointments remain without personal details. Clients subscribed to the newsletter are kept until they unsubscribe. 0 = keep."
+msgstr ""
+
+#: admin/class-chairit-admin.php:291
+msgid "Time steps"
+msgstr ""
+
+#: admin/class-chairit-admin.php:337
+msgid "Confirm immediately"
+msgstr ""
+
+#: admin/class-chairit-admin.php:337
+msgid "The appointment is fixed as soon as the client books. Client and salon receive an email."
+msgstr ""
+
+#: admin/class-chairit-admin.php:338
+msgid "Salon approves"
+msgstr ""
+
+#: admin/class-chairit-admin.php:338
+msgid "The client sends a request; you confirm or decline it under ChairIt > Appointments."
+msgstr ""
+
+#: admin/class-chairit-admin.php:362
+msgid "Clients must enter a phone number when booking"
+msgstr ""
+
+#: admin/class-chairit-admin.php:363
+msgid "Useful if you call clients, or send text messages about their appointment."
+msgstr ""
+
+#: admin/class-chairit-admin.php:375
+msgid "Ask clients for permission to send them news and offers"
+msgstr ""
+
+#: admin/class-chairit-admin.php:376
+msgid "Adds an unticked checkbox to the booking form. You can export the addresses under ChairIt > Clients."
+msgstr ""
+
+#: admin/class-chairit-admin.php:388
+msgid "Clients can start an appointment every … minutes, e.g. 09:00, 09:15, 09:30."
+msgstr ""
+
+#: admin/class-chairit-admin.php:400
+msgid "ChairIt is active on the website"
+msgstr ""
+
+#: admin/class-chairit-admin.php:413
+msgid "Used for the prices of treatments."
+msgstr ""
+
+#: includes/class-chairit-activator.php:40
+msgid "Main location"
+msgstr ""
+
+#: includes/class-chairit-agenda-api.php:396
+#: includes/class-chairit-time-blocks.php:185
+msgid "This blocked time could not be found."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:75
+msgid "Salon staff"
+msgstr ""
+
+#: includes/class-chairit-agenda.php:148
+#: includes/class-chairit-agenda.php:688
+#: includes/class-chairit-time-blocks.php:76
+msgid "This location does not exist."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:151
+#: includes/class-chairit-agenda.php:696
+#: includes/class-chairit-agenda.php:836
+#: includes/class-chairit-booking.php:439
+#: includes/class-chairit-time-blocks.php:90
+#: includes/class-chairit-time-blocks.php:111
+msgid "Choose a date and time."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:213
+msgid "Absent"
+msgstr ""
+
+#: includes/class-chairit-agenda.php:379
+#: includes/class-chairit-booking.php:143
+#: includes/class-chairit-booking.php:420
+msgid "This treatment or location is not available."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:400
+#: includes/class-chairit-agenda.php:546
+#: includes/class-chairit-booking.php:446
+msgid "It is very busy right now. Please try again."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:469
+#: public/class-chairit-agenda-block.php:369
+msgid "This appointment can no longer be changed."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:563
+#: includes/class-chairit-clients.php:168
+#: includes/class-chairit-repository.php:297
+#: includes/class-chairit-time-blocks.php:170
+#: includes/class-chairit-time-blocks.php:194
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:601
+#: includes/class-chairit-booking.php:626
+msgid "This change is not possible for this appointment."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:632
+#: includes/class-chairit-agenda.php:723
+#, php-format
+msgid "%s already has an appointment at this time."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:636
+#, php-format
+msgid "This time is blocked for %s."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:642
+#, php-format
+msgid "%s is absent on this day."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:645
+#, php-format
+msgid "This is outside the working hours of %s."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:649
+#, php-format
+msgid "This is during the break of %s."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:659
+#, php-format
+msgid "%s does not normally do all of these treatments."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-agenda.php:661
+#, php-format
+msgid "%s does not normally do this treatment."
+msgstr ""
+
+#. translators: %d: maximum minutes.
+#: includes/class-chairit-agenda.php:715
+#, php-format
+msgid "Choose a break between 5 and %d minutes on the same day."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:780
+#: includes/class-chairit-time-blocks.php:81
+msgid "This staff member does not work at this location."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:804
+msgid "Enter the name of the client."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:807
+#: includes/class-chairit-booking.php:537
+#: public/class-chairit-booking-block.php:389
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:810
+#: includes/class-chairit-booking.php:543
+msgid "Please enter a valid phone number."
+msgstr ""
+
+#: includes/class-chairit-agenda.php:839
+msgid "Choose a duration that ends on the same day."
+msgstr ""
+
+#: includes/class-chairit-appointments.php:48
+msgid "Awaiting payment"
+msgstr ""
+
+#: includes/class-chairit-appointments.php:50
+msgid "Confirmed"
+msgstr ""
+
+#: includes/class-chairit-appointments.php:52
+msgid "Declined"
+msgstr ""
+
+#: includes/class-chairit-appointments.php:77
+msgid "The appointment could not be saved. Please try again."
+msgstr ""
+
+#: includes/class-chairit-booking-api.php:260
+msgid "Your booking could not be processed."
+msgstr ""
+
+#: includes/class-chairit-booking-api.php:267
+msgid "Too many bookings in a short time. Please try again later or call us."
+msgstr ""
+
+#. translators: %d: maximum number of treatments.
+#: includes/class-chairit-booking.php:135
+#, php-format
+msgid "Choose between 1 and %d treatments."
+msgstr ""
+
+#: includes/class-chairit-booking.php:457
+msgid "Sorry, this time is no longer available. Please choose another time."
+msgstr ""
+
+#: includes/class-chairit-booking.php:534
+msgid "Please enter your name."
+msgstr ""
+
+#: includes/class-chairit-booking.php:540
+msgid "Please enter your phone number."
+msgstr ""
+
+#: includes/class-chairit-booking.php:603
+msgid "This appointment can no longer be cancelled online. Please contact the salon."
+msgstr ""
+
+#: includes/class-chairit-booking.php:630
+msgid "An appointment can only be marked as a no-show once it has started."
+msgstr ""
+
+#: includes/class-chairit-clients.php:369
+#: includes/class-chairit-clients.php:439
+msgid "Deleted client"
+msgstr ""
+
+#: includes/class-chairit-features.php:34
+msgid "Locations block with photo, \"open now\", route and booking button"
+msgstr ""
+
+#: includes/class-chairit-features.php:38
+msgid "Statistics: revenue, occupancy, busiest times, staff performance and CSV export"
+msgstr ""
+
+#: includes/class-chairit-features.php:42
+msgid "Reminder emails with a cancel button"
+msgstr ""
+
+#: includes/class-chairit-features.php:46
+msgid "Thank-you email after the visit, with an invitation to leave a review"
+msgstr ""
+
+#: includes/class-chairit-features.php:50
+msgid "No-show rule: repeat no-shows can only request appointments, or cannot book online"
+msgstr ""
+
+#: includes/class-chairit-features.php:54
+msgid "Export newsletter subscribers (CSV)"
+msgstr ""
+
+#: includes/class-chairit-features.php:58
+msgid "Your own email texts and logo, with a test email"
+msgstr ""
+
+#: includes/class-chairit-features.php:62
+msgid "Text messages (SMS) via Twilio: set your own triggers, such as a reminder 24 hours before"
+msgstr ""
+
+#: includes/class-chairit-features.php:66
+msgid "Online payments with Mollie when booking, with automatic refunds when clients cancel in time"
+msgstr ""
+
+#: includes/class-chairit-format.php:94
+#: includes/class-chairit-services.php:73
+#: public/class-chairit-booking-block.php:422
+msgid "On request"
+msgstr ""
+
+#. translators: %s: price, e.g. "€ 35".
+#: includes/class-chairit-format.php:98
+#: public/class-chairit-booking-block.php:421
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: includes/class-chairit-format.php:116
+#: public/class-chairit-booking-block.php:415
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: includes/class-chairit-format.php:120
+#: public/class-chairit-booking-block.php:417
+#, php-format
+msgid "%d h"
+msgstr ""
+
+#. translators: 1: number of hours, 2: number of minutes.
+#: includes/class-chairit-format.php:123
+#: public/class-chairit-booking-block.php:419
+#, php-format
+msgid "%1$d h %2$d min"
+msgstr ""
+
+#: includes/class-chairit-locations.php:183
+msgid "This location still has staff members. Remove them from this location first."
+msgstr ""
+
+#. translators: %s: first name of the client.
+#: includes/class-chairit-mailer.php:53
+#: pro__premium_only/includes/class-chairit-reminders.php:66
+#: pro__premium_only/includes/class-chairit-review-emails.php:82
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:58
+#: public/class-chairit-booking-block.php:374
+msgid "Request received"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: includes/class-chairit-mailer.php:60
+#, php-format
+msgid "We have received your appointment request – %s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:61
+msgid "Thank you for your request"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:62
+msgid "We will confirm your appointment as soon as possible. You will receive another email when it is confirmed."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:66
+msgid "Appointment confirmed"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: includes/class-chairit-mailer.php:68
+#, php-format
+msgid "Your appointment is confirmed – %s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:69
+#: pro__premium_only/includes/class-chairit-reminders.php:73
+#: public/class-chairit-booking-block.php:371
+msgid "See you soon!"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:70
+msgid "Your appointment is confirmed. The details are below; the attachment adds it to your calendar."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:75
+msgid "Appointment changed"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: includes/class-chairit-mailer.php:77
+#, php-format
+msgid "Your appointment has been changed – %s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:78
+msgid "Your appointment has been changed"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:80
+msgid "The salon has changed your appointment. The new details are below; the attachment updates your calendar."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:86
+msgid "Request declined"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: includes/class-chairit-mailer.php:88
+#, php-format
+msgid "Your appointment request – %s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:89
+msgid "Unfortunately, this time is not possible"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:90
+msgid "We are sorry, but we cannot confirm your appointment. Please choose another time or contact us."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:94
+msgid "Cancelled by the client"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: includes/class-chairit-mailer.php:96
+#: includes/class-chairit-mailer.php:104
+#, php-format
+msgid "Your appointment has been cancelled – %s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:97
+#: includes/class-chairit-mailer.php:105
+msgid "Your appointment has been cancelled"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:98
+msgid "You have cancelled this appointment. We hope to see you another time."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:102
+msgid "Cancelled by the salon"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:106
+msgid "The salon has cancelled this appointment. Please contact us to make a new one."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:110
+#: includes/class-chairit-mailer.php:113
+msgid "New appointment request"
+msgstr ""
+
+#. translators: 1: treatment, 2: client name.
+#: includes/class-chairit-mailer.php:112
+#, php-format
+msgid "New appointment request: %1$s – %2$s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:114
+msgid "Please confirm or decline this request."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:118
+#: includes/class-chairit-mailer.php:121
+#: public/class-chairit-agenda-block.php:293
+msgid "New appointment"
+msgstr ""
+
+#. translators: 1: treatment, 2: client name.
+#: includes/class-chairit-mailer.php:120
+#, php-format
+msgid "New appointment: %1$s – %2$s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:122
+msgid "A client has booked an appointment online."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:126
+#: includes/class-chairit-mailer.php:129
+msgid "Appointment cancelled by the client"
+msgstr ""
+
+#. translators: 1: treatment, 2: client name.
+#: includes/class-chairit-mailer.php:128
+#, php-format
+msgid "Cancelled: %1$s – %2$s"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:130
+msgid "This time is available again."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:149
+msgid "Name of the client"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:151
+msgid "Day and date of the appointment"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:156
+msgid "Name of the salon (website)"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:157
+msgid "Sentence about cancelling (with the button, or by phone when it is too late)"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:158
+msgid "Warning about earlier no-shows (only in emails to the salon)"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:197
+msgid "Can’t make it? Please cancel with the button below, so someone else can take your spot."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:199
+msgid "Can’t make it? Please let us know as soon as possible, so someone else can take your spot."
+msgstr ""
+
+#. translators: %d: number of times.
+#: includes/class-chairit-mailer.php:302
+#, php-format
+msgid "Note: this client did not show up %d time before."
+msgid_plural "Note: this client did not show up %d times before."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-chairit-mailer.php:352
+msgid "Open appointments"
+msgstr ""
+
+#: includes/class-chairit-mailer.php:365
+msgid "View or cancel appointment"
+msgstr ""
+
+#. translators: %s: phone number of the location.
+#: includes/class-chairit-mailer.php:379
+#, php-format
+msgid "Questions? Call us at %s."
+msgstr ""
+
+#: includes/class-chairit-mailer.php:443
+#: public/class-chairit-booking-block.php:390
+msgid "With"
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: includes/class-chairit-mailer.php:552
+#, php-format
+msgid "With %s"
+msgstr ""
+
+#. translators: %s: day of the week or date.
+#: includes/class-chairit-opening-hours.php:179
+#, php-format
+msgid "%s: enter a valid time."
+msgstr ""
+
+#. translators: %s: day of the week or date.
+#: includes/class-chairit-opening-hours.php:183
+#, php-format
+msgid "%s: the closing time must be later than the opening time."
+msgstr ""
+
+#. translators: %s: day of the week or date.
+#: includes/class-chairit-opening-hours.php:190
+#, php-format
+msgid "%s: add a time slot or mark it as closed."
+msgstr ""
+
+#. translators: %s: day of the week or date.
+#: includes/class-chairit-opening-hours.php:205
+#, php-format
+msgid "%s: the time slots overlap."
+msgstr ""
+
+#. translators: 1: day of the week or date, 2: maximum number of time slots.
+#: includes/class-chairit-opening-hours.php:218
+#, php-format
+msgid "%1$s: use at most %2$d time slots."
+msgstr ""
+
+#: includes/class-chairit-opening-hours.php:254
+msgid "Exception: enter a valid date."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-chairit-opening-hours.php:262
+#, php-format
+msgid "%s: the end date must be on or after the start date."
+msgstr ""
+
+#. translators: 1: date, 2: date.
+#: includes/class-chairit-opening-hours.php:298
+#, php-format
+msgid "The exceptions starting on %1$s and %2$s overlap."
+msgstr ""
+
+#. translators: 1: opening time, 2: closing time.
+#: includes/class-chairit-opening-hours.php:598
+#, php-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:73
+#: includes/class-chairit-privacy.php:87
+msgid "ChairIt clients and appointments"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:112
+msgid "Salon client"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:128
+msgid "Notes by the salon"
+msgstr ""
+
+#. translators: %s: date and time of consent.
+#: includes/class-chairit-privacy.php:135
+#, php-format
+msgid "Yes, since %s"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:137
+msgid "No"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:146
+msgid "Salon appointments"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:208
+msgid "ChairIt stores the details of clients who book an appointment. Adjust this text to your salon."
+msgstr ""
+
+#: includes/class-chairit-privacy.php:209
+msgid "Suggested text:"
+msgstr ""
+
+#: includes/class-chairit-privacy.php:210
+msgid "When you book an appointment we store your name, email address, phone number (optional), your note and the details of the appointment. We use these to plan the appointment, to send you emails about it, and to help you well on your next visit."
+msgstr ""
+
+#: includes/class-chairit-privacy.php:211
+msgid "We only send you news and offers if you have given permission for this. You can withdraw that permission at any time."
+msgstr ""
+
+#. translators: %d: number of months.
+#: includes/class-chairit-privacy.php:216
+#, php-format
+msgid "We delete your details %d month after your last visit."
+msgid_plural "We delete your details %d months after your last visit."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-chairit-privacy.php:221
+msgid "You can ask us to see or delete your details at any time."
+msgstr ""
+
+#: includes/class-chairit-repository.php:229
+msgid "Please enter a name."
+msgstr ""
+
+#: includes/class-chairit-repository.php:261
+msgid "Please choose an image as photo."
+msgstr ""
+
+#: includes/class-chairit-repository.php:288
+msgid "This item no longer exists."
+msgstr ""
+
+#. translators: 1: name of the location, 2: maximum minutes.
+#: includes/class-chairit-schedules.php:217
+#, php-format
+msgid "Break at %1$s: enter a start time and a length of at most %2$d minutes."
+msgstr ""
+
+#. translators: 1: name of the location, 2: error message.
+#: includes/class-chairit-schedules.php:367
+#, php-format
+msgid "Schedule %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: day of the week.
+#: includes/class-chairit-schedules.php:392
+#, php-format
+msgid "%s: the schedules of two locations overlap. A staff member cannot work at two locations at the same time."
+msgstr ""
+
+#: includes/class-chairit-service-categories.php:121
+msgid "This category still contains treatments. Move them to another category first."
+msgstr ""
+
+#: includes/class-chairit-services.php:57
+msgid "Women"
+msgstr ""
+
+#: includes/class-chairit-services.php:58
+msgid "Men"
+msgstr ""
+
+#: includes/class-chairit-services.php:59
+msgid "Kids"
+msgstr ""
+
+#: includes/class-chairit-services.php:71
+msgid "Fixed price"
+msgstr ""
+
+#: includes/class-chairit-services.php:72
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:269
+msgid "From"
+msgstr ""
+
+#. translators: 1: minimum minutes, 2: maximum minutes.
+#: includes/class-chairit-services.php:113
+#, php-format
+msgid "Enter a duration between %1$d and %2$d minutes."
+msgstr ""
+
+#: includes/class-chairit-services.php:125
+msgid "Enter a valid price, for example 35 or 42.50."
+msgstr ""
+
+#: includes/class-chairit-services.php:128
+msgid "Enter a price, or choose \"On request\"."
+msgstr ""
+
+#: includes/class-chairit-services.php:153
+msgid "One of the selected staff members does not exist."
+msgstr ""
+
+#: includes/class-chairit-services.php:176
+msgid "The processing time must start after the treatment begins and end at least 5 minutes before it is finished."
+msgstr ""
+
+#: includes/class-chairit-services.php:215
+msgid "The selected category does not exist."
+msgstr ""
+
+#: includes/class-chairit-services.php:302
+#: includes/class-chairit-staff.php:116
+msgid "One of the selected treatments does not exist."
+msgstr ""
+
+#: includes/class-chairit-services.php:384
+#: public/class-chairit-agenda-block.php:239
+#: public/class-chairit-booking-block.php:242
+msgid "Other"
+msgstr ""
+
+#: includes/class-chairit-staff.php:185
+msgid "The selected WordPress user does not exist."
+msgstr ""
+
+#: includes/class-chairit-staff.php:192
+msgid "This WordPress user is already linked to another staff member."
+msgstr ""
+
+#: includes/class-chairit-staff.php:210
+msgid "Choose at least one location."
+msgstr ""
+
+#: includes/class-chairit-staff.php:213
+msgid "One of the selected locations does not exist."
+msgstr ""
+
+#: includes/class-chairit-time-blocks.php:93
+msgid "The last day must be on or after the first day."
+msgstr ""
+
+#: includes/class-chairit-time-blocks.php:97
+msgid "Block at most a year at a time."
+msgstr ""
+
+#: includes/class-chairit-time-blocks.php:114
+msgid "The end time must be after the start time."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:62
+#: pro__premium_only/admin/class-chairit-admin-sms.php:110
+msgid "Sorry, you are not allowed to do this."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:77
+msgid "Emails saved."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:80
+msgid "The default text is back."
+msgstr ""
+
+#. translators: %s: email address of the salon.
+#: pro__premium_only/admin/class-chairit-admin-emails.php:86
+#, php-format
+msgid "Saved, and a test email was sent to %s."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:90
+msgid "Saved, but the test email could not be sent. Check the email settings of your website."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:121
+msgid "Change the texts of the emails ChairIt sends. The details of the appointment, the button and your phone number are always added. Leave a field empty for the default text, which follows the language of your website."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:127
+#: pro__premium_only/admin/class-chairit-admin-emails.php:148
+msgid "Save emails"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:129
+msgid "Logo"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:136
+msgid "Emails to clients"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:137
+msgid "Emails to the salon"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:168
+msgid "Choose a logo"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:169
+msgid "Use this logo"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:176
+msgid "Remove logo"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:177
+msgid "Without a logo of your own, the emails show the logo of your website (Appearance > Customize > Site identity), or else the name of your salon."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:185
+#: pro__premium_only/admin/class-chairit-admin-sms.php:532
+msgid "Placeholders you can use"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:212
+msgid "Customized"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:225
+msgid "Heading"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:237
+msgid "Every line becomes a paragraph."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-emails.php:249
+msgid "Restore default text"
+msgstr ""
+
+#. translators: 1: "Saved." message, 2: error message.
+#: pro__premium_only/admin/class-chairit-admin-sms.php:95
+#, php-format
+msgid "%1$s The test message could not be sent: %2$s"
+msgstr ""
+
+#. translators: 1: "Saved." message, 2: phone number.
+#: pro__premium_only/admin/class-chairit-admin-sms.php:99
+#, php-format
+msgid "%1$s A test message was sent to %2$s."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:120
+#: pro__premium_only/admin/class-chairit-admin-sms.php:228
+msgid "Settings saved."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:129
+msgid "Trigger deleted."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:149
+#: pro__premium_only/admin/class-chairit-admin-sms.php:160
+msgid "Trigger saved."
+msgstr ""
+
+#. translators: %s: name of the SMS provider, e.g. Twilio.
+#: pro__premium_only/admin/class-chairit-admin-sms.php:207
+#, php-format
+msgid "These are not valid login details for %s. Check them and try again."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:211
+msgid "The sender can be a name of at most 11 letters and digits (no spaces at the start), or a phone number."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:277
+msgid "Send your clients text messages at moments you choose, for example a reminder 24 hours before the appointment. Messages go only to clients who gave a phone number. You send them with your own account at an SMS provider, and pay the provider directly."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:280
+msgid "Connect your SMS account below first. Until then, no text messages are sent."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:293
+msgid "Triggers"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:297
+msgid "No triggers yet."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:299
+msgid "Add a reminder 24 hours before the appointment"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:328
+msgid "On"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:329
+#: public/class-chairit-agenda-block.php:305
+msgid "Off"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:336
+msgid "Delete this trigger?"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:352
+msgid "Connection"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:361
+#: pro__premium_only/admin/class-chairit-admin-sms.php:363
+msgid "SMS provider"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:379
+msgid "Remove login details"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:383
+msgid "Sender"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:385
+msgid "The name clients see as sender: at most 11 letters and digits, for example the name of your salon. Clients cannot reply to a name. In some countries (for example the United States) a name is not allowed."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:394
+msgid "Country"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:396
+msgid "For phone numbers without country code (such as 06 12345678)."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:400
+msgid "Test number"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:402
+msgid "Your own mobile number, for test messages."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:405
+msgid "Save settings"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:406
+#: pro__premium_only/admin/class-chairit-admin-sms.php:543
+msgid "Save and send test message"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:415
+msgid "Recent messages"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:417
+msgid "No text messages sent yet."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:423
+msgid "Sent"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:424
+msgid "Test"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:425
+msgid "Failed"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:426
+msgid "Skipped"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:427
+msgid "Sending"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:433
+msgid "Trigger"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:434
+msgid "Number"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:439
+msgid "Test message"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:439
+msgid "(deleted trigger)"
+msgstr ""
+
+#. translators: %d: number of SMS parts.
+#: pro__premium_only/admin/class-chairit-admin-sms.php:443
+#, php-format
+msgid "%d parts"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:475
+msgid "Edit trigger"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:480
+msgid "Back to SMS"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:492
+msgid "Only for yourself. Empty: the moment is used as name."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:496
+msgid "Before the appointment"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:497
+msgid "After the appointment"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:498
+#: pro__premium_only/includes/class-chairit-sms.php:294
+msgid "When an appointment is confirmed"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:499
+#: pro__premium_only/includes/class-chairit-sms.php:296
+msgid "When an appointment is cancelled"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:516
+msgid "hours before or after the appointment"
+msgstr ""
+
+#. translators: 1: number of characters, 2: number of SMS messages. Placeholders are counted as written.
+#: pro__premium_only/admin/class-chairit-admin-sms.php:531
+#, php-format
+msgid "%1$d characters · about %2$d SMS per client (placeholders are filled in, so the real length differs)"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:539
+msgid "On: send this text message automatically"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-sms.php:542
+msgid "Save trigger"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:99
+msgid "Booked on"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:164
+#: pro__premium_only/includes/class-chairit-pro.php:81
+msgid "Statistics"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:181
+msgid "Export appointments (CSV)"
+msgstr ""
+
+#. translators: %s: previous period, e.g. "1 Aug – 31 Aug 2026".
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:192
+#, php-format
+msgid "compared with %s"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:202
+msgid "No appointments in this period"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:203
+msgid "Choose another period, or come back when clients have booked online."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:211
+msgid "Appointments and revenue"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:212
+msgid "Busiest days and times"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:213
+msgid "Most popular treatments"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:219
+msgid "Audiences"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:220
+msgid "How far ahead clients book"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:221
+msgid "When clients book"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:236
+msgid "7 days"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:237
+msgid "30 days"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:238
+msgid "90 days"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:239
+msgid "This month"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:240
+msgid "Last month"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:241
+msgid "This year"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:242
+msgid "Last year"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:245
+msgid "Period"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:271
+#: public/class-chairit-agenda-block.php:330
+msgid "Until"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:282
+msgid "Apply"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:294
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:537
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:734
+msgid "Revenue"
+msgstr ""
+
+#. translators: 1: revenue already realised, 2: revenue expected.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:297
+#, php-format
+msgid "%1$s realised · %2$s expected"
+msgstr ""
+
+#. translators: 1: revenue already realised, 2: revenue expected.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:297
+msgid "From confirmed appointments"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:305
+msgid "Confirmed and awaiting confirmation"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:311
+msgid "Average spend"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:313
+msgid "Per appointment with a price"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:319
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:735
+msgid "Occupancy"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:321
+msgid "Booked time of the scheduled working hours"
+msgstr ""
+
+#. translators: %s: number of clients.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:331
+#, php-format
+msgid "of %s client"
+msgid_plural "of %s clients"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:337
+msgid "Returning clients"
+msgstr ""
+
+#. translators: %s: number of clients.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:340
+#, php-format
+msgid "%s client came back"
+msgid_plural "%s clients came back"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:346
+msgid "Cancellations"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:348
+msgid "Of all appointments made"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:357
+msgid "Of appointments that have taken place"
+msgstr ""
+
+#. translators: %s: difference in percentage points, e.g. "+2.5".
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:395
+#, php-format
+msgid "%s pt"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:403
+msgid "Nothing to compare with in the previous period"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:411
+msgid "Compared with the previous period"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:471
+msgid "Appointments and revenue over time"
+msgstr ""
+
+#. translators: 1: period, 2: appointments, 3: no-shows, 4: cancelled, 5: revenue.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:493
+#, php-format
+msgid "%1$s: %2$d appointments, %3$d no-shows, %4$d cancelled, %5$s"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:574
+msgid "Appointments per day and hour"
+msgstr ""
+
+#. translators: 1: day of the week, 2: hour, 3: number of appointments.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:592
+#, php-format
+msgid "%1$s %2$s:00 – %3$d appointment"
+msgid_plural "%1$s %2$s:00 – %3$d appointments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:602
+msgid "Darker = more appointments starting at that hour. Use it to plan staff and to promote quiet times."
+msgstr ""
+
+#. translators: %d: number of appointments.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:620
+#, php-format
+msgid "%d appointment"
+msgid_plural "%d appointments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:638
+msgid "New"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:639
+msgid "Returning"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:642
+msgid "clients"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:647
+msgid "Most loyal clients"
+msgstr ""
+
+#. translators: %d: number of visits.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:658
+#, php-format
+msgid "%d visit"
+msgid_plural "%d visits"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:718
+msgid "appointments"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:762
+msgid "No schedule in this period"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:779
+msgid "Same day"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:780
+msgid "1–2 days"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:781
+msgid "3–7 days"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:782
+msgid "1–2 weeks"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:783
+msgid "2–4 weeks"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:784
+msgid "More than a month"
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:808
+msgid "Bookings per hour of the day"
+msgstr ""
+
+#. translators: 1: hour, 2: number of bookings.
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:815
+#, php-format
+msgid "%1$s:00 – %2$d booking"
+msgid_plural "%1$s:00 – %2$d bookings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/admin/class-chairit-admin-statistics.php:824
+msgid "The moment clients made their booking. Evening peaks show how valuable online booking is outside opening hours."
+msgstr ""
+
+#: pro__premium_only/admin/class-chairit-newsletter-export.php:58
+msgid "Subscribed on"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-cm.php:77
+msgid "Product token"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-cm.php:89
+msgid "Create an account at cm.com and buy credit. You find the product token in the CM.com dashboard under Channels > SMS (or Messaging) > Gateway settings. You pay CM.com directly for the messages you send."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-cm.php:114
+msgid "Enter a valid CM.com product token under ChairIt > SMS."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-cm.php:154
+msgid "CM.com could not be reached. Please try again later."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-cm.php:170
+msgid "CM.com does not recognise this product token. Copy the product token of your SMS gateway again from the CM.com dashboard, and check that your account is active and has credit."
+msgstr ""
+
+#. translators: %s: error message from CM.com (in English).
+#: pro__premium_only/includes/class-chairit-cm.php:184
+#, php-format
+msgid "CM.com reported an error: %s"
+msgstr ""
+
+#. translators: %s: subject of the email.
+#: pro__premium_only/includes/class-chairit-email-templates.php:178
+#, php-format
+msgid "[Test] %s"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-email-templates.php:216
+msgid "Sample client"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-mollie.php:173
+msgid "Enter a valid Mollie API key under ChairIt > Settings."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-mollie.php:192
+msgid "Mollie could not be reached. Please try again later."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-mollie.php:205
+msgid "Mollie does not accept this API key."
+msgstr ""
+
+#. translators: %s: error message from Mollie (in English).
+#: pro__premium_only/includes/class-chairit-mollie.php:207
+#, php-format
+msgid "Mollie reported an error: %s"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:92
+msgid "Online booking is not possible for you at the moment. Please contact us to make an appointment."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:111
+msgid "Because of earlier no-shows, this client cannot book online. Undo a no-show under Appointments to lift this."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:112
+msgid "Because of earlier no-shows, this client can only request appointments; you confirm them yourself. Undo a no-show under Appointments to lift this."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:128
+msgid "Clients receive a reminder email with a button to cancel. Choose more hours than for cancelling online, so the button still works. 0 = no reminders."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:129
+msgid "Mark an appointment as a no-show under Appointments > Past. 0 = no rule."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:160
+msgid "The reminder is sent when clients can no longer cancel online. Send it earlier, for example 24 hours before the cancellation deadline."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:170
+msgid "You confirm or decline each booking of this client yourself."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-noshow-rule.php:171
+msgid "The client is asked to contact the salon."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:191
+msgid "For this appointment you pay online in advance. Choose “Confirm and pay” to continue."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:251
+msgid "Online payment is not possible right now. Please try again later or choose to pay at the salon."
+msgstr ""
+
+#. translators: %s: treatment.
+#: pro__premium_only/includes/class-chairit-online-payments.php:458
+#, php-format
+msgid "Refund: %s"
+msgstr ""
+
+#. translators: %s: client name.
+#: pro__premium_only/includes/class-chairit-online-payments.php:487
+#, php-format
+msgid "Refund failed: %s"
+msgstr ""
+
+#. translators: 1: amount, 2: client name, 3: treatment, 4: error message.
+#: pro__premium_only/includes/class-chairit-online-payments.php:490
+#, php-format
+msgid "ChairIt could not refund %1$s to %2$s (%3$s). Please refund it in your Mollie dashboard. Mollie said: %4$s"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:528
+#: pro__premium_only/includes/class-chairit-online-payments.php:581
+#: pro__premium_only/includes/class-chairit-online-payments.php:643
+msgid "Payment"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:529
+msgid "Payment not completed"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:534
+#: pro__premium_only/includes/class-chairit-online-payments.php:650
+msgid "Pay now"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:539
+msgid "Refunded"
+msgstr ""
+
+#. translators: %s: amount.
+#: pro__premium_only/includes/class-chairit-online-payments.php:541
+#, php-format
+msgid "We have refunded %s. It can take a few days before it is back in your account."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:544
+msgid "Paid online"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:546
+msgid "Thank you, we have received your payment."
+msgstr ""
+
+#. translators: %s: amount.
+#: pro__premium_only/includes/class-chairit-online-payments.php:550
+#, php-format
+msgid "You will get %s back."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:554
+msgid "Not paid yet"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:555
+msgid "We have not received your payment yet. Your time is reserved for a short while."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:558
+msgid "The payment was not completed, so the appointment has been cancelled."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:579
+msgid "Refund failed – please refund in your Mollie dashboard."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:598
+msgid "Refund failed"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:619
+msgid "If you pay online, you pay on the payment page of our payment provider Mollie. We share the amount and a description of the appointment with Mollie; your payment details go to Mollie only, not to us."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:644
+msgid "Pay online now"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:645
+msgid "Secure payment via Mollie. You get your money back if you cancel in time."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:646
+msgid "Pay at the salon"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:647
+msgid "You pay online when you confirm: secure via Mollie. You get your money back if you cancel in time."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:648
+msgid "Confirm and pay"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:649
+msgid "One moment, we are taking you to the payment page…"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:651
+msgid "Test mode: no real payments."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:693
+msgid "This is not a Mollie API key. It starts with live_ or test_ (Mollie dashboard > Developers > API keys)."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:741
+msgid "Create a Mollie account"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:746
+msgid "Test mode: payments are not real. Use your live API key when you are ready."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:749
+msgid "Mollie does not support the currency you have chosen. Online payments are off."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:752
+msgid "Mollie cannot reach this site (it runs locally). ChairIt checks the payment when the client returns to the site, and every hour."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:765
+msgid "Clients choose between paying online now and paying at the salon, unless you ask for payment in advance below."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:783
+msgid "Remove saved key"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:786
+msgid "Mollie dashboard > Developers > API keys. Leave empty to keep the saved key. Start with the test key to try it out."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-online-payments.php:810
+msgid "These clients must pay online when booking. Everyone else chooses."
+msgstr ""
+
+#. translators: %s: name of the site.
+#: pro__premium_only/includes/class-chairit-reminders.php:72
+#, php-format
+msgid "Reminder: your appointment – %s"
+msgstr ""
+
+#. translators: 1: weekday and date, 2: time.
+#: pro__premium_only/includes/class-chairit-reminders.php:75
+#, php-format
+msgid "This is a reminder of your appointment on %1$s at %2$s."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:86
+msgid "Thank you and review"
+msgstr ""
+
+#. translators: %s: name of the site.
+#: pro__premium_only/includes/class-chairit-review-emails.php:88
+#, php-format
+msgid "Thank you for your visit – %s"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:89
+msgid "Thank you for coming in!"
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: pro__premium_only/includes/class-chairit-review-emails.php:92
+#, php-format
+msgid "It was lovely to see you. We hope you enjoyed your time with %s and that you love the result."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:93
+msgid "Would you take a minute to share your experience? Your review helps others find us – and honestly, it makes our day."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:94
+msgid "We look forward to welcoming you back!"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:112
+msgid "Leave a review"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:169
+msgid "For example 3 hours: the visit is still fresh. 0 = no thank-you email."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:182
+msgid "Where clients write a review, for example your Google Business Profile (\"Ask for reviews\" gives you the link). Required for the thank-you email."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-review-emails.php:194
+msgid "Add a review link, otherwise no thank-you emails are sent."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:88
+msgid "Every 15 minutes (ChairIt)"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:230
+msgid "Choose when the text message is sent."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:234
+msgid "Enter the text of the message."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:238
+msgid "Enter a number of hours between 1 and 720."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:241
+msgid "Enter a number of hours between 0 and 720."
+msgstr ""
+
+#. translators: %d: number of hours.
+#: pro__premium_only/includes/class-chairit-sms.php:286
+#, php-format
+msgid "%d hour before the appointment"
+msgid_plural "%d hours before the appointment"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:289
+msgid "Right after the appointment"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: pro__premium_only/includes/class-chairit-sms.php:292
+#, php-format
+msgid "%d hour after the appointment"
+msgid_plural "%d hours after the appointment"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:310
+msgid "Thank you for your visit to {site_name}, {client_name}! We hope to see you again soon."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:312
+msgid "Hi {client_name}, your appointment at {site_name} on {date} at {time} is confirmed. View or cancel: {link}"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:314
+msgid "Hi {client_name}, your appointment at {site_name} on {date} at {time} has been cancelled."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:327
+msgid "Link to view or cancel the appointment"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:343
+msgid "Send me a text message about my appointment, such as a reminder."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:368
+msgid "Netherlands"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:369
+msgid "Belgium"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:370
+msgid "Germany"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:371
+msgid "Austria"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:372
+msgid "Switzerland"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:373
+msgid "France"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:374
+msgid "Luxembourg"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:375
+msgid "Spain"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:376
+msgid "Portugal"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:377
+msgid "Italy"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:378
+msgid "United Kingdom"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:379
+msgid "Ireland"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:380
+msgid "Poland"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:381
+msgid "Sweden"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:382
+msgid "Denmark"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:383
+msgid "Norway"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:384
+msgid "Finland"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:385
+msgid "Brazil"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:614
+msgid "No valid mobile number."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-sms.php:637
+msgid "Enter your own mobile number as test number first."
+msgstr ""
+
+#. translators: %s: name of the site.
+#: pro__premium_only/includes/class-chairit-sms.php:641
+#, php-format
+msgid "Test message from ChairIt for %s. Text messages work!"
+msgstr ""
+
+#. translators: %s: name of the SMS provider, e.g. Twilio.
+#: pro__premium_only/includes/class-chairit-sms.php:766
+#, php-format
+msgid "If you give your phone number, we may send you text messages about your appointment, such as a reminder, unless you untick this when booking. We send them via %s, which receives your phone number and the text of the message."
+msgstr ""
+
+#. translators: %s: week number.
+#: pro__premium_only/includes/class-chairit-statistics.php:484
+#, php-format
+msgid "wk %s"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:69
+msgid "Create an account at twilio.com, add credit and complete the verification of your business (Trust Hub). You find the Account SID on the start page of the Twilio Console. Recommended: create an API key (Account > API keys & tokens, type Standard) and fill in its SID and secret; an API key can be revoked without affecting your account. Without an API key, fill in your Auth Token. You pay Twilio directly for the messages you send."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:80
+msgid "Account SID"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:84
+msgid "API key SID (recommended)"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:88
+msgid "API key secret or Auth Token"
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:127
+msgid "Enter valid Twilio login details under ChairIt > SMS."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:148
+msgid "Twilio could not be reached. Please try again later."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:163
+msgid "Your login details are correct, but Twilio has not approved your account for sending yet. Complete the verification of your business or identity in the Twilio Console (Trust Hub > Customer profile). Twilio usually approves it within a few days."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:166
+msgid "Twilio does not accept these login details. Check the Account SID, and the API key SID and secret (or the Auth Token) in the Twilio Console."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:169
+msgid "This is a Twilio trial account: you can only send to numbers you verified in Twilio (Phone Numbers > Verified Caller IDs)."
+msgstr ""
+
+#: pro__premium_only/includes/class-chairit-twilio.php:175
+msgid "Your login details and number work, but this is a Twilio trial account: Twilio only lets trial accounts send a few standard texts, not your own text. Upgrade your Twilio account (add credit) to send your own messages."
+msgstr ""
+
+#. translators: %s: error message from Twilio (in English).
+#: pro__premium_only/includes/class-chairit-twilio.php:180
+#, php-format
+msgid "Twilio reported an error: %s"
+msgstr ""
+
+#: pro__premium_only/public/class-chairit-locations-block.php:184
+#: public/class-chairit-booking-block.php:398
+#: blocks/booking/index.js:55
+#: blocks/booking/index.js:106
+msgid "Book an appointment"
+msgstr ""
+
+#: pro__premium_only/public/class-chairit-locations-block.php:191
+msgid "Route"
+msgstr ""
+
+#. translators: accessibility text after a link that opens in a new tab.
+#: pro__premium_only/public/class-chairit-locations-block.php:193
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: pro__premium_only/public/class-chairit-locations-block.php:266
+msgid "No locations to show yet. Add them under ChairIt > Locations."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:150
+msgid "The team agenda appears here for logged-in staff members."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:157
+msgid "This agenda is only for staff members of the salon."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:159
+msgid "Log in"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:164
+msgid "You do not have access to the team agenda. Ask the salon owner to give your account the role \"Salon staff\"."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:182
+msgid "The agenda requires JavaScript."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:288
+msgid "Week"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:292
+msgid "Also show staff who are off"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:294
+msgid "Block time"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:295
+msgid "No staff members work at this location yet."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:298
+msgid "moved"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:299
+msgid "Break here"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:300
+msgid "Drag to move the break for this day only; drag the bottom edge to make it longer or shorter."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:301
+msgid "No break today"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:302
+msgid "Back to the usual time"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:303
+msgid "Processing time: free for another client. Click to plan."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:304
+msgid "Nobody is scheduled on this day."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:306
+msgid "Elsewhere"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:307
+msgid "Blocked"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:308
+msgid "You"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:310
+msgid "Search by name, email or phone"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:311
+msgid "Other client"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:312
+msgid "visits"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:314
+msgid "No clients found. Fill in the details below for a new client."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:318
+msgid "Optional. Without an email address the client receives no emails."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:320
+msgid "+ Add another treatment"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:321
+msgid "Choose a treatment"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:325
+msgctxt "start time"
+msgid "From"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:326
+msgctxt "end time"
+msgid "Until"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:327
+msgid "Whole day"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:328
+msgid "Whole day or several days"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:329
+msgid "First day"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:335
+msgid "e.g. Lunch, meeting, training"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:337
+msgid "Everyone at this location"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:338
+msgid "Send the client a confirmation email"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:339
+msgid "Email the client about this change"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:341
+msgid "Plan appointment"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:343
+#: public/class-chairit-booking-block.php:399
+msgid "Close"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:345
+msgid "Delete this blocked time?"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:346
+msgid "Are you sure?"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:347
+msgid "Plan anyway"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:348
+msgid "Move appointment"
+msgstr ""
+
+#. translators: 1: client name, 2: date and time, 3: staff member.
+#: public/class-chairit-agenda-block.php:350
+#, php-format
+msgid "Move %1$s to %2$s with %3$s?"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:351
+msgid "Move"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:354
+#: public/class-chairit-booking-block.php:380
+msgid "Cancel appointment"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:355
+msgid "Cancel this appointment?"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:356
+msgid "Decline this request?"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:359
+msgid "Booked online"
+msgstr ""
+
+#. translators: %s: name of the person who planned the appointment.
+#: public/class-chairit-agenda-block.php:361
+#, php-format
+msgid "Planned by %s"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:362
+msgid "Planned by the salon"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:363
+msgid "Client card"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:365
+#: public/class-chairit-booking-block.php:387
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:366
+msgid "Your session has expired. Reload the page and log in again."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:367
+#: public/class-chairit-booking-block.php:388
+msgid "Please fill in this field."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:368
+msgid "Choose a client or enter a name."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:370
+msgid "Tip: drag an appointment to move it, or drag its bottom edge to change the duration."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:371
+msgid "Click an empty spot to plan an appointment or block the time."
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:372
+msgid "Choose a date"
+msgstr ""
+
+#: public/class-chairit-agenda-block.php:373
+msgid "current"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:151
+msgid "Nothing to book yet. Add treatments, staff members with a schedule and opening hours under ChairIt."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:170
+msgid "Online booking requires JavaScript. Please enable it or contact the salon."
+msgstr ""
+
+#. translators: %s: phone number.
+#: public/class-chairit-booking-block.php:172
+#, php-format
+msgid "Online booking requires JavaScript. Please enable it or call us at %s."
+msgstr ""
+
+#. translators: %d: number of hours.
+#: public/class-chairit-booking-block.php:328
+#, php-format
+msgid "Can’t make it? Please cancel at least %d hour in advance, via the link in your email."
+msgid_plural "Can’t make it? Please cancel at least %d hours in advance, via the link in your email."
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/class-chairit-booking-block.php:335
+#: blocks/booking/index.js:13
+msgid "Your details"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:336
+msgid "Where would you like to go?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:337
+msgid "Which treatment would you like?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:338
+msgid "With whom?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:339
+msgid "When suits you?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:340
+msgid "Almost done"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:341
+msgid "No preference"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:342
+msgid "The first available staff member"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:343
+msgid "Back"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:344
+msgid "Change"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:345
+msgid "Previous week"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:346
+msgid "Next week"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:347
+msgid "Morning"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:348
+msgid "Afternoon"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:349
+msgid "Evening"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:350
+msgid "No times available on this day."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:351
+msgid "No times available this week."
+msgstr ""
+
+#. translators: %s: date, e.g. "Tuesday 14 October".
+#: public/class-chairit-booking-block.php:353
+#, php-format
+msgid "First available: %s"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:354
+msgid "No times available in the coming period. Please contact us."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:355
+msgid "Loading available times…"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:359
+msgid "Optional, in case we need to reach you."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:360
+msgid "So we can reach you about your appointment."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:361
+msgid "Enter your mobile number, or untick the text message box."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:362
+msgid "Anything we should know?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:363
+msgid "Optional"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:364
+msgid "We only use your details for your appointments with us."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:365
+msgid "Privacy policy"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:366
+msgid "Confirm appointment"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:367
+msgid "Request appointment"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:368
+msgid "One moment…"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:369
+#: public/class-chairit-booking-block.php:379
+msgid "Your appointment"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:370
+msgid "Choose a treatment to get started."
+msgstr ""
+
+#. translators: %s: email address of the client.
+#: public/class-chairit-booking-block.php:373
+#, php-format
+msgid "Your appointment is confirmed. We have sent a confirmation to %s."
+msgstr ""
+
+#. translators: %s: email address of the client.
+#: public/class-chairit-booking-block.php:376
+#, php-format
+msgid "We will confirm your appointment as soon as possible. You will receive an email at %s."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:377
+msgid "Add to calendar"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:378
+msgid "Book another appointment"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:381
+msgid "Yes, cancel"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:382
+msgid "Are you sure you want to cancel this appointment?"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:383
+msgid "No, keep it"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:384
+msgid "Your appointment has been cancelled."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:385
+msgid "This appointment can no longer be cancelled online. Please contact us."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:396
+msgid "Leave this field empty"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:397
+msgid "Choose a time first."
+msgstr ""
+
+#. translators: 1: current step number, 2: total number of steps.
+#: public/class-chairit-booking-block.php:401
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:402
+msgid "Choose a treatment first."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:403
+msgid "Yes, send me news and offers by email. I can unsubscribe at any time."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:404
+msgid "Remember my details on this device"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:405
+msgid "Last time"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:406
+msgid "Book this again"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:407
+msgid "Continue"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:408
+msgid "Total"
+msgstr ""
+
+#: public/class-chairit-booking-block.php:409
+msgid "You can choose more than one treatment."
+msgstr ""
+
+#: public/class-chairit-booking-block.php:410
+msgid "Not possible together with your choice"
+msgstr ""
+
+#. translators: %d: maximum number of treatments.
+#: public/class-chairit-booking-block.php:412
+#, php-format
+msgid "You can choose up to %d treatments."
+msgstr ""
+
+#: public/class-chairit-opening-hours-block.php:196
+msgid "No opening hours to show yet. Set them under ChairIt > Locations."
+msgstr ""
+
+#. translators: %s: name of the location.
+#: public/class-chairit-opening-hours-block.php:278
+#, php-format
+msgid "Opening hours of %s"
+msgstr ""
+
+#: public/class-chairit-opening-hours-block.php:310
+msgid "Upcoming changes"
+msgstr ""
+
+#. translators: 1: start date, 2: end date.
+#: public/class-chairit-opening-hours-block.php:316
+#, php-format
+msgctxt "date range"
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: %s: closing time.
+#: public/class-chairit-opening-hours-block.php:380
+#, php-format
+msgid "Open now · closes at %s"
+msgstr ""
+
+#. translators: %s: opening time.
+#: public/class-chairit-opening-hours-block.php:382
+#, php-format
+msgid "Closed now · opens today at %s"
+msgstr ""
+
+#. translators: %s: opening time.
+#: public/class-chairit-opening-hours-block.php:384
+#, php-format
+msgid "Closed · opens tomorrow at %s"
+msgstr ""
+
+#. translators: 1: day of the week, 2: opening time.
+#: public/class-chairit-opening-hours-block.php:386
+#, php-format
+msgid "Closed · opens on %1$s at %2$s"
+msgstr ""
+
+#: public/class-chairit-price-list-block.php:280
+msgid "No treatments to show yet. Add them under ChairIt > Treatments."
+msgstr ""
+
+#: public/class-chairit-public.php:49
+msgid "ChairIt will appear here."
+msgstr ""
+
+#: public/class-chairit-team-block.php:205
+msgid "No staff members to show yet. Add them under ChairIt > Staff."
+msgstr ""
+
+#: blocks/agenda/index.js:22
+#: blocks/agenda/index.js:58
+msgid "Team agenda"
+msgstr ""
+
+#: blocks/agenda/index.js:26
+msgid "The location shown first. Staff members can switch locations in the agenda."
+msgstr ""
+
+#: blocks/agenda/index.js:28
+msgid "Their own location"
+msgstr ""
+
+#: blocks/agenda/index.js:38
+msgid "Only logged-in staff members (role \"Salon staff\" or administrators) see the agenda. Everyone else sees a login button. This page is never cached."
+msgstr ""
+
+#: blocks/agenda/index.js:41
+msgid "Colour"
+msgstr ""
+
+#: blocks/agenda/index.js:48
+#: blocks/booking/index.js:90
+msgid "Accent colour"
+msgstr ""
+
+#: blocks/agenda/index.js:59
+msgid "The agenda of all staff members appears here for logged-in staff. Visitors and clients see a login button."
+msgstr ""
+
+#: blocks/booking/index.js:23
+msgid "Booking"
+msgstr ""
+
+#: blocks/booking/index.js:27
+msgid "Leave empty to let visitors choose."
+msgstr ""
+
+#: blocks/booking/index.js:40
+msgid "Display"
+msgstr ""
+
+#: blocks/booking/index.js:43
+msgid "On the page"
+msgstr ""
+
+#: blocks/booking/index.js:44
+msgid "As a pop-up, opened with a button"
+msgstr ""
+
+#: blocks/booking/index.js:52
+msgid "Button text"
+msgstr ""
+
+#: blocks/booking/index.js:53
+msgid "Tip: a menu item or link to #chairit-booking also opens the pop-up."
+msgstr ""
+
+#: blocks/booking/index.js:63
+msgid "Layout"
+msgstr ""
+
+#: blocks/booking/index.js:66
+msgid "Steps: one choice per screen"
+msgstr ""
+
+#: blocks/booking/index.js:67
+msgid "Everything on one screen"
+msgstr ""
+
+#: blocks/booking/index.js:77
+#: blocks/price-list/index.js:48
+msgid "Everything, with tabs"
+msgstr ""
+
+#: blocks/booking/index.js:78
+#: blocks/price-list/index.js:49
+msgid "Women only"
+msgstr ""
+
+#: blocks/booking/index.js:79
+#: blocks/price-list/index.js:50
+msgid "Men only"
+msgstr ""
+
+#: blocks/booking/index.js:80
+#: blocks/price-list/index.js:51
+msgid "Kids only"
+msgstr ""
+
+#: blocks/booking/index.js:107
+msgid "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website."
+msgstr ""
+
+#: blocks/booking/index.js:107
+msgid "Visitors book a treatment here. The booking form is shown on the website."
+msgstr ""
+
+#: blocks/opening-hours/index.js:14
+msgid "First active location"
+msgstr ""
+
+#: blocks/opening-hours/index.js:51
+msgid "Show location name"
+msgstr ""
+
+#: blocks/opening-hours/index.js:52
+#: pro__premium_only/blocks/locations/index.js:46
+msgid "Show whether the location is open now"
+msgstr ""
+
+#: blocks/opening-hours/index.js:53
+msgid "Show upcoming changes"
+msgstr ""
+
+#: blocks/price-list/index.js:43
+msgid "Price list"
+msgstr ""
+
+#: blocks/price-list/index.js:45
+msgid "Show"
+msgstr ""
+
+#: blocks/price-list/index.js:61
+msgid "All categories"
+msgstr ""
+
+#: blocks/price-list/index.js:70
+msgid "Only treatments offered at this location."
+msgstr ""
+
+#: blocks/price-list/index.js:78
+msgid "Show duration"
+msgstr ""
+
+#: blocks/price-list/index.js:79
+msgid "Show description"
+msgstr ""
+
+#: blocks/team/index.js:35
+msgid "Team"
+msgstr ""
+
+#: blocks/team/index.js:51
+#: pro__premium_only/blocks/locations/index.js:37
+msgid "Columns"
+msgstr ""
+
+#: blocks/team/index.js:60
+msgid "Show story"
+msgstr ""
+
+#: blocks/team/index.js:61
+msgid "Show locations"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:47
+msgid "Show phone number"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:48
+msgid "Show route link"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:49
+msgid "Show booking button"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:52
+msgid "Booking page"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:53
+msgid "Leave empty to use the page with the booking form."
+msgstr ""
+
+#: pro__premium_only/blocks/locations/index.js:53
+msgid "Link to the page with the \"Book an appointment\" block."
+msgstr ""
+
+#: blocks/agenda/block.json
+msgctxt "block title"
+msgid "Team agenda"
+msgstr ""
+
+#: blocks/agenda/block.json
+msgctxt "block description"
+msgid "The agenda of all staff members, for the salon team only: view, plan and move appointments. Visitors and clients see a login button."
+msgstr ""
+
+#: blocks/agenda/block.json
+#: blocks/booking/block.json
+msgctxt "block keyword"
+msgid "agenda"
+msgstr ""
+
+#: blocks/agenda/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: blocks/agenda/block.json
+msgctxt "block keyword"
+msgid "schedule"
+msgstr ""
+
+#: blocks/agenda/block.json
+#: blocks/team/block.json
+msgctxt "block keyword"
+msgid "staff"
+msgstr ""
+
+#: blocks/agenda/block.json
+#: blocks/team/block.json
+msgctxt "block keyword"
+msgid "team"
+msgstr ""
+
+#: blocks/agenda/block.json
+#: blocks/booking/block.json
+#: blocks/opening-hours/block.json
+#: blocks/price-list/block.json
+#: blocks/team/block.json
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "chairit"
+msgstr ""
+
+#: blocks/booking/block.json
+msgctxt "block title"
+msgid "Book an appointment"
+msgstr ""
+
+#: blocks/booking/block.json
+msgctxt "block description"
+msgid "Lets visitors book a treatment online: choose a treatment, staff member, date and time."
+msgstr ""
+
+#: blocks/booking/block.json
+msgctxt "block keyword"
+msgid "booking"
+msgstr ""
+
+#: blocks/booking/block.json
+msgctxt "block keyword"
+msgid "appointment"
+msgstr ""
+
+#: blocks/booking/block.json
+msgctxt "block keyword"
+msgid "reservation"
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block title"
+msgid "Opening hours"
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block description"
+msgid "Shows the opening hours of a location, whether it is open now, and upcoming changes."
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block keyword"
+msgid "hours"
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block keyword"
+msgid "open"
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block keyword"
+msgid "closed"
+msgstr ""
+
+#: blocks/opening-hours/block.json
+msgctxt "block keyword"
+msgid "location"
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block title"
+msgid "Price list"
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block description"
+msgid "Shows your treatments with prices and duration, grouped by category, with tabs for women, men and kids."
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block keyword"
+msgid "prices"
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block keyword"
+msgid "treatments"
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block keyword"
+msgid "services"
+msgstr ""
+
+#: blocks/price-list/block.json
+msgctxt "block keyword"
+msgid "menu"
+msgstr ""
+
+#: blocks/team/block.json
+msgctxt "block title"
+msgid "Team"
+msgstr ""
+
+#: blocks/team/block.json
+msgctxt "block description"
+msgid "Introduces your staff members with a photo and a short personal story."
+msgstr ""
+
+#: blocks/team/block.json
+msgctxt "block keyword"
+msgid "stylists"
+msgstr ""
+
+#: blocks/team/block.json
+msgctxt "block keyword"
+msgid "barbers"
+msgstr ""
+
+#: blocks/team/block.json
+msgctxt "block keyword"
+msgid "people"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block title"
+msgid "Locations"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block description"
+msgid "Shows your locations with a photo, address, phone number, whether they are open now, a route link and a booking button."
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "locations"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "salons"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "address"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "route"
+msgstr ""
+
+#: pro__premium_only/blocks/locations/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr ""

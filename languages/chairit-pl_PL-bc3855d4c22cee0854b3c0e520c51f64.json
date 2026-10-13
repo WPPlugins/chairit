@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/agenda\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pl_PL",
+                "plural-forms": "nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);"
+            },
+            "Location": [
+                "Lokalizacja"
+            ],
+            "Accent colour": [
+                "Kolor akcentu"
+            ],
+            "Team agenda": [
+                "Terminarz zespo\u0142u"
+            ],
+            "The location shown first. Staff members can switch locations in the agenda.": [
+                "Lokalizacja wy\u015bwietlana jako pierwsza. Pracownicy mog\u0105 zmieni\u0107 lokalizacj\u0119 w terminarzu."
+            ],
+            "Their own location": [
+                "Ich w\u0142asna lokalizacja"
+            ],
+            "Only logged-in staff members (role \"Salon staff\" or administrators) see the agenda. Everyone else sees a login button. This page is never cached.": [
+                "Terminarz widz\u0105 tylko zalogowani pracownicy (rola \"Personel salonu\" lub administratorzy). Wszyscy inni widz\u0105 przycisk logowania. Ta strona nigdy nie jest zapisywana w pami\u0119ci podr\u0119cznej."
+            ],
+            "Colour": [
+                "Kolor"
+            ],
+            "The agenda of all staff members appears here for logged-in staff. Visitors and clients see a login button.": [
+                "Tutaj zalogowani pracownicy zobacz\u0105 terminarz wszystkich pracownik\u00f3w. Odwiedzaj\u0105cy i klienci widz\u0105 przycisk logowania."
+            ]
+        }
+    }
+}

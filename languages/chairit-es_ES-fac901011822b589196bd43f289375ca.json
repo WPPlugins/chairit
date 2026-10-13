@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Locations": [
+                "Centros"
+            ],
+            "Columns": [
+                "Columnas"
+            ],
+            "Show whether the location is open now": [
+                "Mostrar si el centro est\u00e1 abierto ahora"
+            ],
+            "Show phone number": [
+                "Mostrar tel\u00e9fono"
+            ],
+            "Show route link": [
+                "Mostrar enlace para llegar"
+            ],
+            "Show booking button": [
+                "Mostrar bot\u00f3n de reserva"
+            ],
+            "Booking page": [
+                "P\u00e1gina de reserva"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "D\u00e9jalo vac\u00edo para usar la p\u00e1gina con el formulario de reserva."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Enlace a la p\u00e1gina con el bloque \u00abPedir cita\u00bb."
+            ]
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/price-list\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Location": [
+                "Centro"
+            ],
+            "All locations": [
+                "Todos los centros"
+            ],
+            "Category": [
+                "Categor\u00eda"
+            ],
+            "Everything, with tabs": [
+                "Todo, con pesta\u00f1as"
+            ],
+            "Women only": [
+                "Solo mujer"
+            ],
+            "Men only": [
+                "Solo hombre"
+            ],
+            "Kids only": [
+                "Solo ni\u00f1os"
+            ],
+            "Price list": [
+                "Lista de precios"
+            ],
+            "Show": [
+                "Mostrar"
+            ],
+            "All categories": [
+                "Todas las categor\u00edas"
+            ],
+            "Only treatments offered at this location.": [
+                "Solo los servicios que se ofrecen en este centro."
+            ],
+            "Show duration": [
+                "Mostrar duraci\u00f3n"
+            ],
+            "Show description": [
+                "Mostrar descripci\u00f3n"
+            ]
+        }
+    }
+}

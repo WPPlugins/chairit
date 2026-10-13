@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/price-list\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Location": [
+                "\u00c9tablissement"
+            ],
+            "All locations": [
+                "Tous les \u00e9tablissements"
+            ],
+            "Category": [
+                "Cat\u00e9gorie"
+            ],
+            "Everything, with tabs": [
+                "Tout, avec des onglets"
+            ],
+            "Women only": [
+                "Femmes uniquement"
+            ],
+            "Men only": [
+                "Hommes uniquement"
+            ],
+            "Kids only": [
+                "Enfants uniquement"
+            ],
+            "Price list": [
+                "Liste de prix"
+            ],
+            "Show": [
+                "Afficher"
+            ],
+            "All categories": [
+                "Toutes les cat\u00e9gories"
+            ],
+            "Only treatments offered at this location.": [
+                "Uniquement les prestations propos\u00e9es dans cet \u00e9tablissement."
+            ],
+            "Show duration": [
+                "Afficher la dur\u00e9e"
+            ],
+            "Show description": [
+                "Afficher la description"
+            ]
+        }
+    }
+}

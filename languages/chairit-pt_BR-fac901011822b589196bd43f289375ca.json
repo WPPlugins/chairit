@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pt_BR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Locations": [
+                "Unidades"
+            ],
+            "Columns": [
+                "Colunas"
+            ],
+            "Show whether the location is open now": [
+                "Mostrar se a unidade est\u00e1 aberta agora"
+            ],
+            "Show phone number": [
+                "Mostrar telefone"
+            ],
+            "Show route link": [
+                "Mostrar link de rota"
+            ],
+            "Show booking button": [
+                "Mostrar bot\u00e3o de agendamento"
+            ],
+            "Booking page": [
+                "P\u00e1gina de agendamento"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "Deixe vazio para usar a p\u00e1gina com o formul\u00e1rio de agendamento."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Link para a p\u00e1gina com o bloco \u201cAgendar hor\u00e1rio\u201d."
+            ]
+        }
+    }
+}

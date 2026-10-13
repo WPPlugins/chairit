@@ -1,0 +1,42 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/locations\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pl_PL",
+                "plural-forms": "nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);"
+            },
+            "Locations": [
+                "Lokalizacje"
+            ],
+            "Columns": [
+                "Kolumny"
+            ],
+            "Show whether the location is open now": [
+                "Poka\u017c, czy lokalizacja jest teraz otwarta"
+            ],
+            "Show phone number": [
+                "Poka\u017c numer telefonu"
+            ],
+            "Show route link": [
+                "Poka\u017c link dojazdu"
+            ],
+            "Show booking button": [
+                "Poka\u017c przycisk rezerwacji"
+            ],
+            "Booking page": [
+                "Strona rezerwacji"
+            ],
+            "Leave empty to use the page with the booking form.": [
+                "Zostaw puste, aby u\u017cy\u0107 strony z formularzem rezerwacji."
+            ],
+            "Link to the page with the \"Book an appointment\" block.": [
+                "Link do strony z blokiem \u201eUm\u00f3w wizyt\u0119\u201d."
+            ]
+        }
+    }
+}

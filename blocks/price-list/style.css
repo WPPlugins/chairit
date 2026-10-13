@@ -1,0 +1,145 @@
+/* ChairIt - blok Prijslijst. Neemt lettertype en kleuren van het thema over. */
+.chairit-prices {
+	--chairit-prices-line: rgba(127, 127, 127, 0.35);
+}
+
+/* Tabbladen (alleen zichtbaar als het script ze heeft geactiveerd) */
+.chairit-prices__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1.75em;
+	margin: 0 0 1.75em;
+	border-bottom: 1px solid var(--chairit-prices-line);
+}
+
+.chairit-prices__tabs[hidden] {
+	display: none;
+}
+
+.chairit-prices__tabs button {
+	margin: 0 0 -1px;
+	padding: 0.5em 0 0.6em;
+	font: inherit;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: inherit;
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	opacity: 0.6;
+	cursor: pointer;
+	transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.chairit-prices__tabs button:hover {
+	opacity: 1;
+}
+
+.chairit-prices__tabs button[aria-selected="true"] {
+	border-bottom-color: currentColor;
+	opacity: 1;
+}
+
+.chairit-prices__tabs button:focus-visible,
+.chairit-prices__panel:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* Zonder script: doelgroepen onder elkaar met een kop */
+.chairit-prices__panel + .chairit-prices__panel {
+	margin-top: 2.5em;
+}
+
+.chairit-prices.is-enhanced .chairit-prices__panel + .chairit-prices__panel {
+	margin-top: 0;
+}
+
+.chairit-prices__panel-title {
+	margin: 0 0 1em;
+	font-size: 1.25em;
+}
+
+.chairit-prices.is-enhanced .chairit-prices__panel-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/* Categorieën */
+.chairit-prices__category + .chairit-prices__category {
+	margin-top: 2em;
+}
+
+.chairit-prices__category-title {
+	margin: 0 0 0.25em;
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.chairit-prices__category-description {
+	margin: 0 0 0.75em;
+	font-size: 0.9em;
+	opacity: 0.7;
+}
+
+/* Behandelingen */
+.chairit-prices__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chairit-prices__item {
+	margin: 0;
+	padding: 0.55em 0;
+}
+
+.chairit-prices__line {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5em;
+}
+
+.chairit-prices__name {
+	font-weight: 500;
+}
+
+.chairit-prices__dots {
+	flex: 1;
+	min-width: 1.5em;
+	border-bottom: 1px dotted var(--chairit-prices-line);
+	transform: translateY(-0.3em);
+}
+
+.chairit-prices__price {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.chairit-prices__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5em;
+	margin-top: 0.15em;
+	font-size: 0.875em;
+	opacity: 0.7;
+}
+
+.chairit-prices__duration {
+	white-space: nowrap;
+}
+
+.chairit-prices__duration + .chairit-prices__description::before {
+	content: "\00B7";
+	margin-right: 0.5em;
+}

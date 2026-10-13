@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chairit/team",
+	"title": "Team",
+	"category": "chairit",
+	"icon": "groups",
+	"description": "Introduces your staff members with a photo and a short personal story.",
+	"keywords": [ "staff", "team", "stylists", "barbers", "people", "chairit" ],
+	"textdomain": "chairit",
+	"attributes": {
+		"locationId": {
+			"type": "integer",
+			"default": 0
+		},
+		"columns": {
+			"type": "integer",
+			"default": 3
+		},
+		"showLocations": {
+			"type": "boolean",
+			"default": true
+		},
+		"showStory": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "chairit-team-editor",
+	"style": "chairit-team"
+}

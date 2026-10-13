@@ -1,0 +1,112 @@
+/* ChairIt - blok Team. Neemt lettertype en kleuren van het thema over. */
+.chairit-team__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--chairit-team-columns, 3), minmax(0, 1fr));
+	gap: 2.5em 2em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chairit-team__member {
+	margin: 0;
+	padding: 0;
+}
+
+/* Foto (of tijdelijke afbeelding) in een vaste verhouding */
+.chairit-team__photo {
+	position: relative;
+	margin: 0 0 1em;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	border-radius: 16px;
+	background: #f3f4f6;
+	container-type: inline-size;
+}
+
+.chairit-team__photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.chairit-team__member:hover .chairit-team__photo img {
+	transform: scale(1.03);
+}
+
+/* Geen foto: zachte achtergrond in de kleur van de behandelaar, silhouet en initialen */
+.chairit-team__photo.is-placeholder {
+	background: linear-gradient(160deg, color-mix(in srgb, var(--chairit-member, #6b7280) 10%, #fff), color-mix(in srgb, var(--chairit-member, #6b7280) 28%, #fff));
+}
+
+.chairit-team__silhouette {
+	position: absolute;
+	right: 10%;
+	bottom: 0;
+	left: 10%;
+	width: 80%;
+	height: auto;
+	fill: color-mix(in srgb, var(--chairit-member, #6b7280) 55%, #fff);
+}
+
+.chairit-team__initials {
+	position: absolute;
+	top: 60.5%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: #fff;
+	font-size: 1.6em;
+	font-size: 9cqw;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1;
+}
+
+.chairit-team__name {
+	margin: 0 0 0.2em;
+	font-size: 1.25em;
+	line-height: 1.3;
+}
+
+.chairit-team__locations {
+	margin: 0 0 0.6em;
+	font-size: 0.8em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.chairit-team__story {
+	margin: 0;
+	line-height: 1.6;
+	opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+	.chairit-team__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.chairit-team__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2em;
+	}
+
+	.chairit-team__photo {
+		aspect-ratio: 1 / 1;
+	}
+
+	.chairit-team__initials {
+		top: 50.7%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chairit-team__photo img {
+		transition: none;
+	}
+}
