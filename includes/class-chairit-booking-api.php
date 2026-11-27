@@ -159,6 +159,26 @@ class Chairit_Booking_Api {
 						'enum'    => array( '', 'online', 'salon' ),
 						'default' => '',
 					),
+					// Cadeaubon en/of kortingscode (Pro). De gratis versie geeft ze alleen door; code = één code (ouder blok).
+					'code'       => array(
+						'type'      => 'string',
+						'default'   => '',
+						'maxLength' => 40,
+					),
+					'codes'      => array(
+						'type'     => 'array',
+						'items'    => array(
+							'type'      => 'string',
+							'maxLength' => 40,
+						),
+						'default'  => array(),
+						'maxItems' => 3,
+					),
+					// Verjaardag (MM-DD, Pro: voor een verjaardagsbericht); leeg = niet ingevuld.
+					'birthday'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 					'website'    => array(
 						'type'    => 'string',
 						'default' => '',
@@ -281,6 +301,9 @@ class Chairit_Booking_Api {
 				'newsletter'  => (bool) $request['newsletter'],
 				'sms'         => (bool) $request['sms'],
 				'payment'     => (string) $request['payment'],
+				'code'        => (string) $request['code'],
+				'codes'       => array_map( 'strval', (array) $request['codes'] ),
+				'birthday'    => (string) $request['birthday'],
 			)
 		);
 

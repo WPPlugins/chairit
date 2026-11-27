@@ -336,41 +336,164 @@
 		field.chairitFrame.open();
 	} );
 
-	// Sms-trigger: aantal tekens en sms'jes, aantal uur alleen bij "vóór" of "na", voorbeeldtekst per moment.
-	var smsText = document.querySelector( '[data-chairit-sms-text]' );
-	if ( smsText ) {
-		var smsCount = document.querySelector( '[data-chairit-sms-count]' );
-		var smsHours = document.querySelector( '[data-chairit-sms-hours]' );
+	// Instellingen: tabbladen zonder herladen. Alle tabbladen zitten in één formulier; na opslaan terug op hetzelfde tabblad.
+	var settingsTabs = document.querySelector( '[data-chairit-settings-tabs]' );
+	if ( settingsTabs ) {
+		var settingsForm = settingsTabs.closest( 'form' );
+		var showTab = function ( key, remember ) {
+			var panel = document.querySelector( '[data-chairit-settings-panel="' + key + '"]' );
+			if ( ! panel ) {
+				return;
+			}
+			document.querySelectorAll( '[data-chairit-settings-panel]' ).forEach( function ( element ) {
+				element.hidden = element !== panel;
+			} );
+			settingsTabs.querySelectorAll( '[data-tab]' ).forEach( function ( link ) {
+				var on = link.getAttribute( 'data-tab' ) === key;
+				link.classList.toggle( 'nav-tab-active', on );
+				if ( on ) {
+					link.setAttribute( 'aria-current', 'page' );
+				} else {
+					link.removeAttribute( 'aria-current' );
+				}
+			} );
+			if ( remember ) {
+				var url = new URL( window.location.href );
+				url.searchParams.set( 'tab', key );
+				url.searchParams.delete( 'settings-updated' );
+				window.history.replaceState( null, '', url.pathname + url.search );
+				// options.php stuurt na opslaan terug naar deze pagina: met het tabblad erbij.
+				var referer = settingsForm && settingsForm.querySelector( 'input[name="_wp_http_referer"]' );
+				if ( referer ) {
+					referer.value = url.pathname + url.search;
+				}
+			}
+		};
+		settingsTabs.addEventListener( 'click', function ( event ) {
+			var link = event.target.closest( '[data-tab]' );
+			if ( link ) {
+				event.preventDefault();
+				showTab( link.getAttribute( 'data-tab' ), true );
+			}
+		} );
+		// Een veld met een fout op een verborgen tabblad: dat tabblad tonen, anders blokkeert de browser stil.
+		if ( settingsForm ) {
+			settingsForm.addEventListener(
+				'invalid',
+				function ( event ) {
+					var panel = event.target.closest( '[data-chairit-settings-panel]' );
+					if ( panel && panel.hidden ) {
+						showTab( panel.getAttribute( 'data-chairit-settings-panel' ), true );
+					}
+				},
+				true
+			);
+		}
+		// Een oude link naar een sectie (#chairit_gift_cards): het tabblad van die sectie.
+		var target = window.location.hash ? document.getElementById( window.location.hash.slice( 1 ) ) : null;
+		var targetPanel = target ? target.closest( '[data-chairit-settings-panel]' ) : null;
+		if ( targetPanel ) {
+			showTab( targetPanel.getAttribute( 'data-chairit-settings-panel' ), true );
+			target.scrollIntoView();
+		}
+	}
+
+	// Bericht (Pro): alleen de velden die bij het moment, de ontvanger en de kanalen horen; tekens en sms'jes tellen.
+	var messageForm = document.querySelector( '[data-chairit-message-form]' );
+	if ( messageForm ) {
+		var eventSelect = messageForm.querySelector( '[data-chairit-message-event]' );
+		var smsText = messageForm.querySelector( '[data-chairit-sms-text]' );
+		var smsCount = messageForm.querySelector( '[data-chairit-sms-count]' );
+		var smsPreview = messageForm.querySelector( '[data-chairit-sms-preview]' );
+		var sample = {};
+		try {
+			sample = smsText ? JSON.parse( smsText.getAttribute( 'data-sample' ) || '{}' ) : {};
+		} catch ( error ) {
+			sample = {};
+		}
 		var gsm = /^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&'()*+,\-.\/0-9:;<=>?¡A-ZÄÖÑÜ§¿a-zäöñüà^{}\\\[~\]|€]*$/;
 
 		var count = function () {
-			var text = smsText.value;
+			if ( ! smsText || ! smsCount ) {
+				return;
+			}
+			// Zoals de klant de sms krijgt: plaatshouders ingevuld met de voorbeeldgegevens.
+			var text = smsText.value.replace( /\{[a-z_]+\}/g, function ( placeholder ) {
+				return Object.prototype.hasOwnProperty.call( sample, placeholder ) ? sample[ placeholder ] : placeholder;
+			} );
 			var plain = gsm.test( text );
 			var single = plain ? 160 : 70;
 			var part = plain ? 153 : 67;
 			var parts = text.length <= single ? 1 : Math.ceil( text.length / part );
-			smsCount.textContent = smsCount.getAttribute( 'data-label' ).replace( '%1$d', text.length ).replace( '%2$d', parts );
-		};
-		var eventChanged = function () {
-			var checked = document.querySelector( '[data-chairit-sms-event] input:checked' );
-			smsHours.hidden = ! checked || ( 'before' !== checked.value && 'after' !== checked.value );
+			smsCount.textContent = smsCount.getAttribute( 'data-label' ).replace( '%1$d', text.length ).replace( '%2$d', parts ) + ( parts > 1 ? ' ' + smsCount.getAttribute( 'data-long' ) : '' );
+			smsCount.classList.toggle( 'is-long', parts > 1 );
+			if ( smsPreview ) {
+				smsPreview.textContent = text;
+			}
 		};
 
-		smsText.addEventListener( 'input', count );
-		document.querySelectorAll( '[data-chairit-sms-event] input' ).forEach( function ( radio ) {
-			radio.addEventListener( 'change', function () {
-				// Nog de voorbeeldtekst van een ander moment? Dan de voorbeeldtekst van dit moment.
-				var examples = Array.prototype.map.call( document.querySelectorAll( '[data-chairit-sms-event] input' ), function ( input ) {
-					return input.getAttribute( 'data-example' );
-				} );
-				if ( -1 !== examples.indexOf( smsText.value ) ) {
-					smsText.value = radio.getAttribute( 'data-example' );
+		var update = function () {
+			var event = eventSelect.value;
+			var timed = 'before' === event || 'after' === event;
+			// Klantmomenten (verjaardag, jubileum, een tijd niet geweest, actie): altijd aan de klant, altijd een aanbod.
+			var clientEvent = -1 !== [ 'birthday', 'anniversary', 'inactive', 'campaign' ].indexOf( event );
+			messageForm.querySelectorAll( '[data-chairit-message-recipient]' ).forEach( function ( radio ) {
+				if ( clientEvent ) {
+					radio.checked = 'client' === radio.value;
 				}
-				eventChanged();
-				count();
+				radio.disabled = clientEvent && 'client' !== radio.value;
 			} );
-		} );
+			var marketing = messageForm.querySelector( 'input[name="chairit_message[marketing]"]' );
+			if ( marketing ) {
+				if ( clientEvent ) {
+					marketing.checked = true;
+				}
+				marketing.disabled = clientEvent;
+			}
+			var recipient = messageForm.querySelector( '[data-chairit-message-recipient]:checked' );
+			var client = ! recipient || 'client' === recipient.value;
+
+			var time = messageForm.querySelector( '[data-chairit-message-time]' );
+			time.hidden = ! timed && ( ! clientEvent || 'campaign' === event );
+			messageForm.querySelector( '[data-chairit-message-unit]' ).hidden = clientEvent;
+			messageForm.querySelectorAll( '[data-chairit-message-days]' ).forEach( function ( element ) {
+				element.hidden = -1 === element.getAttribute( 'data-chairit-message-days' ).split( ' ' ).indexOf( event );
+			} );
+			var discount = messageForm.querySelector( '[data-chairit-message-discount]' );
+			if ( discount ) {
+				messageForm.querySelector( '[data-chairit-message-discount-fields]' ).hidden = 'none' === discount.value;
+			}
+			messageForm.querySelectorAll( '[data-chairit-message-after]' ).forEach( function ( row ) {
+				row.hidden = 'after' !== event;
+			} );
+			messageForm.querySelectorAll( '[data-chairit-message-client]' ).forEach( function ( element ) {
+				element.hidden = ! client;
+			} );
+			// Eén kanaal per bericht: alleen de velden van e-mail of van sms.
+			messageForm.querySelectorAll( '[data-chairit-message-channel]' ).forEach( function ( radio ) {
+				messageForm.querySelectorAll( '[data-chairit-message-section="' + radio.getAttribute( 'data-chairit-message-channel' ) + '"]' ).forEach( function ( section ) {
+					section.hidden = ! radio.checked;
+				} );
+			} );
+		};
+
+		messageForm.addEventListener( 'change', update );
+		if ( smsText ) {
+			smsText.addEventListener( 'input', count );
+		}
+		update();
 		count();
-		eventChanged();
+	}
+
+	// Sms-koppeling (Berichten > Instellingen): alleen de velden van de gekozen aanbieder.
+	var providerSelect = document.querySelector( '[data-chairit-sms-provider-select]' );
+	if ( providerSelect ) {
+		var showProvider = function () {
+			document.querySelectorAll( '[data-chairit-sms-provider]' ).forEach( function ( row ) {
+				row.hidden = row.getAttribute( 'data-chairit-sms-provider' ) !== providerSelect.value;
+			} );
+		};
+		providerSelect.addEventListener( 'change', showProvider );
+		showProvider();
 	}
 } )();

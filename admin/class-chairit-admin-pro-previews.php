@@ -29,20 +29,17 @@ class Chairit_Admin_Pro_Previews {
 	 * Grijze secties in de instellingen.
 	 */
 	public function settings() {
-		if ( ! Chairit_Features::can( 'reminders' ) && ! Chairit_Features::can( 'noshow_rule' ) ) {
+		if ( ! Chairit_Features::can( 'noshow_rule' ) ) {
 			add_settings_section( 'chairit_noshow_preview', $this->title( __( 'No-shows', 'chairit' ) ), array( $this, 'render_noshow' ), Chairit_Admin::SETTINGS_SLUG );
 		}
-		if ( ! Chairit_Features::can( 'review_emails' ) ) {
-			add_settings_section( 'chairit_reviews_preview', $this->title( __( 'Thank-you email and reviews', 'chairit' ) ), array( $this, 'render_reviews' ), Chairit_Admin::SETTINGS_SLUG );
+		if ( ! Chairit_Features::can( 'messages' ) ) {
+			add_settings_section( 'chairit_messages_preview', $this->title( __( 'Message centre', 'chairit' ) ), array( $this, 'render_messages' ), Chairit_Admin::SETTINGS_SLUG );
 		}
 		if ( ! Chairit_Features::can( 'online_payments' ) ) {
 			add_settings_section( 'chairit_payments_preview', $this->title( __( 'Online payments', 'chairit' ) ), array( $this, 'render_payments' ), Chairit_Admin::SETTINGS_SLUG );
 		}
-		if ( ! Chairit_Features::can( 'sms' ) ) {
-			add_settings_section( 'chairit_sms_preview', $this->title( __( 'SMS', 'chairit' ) ), array( $this, 'render_sms' ), Chairit_Admin::SETTINGS_SLUG );
-		}
-		if ( ! Chairit_Features::can( 'email_templates' ) ) {
-			add_settings_section( 'chairit_emails_preview', $this->title( __( 'Emails', 'chairit' ) ), array( $this, 'render_emails' ), Chairit_Admin::SETTINGS_SLUG );
+		if ( ! Chairit_Features::can( 'gift_cards' ) ) {
+			add_settings_section( 'chairit_gift_cards_preview', $this->title( __( 'Gift cards', 'chairit' ) ), array( $this, 'render_gift_cards' ), Chairit_Admin::SETTINGS_SLUG );
 		}
 	}
 
@@ -57,11 +54,10 @@ class Chairit_Admin_Pro_Previews {
 	}
 
 	/**
-	 * Voorproefje: no-shows (herinneringen en de no-show-regel).
+	 * Voorproefje: de no-show-regel.
 	 */
 	public function render_noshow() {
-		$this->open( __( 'Fewer empty chairs: remind clients of their appointment, and limit online booking for clients who did not show up before.', 'chairit' ) );
-		$this->row( __( 'Reminder', 'chairit' ), $this->number( 48 ) . ' ' . esc_html__( 'hours before the appointment', 'chairit' ) );
+		$this->open( __( 'Limit online booking for clients who did not show up before.', 'chairit' ) );
 		$this->row( __( 'After', 'chairit' ), $this->number( 2 ) . ' ' . esc_html__( 'no-shows', 'chairit' ) );
 		$this->row(
 			__( 'Then the client', 'chairit' ),
@@ -71,21 +67,12 @@ class Chairit_Admin_Pro_Previews {
 	}
 
 	/**
-	 * Voorproefje: bedankmail met reviewverzoek.
-	 */
-	public function render_reviews() {
-		$this->open( __( 'After the appointment, clients receive a short thank-you with a button to leave a review. Regular clients receive it at most once every 30 days. You can change the text under Emails.', 'chairit' ) );
-		$this->row( __( 'Send', 'chairit' ), $this->number( 3 ) . ' ' . esc_html__( 'hours after the appointment', 'chairit' ) );
-		$this->row( __( 'Review link', 'chairit' ), '<input type="url" class="regular-text" disabled placeholder="https://g.page/r/…/review">' );
-		$this->close();
-	}
-
-	/**
 	 * Voorproefje: online betalen.
 	 */
 	public function render_payments() {
-		$this->open( __( 'Clients can pay for their treatment when booking: with iDEAL, Bancontact, card and other methods you enable in Mollie. The money goes straight to your own Mollie account. When a client cancels in time, or you cancel or decline an appointment, ChairIt refunds the payment. Treatments with a "from" price or a price on request are always paid at the salon.', 'chairit' ) );
+		$this->open( __( 'Clients can pay for their treatment when booking. The money goes straight to your own Mollie or Stripe account. When a client cancels in time, or you cancel or decline an appointment, ChairIt refunds the payment. Treatments with a "from" price or a price on request are always paid at the salon.', 'chairit' ) );
 		$this->row( __( 'Online payments', 'chairit' ), '<label><input type="checkbox" disabled> ' . esc_html__( 'Clients can pay online when booking', 'chairit' ) . '</label>' );
+		$this->row( __( 'Payment provider', 'chairit' ), $this->radio( 'Mollie', true ) . $this->radio( 'Stripe', false ) );
 		$this->row( __( 'Mollie API key', 'chairit' ), '<input type="text" class="regular-text" disabled placeholder="live_… / test_…">' );
 		$this->row(
 			__( 'Pay in advance', 'chairit' ),
@@ -95,26 +82,26 @@ class Chairit_Admin_Pro_Previews {
 	}
 
 	/**
-	 * Voorproefje: sms met eigen triggers.
+	 * Voorproefje: het berichtencentrum (e-mail en sms op momenten die de salon kiest).
 	 */
-	public function render_sms() {
-		$this->open( __( 'Send text messages at moments you choose, such as a reminder 24 hours before the appointment, a thank-you after the visit, or a message when an appointment is confirmed or cancelled. With your own text, via your own account at Twilio.', 'chairit' ) );
-		$this->row( __( 'When', 'chairit' ), $this->number( 24 ) . ' ' . esc_html__( 'hours before the appointment', 'chairit' ) );
+	public function render_messages() {
+		$this->open( __( 'Send emails and text messages at moments you choose: when an appointment is confirmed or cancelled, a reminder 48 hours before, a thank-you with a review request after the visit, or an invitation to book again 60 days later. In your own words and your own email design, with a log of everything that was sent.', 'chairit' ) );
+		$this->row( __( 'When', 'chairit' ), $this->number( 48 ) . ' ' . esc_html__( 'hours before the appointment', 'chairit' ) );
+		$this->row( __( 'Send as', 'chairit' ), '<label><input type="checkbox" disabled checked> ' . esc_html__( 'Email', 'chairit' ) . '</label> &nbsp; <label><input type="checkbox" disabled> ' . esc_html__( 'SMS', 'chairit' ) . '</label>' );
 		$this->row( __( 'Text', 'chairit' ), '<textarea class="large-text" rows="2" disabled>' . esc_textarea( __( 'Hi {client_name}, this is a reminder of your appointment at {site_name} on {date} at {time}. Can’t make it? {link}', 'chairit' ) ) . '</textarea>' );
-		$this->row( '', '<button type="button" class="button" disabled>' . esc_html__( 'Add trigger', 'chairit' ) . '</button>' );
+		$this->row( '', '<button type="button" class="button" disabled>' . esc_html__( 'Add message', 'chairit' ) . '</button>' );
 		$this->close();
 	}
 
 	/**
-	 * Voorproefje: eigen e-mailteksten en logo.
+	 * Voorproefje: cadeaubonnen.
 	 */
-	public function render_emails() {
-		$template = Chairit_Mailer::templates()['client_confirmed'];
-		$this->open( __( 'Write the emails in your own words: change the subject, heading and text of every email to clients and to the salon, put your logo above them, and send yourself a test email.', 'chairit' ) );
-		$this->row( __( 'Logo above the emails', 'chairit' ), '<button type="button" class="button" disabled>' . esc_html__( 'Choose logo', 'chairit' ) . '</button>' );
-		$this->row( __( 'Subject', 'chairit' ), '<input type="text" class="large-text" disabled value="' . esc_attr( $template['subject'] ) . '">' );
-		$this->row( __( 'Text', 'chairit' ), '<textarea class="large-text" rows="3" disabled>' . esc_textarea( $template['body'] ) . '</textarea>' );
-		$this->row( '', '<button type="button" class="button" disabled>' . esc_html__( 'Save and send test email', 'chairit' ) . '</button>' );
+	public function render_gift_cards() {
+		$this->open( __( 'Sell gift cards on your website with the Gift card block, or at the desk. Clients pay with a gift card when they book online; whatever is left on the card stays for next time.', 'chairit' ) );
+		$this->row( __( 'Sell online', 'chairit' ), '<label><input type="checkbox" disabled> ' . esc_html__( 'Sell gift cards on your website', 'chairit' ) . '</label>' );
+		$this->row( __( 'Amounts', 'chairit' ), '<input type="text" class="regular-text" disabled value="25, 50, 75, 100">' );
+		$this->row( __( 'Valid for', 'chairit' ), $this->number( 12 ) . ' ' . esc_html__( 'months', 'chairit' ) );
+		$this->row( __( 'Booking online', 'chairit' ), '<label><input type="checkbox" disabled checked> ' . esc_html__( 'Clients can pay with a gift card when they book online', 'chairit' ) . '</label>' );
 		$this->close();
 	}
 

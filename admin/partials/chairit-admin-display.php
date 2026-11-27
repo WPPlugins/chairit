@@ -20,7 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<form method="post" action="options.php">
 		<?php
 		settings_fields( 'chairit_settings_group' );
-		do_settings_sections( Chairit_Admin::SETTINGS_SLUG );
+		// Alle secties in één formulier (opslaan blijft gelijk); de tabbladen tonen er telkens een deel van.
+		$this->render_settings_tabs();
 		submit_button();
 		?>
 	</form>

@@ -21,10 +21,12 @@ class Chairit_Admin {
 	const CATEGORY_SLUG     = 'chairit-service-categories';
 	const APPOINTMENTS_SLUG = 'chairit-appointments';
 	const AGENDA_SLUG       = 'chairit-agenda';
+	const MENU_PARENT       = self::AGENDA_SLUG;
 	const CLIENTS_SLUG      = 'chairit-clients';
 	const STATISTICS_SLUG   = 'chairit-statistics';
-	const EMAILS_SLUG       = 'chairit-emails';
-	const SMS_SLUG          = 'chairit-sms';
+	const MESSAGES_SLUG     = 'chairit-messages';
+	const GIFT_CARDS_SLUG   = 'chairit-gift-cards';
+	const DISCOUNTS_SLUG    = 'chairit-discounts';
 	const UPGRADE_SLUG      = 'chairit-pro';
 	const SETTINGS_SLUG     = 'chairit-settings';
 	const OPTION            = 'chairit_settings';
@@ -110,9 +112,13 @@ class Chairit_Admin {
 	}
 
 	/**
-	 * Voegt het ChairIt-menu toe: Behandelaren, Agenda, Afspraken, Klanten, Behandelingen, Categorieën, Vestigingen, Instellingen.
-	 * Pro voegt pagina's toe via de actie chairit_admin_menu; de gratis versie toont "ChairIt Pro".
-	 * Medewerkers (rol "Salon staff") zien alleen de Agenda; WordPress maakt die dan het hoofdmenu.
+	 * Voegt het ChairIt-menu toe, op volgorde van gebruik:
+	 * - dagelijks: Agenda (ook de pagina achter "ChairIt"), Afspraken, Klanten;
+	 * - Pro (actie chairit_admin_menu): Berichten, Cadeaubonnen, Kortingscodes, Statistieken;
+	 * - inrichting: Behandelingen, Categorieën, Behandelaren, Vestigingen;
+	 * - Instellingen, en in de gratis versie "ChairIt Pro".
+	 * Het hoofdmenu is de agenda (MENU_PARENT); Behandelaren houdt zijn adres page=chairit (MENU_SLUG, ook de
+	 * menuslug van Freemius). Medewerkers (rol "Salon staff") zien alleen de Agenda.
 	 */
 	public function add_menu() {
 		// Teller met aanvragen die op bevestiging wachten (zoals bij reacties).
@@ -122,38 +128,69 @@ class Chairit_Admin {
 		add_menu_page(
 			__( 'ChairIt', 'chairit' ),
 			__( 'ChairIt', 'chairit' ) . $bubble,
-			self::CAPABILITY,
-			self::MENU_SLUG,
-			array( $this->staff_page, 'render' ),
+			Chairit_Agenda::CAPABILITY,
+			self::MENU_PARENT,
+			array( $this->agenda_page, 'render' ),
 			'dashicons-groups',
 			30
 		);
 
-		$pages = array(
-			array( self::MENU_SLUG, __( 'Staff', 'chairit' ), array( $this->staff_page, 'render' ), array( $this->staff_page, 'handle' ) ),
+		$daily = array(
 			array( self::AGENDA_SLUG, __( 'Agenda', 'chairit' ), array( $this->agenda_page, 'render' ), array( $this->agenda_page, 'handle' ), Chairit_Agenda::CAPABILITY ),
 			array( self::APPOINTMENTS_SLUG, __( 'Appointments', 'chairit' ) . $bubble, array( $this->appointments_page, 'render' ), array( $this->appointments_page, 'handle' ) ),
 			array( self::CLIENTS_SLUG, __( 'Clients', 'chairit' ), array( $this->clients_page, 'render' ), array( $this->clients_page, 'handle' ) ),
+		);
+		$setup = array(
 			array( self::SERVICES_SLUG, __( 'Treatments', 'chairit' ), array( $this->services_page, 'render' ), array( $this->services_page, 'handle' ) ),
 			array( self::CATEGORY_SLUG, __( 'Categories', 'chairit' ), array( $this->categories_page, 'render' ), array( $this->categories_page, 'handle' ) ),
+			array( self::MENU_SLUG, __( 'Staff', 'chairit' ), array( $this->staff_page, 'render' ), array( $this->staff_page, 'handle' ) ),
 			array( self::LOCATIONS_SLUG, __( 'Locations', 'chairit' ), array( $this->locations_page, 'render' ), array( $this->locations_page, 'handle' ) ),
 			array( self::SETTINGS_SLUG, __( 'Settings', 'chairit' ), array( $this, 'render_settings_page' ), null ),
 		);
 
-		foreach ( $pages as $page ) {
+		foreach ( $daily as $page ) {
 			$this->add_page( $page[0], $page[1], $page[2], $page[3], null, isset( $page[4] ) ? $page[4] : self::CAPABILITY );
 		}
 
 		/**
-		 * Extra pagina's (Pro), via Chairit_Admin::add_page().
+		 * Extra pagina's (Pro), via Chairit_Admin::add_page(), tussen de dagelijkse pagina's en de inrichting.
+		 * Volgorde via de prioriteit: Berichten 10, Cadeaubonnen 20, Kortingscodes 30, Statistieken 40.
 		 *
 		 * @param Chairit_Admin $admin Beheer.
 		 */
 		do_action( 'chairit_admin_menu', $this );
 
+		foreach ( $setup as $page ) {
+			$this->add_page( $page[0], $page[1], $page[2], $page[3] );
+		}
+
 		if ( ! Chairit_Features::is_pro() ) {
 			$this->add_page( self::UPGRADE_SLUG, __( 'ChairIt Pro', 'chairit' ), array( $this->upgrade_page, 'render' ), null );
 		}
+	}
+
+	/**
+	 * Ruimt de items van Freemius (Account, Contact, ...) op, na Freemius zelf. Omdat de Agenda het hoofdmenu is, ziet
+	 * Freemius ChairIt als submenu: het zet zijn items direct onder Behandelaren (de menuslug) en geeft ze de klasse
+	 * fs-sub, met een pijltje "↳" ervoor. Hier gaan ze zonder pijltje naar onderen.
+	 */
+	public function tidy_menu() {
+		global $submenu;
+		if ( empty( $submenu[ self::MENU_PARENT ] ) || ! is_array( $submenu[ self::MENU_PARENT ] ) ) {
+			return;
+		}
+		$own      = array();
+		$freemius = array();
+		foreach ( $submenu[ self::MENU_PARENT ] as $item ) {
+			if ( isset( $item[0] ) && false !== strpos( (string) $item[0], 'fs-submenu-item' ) ) {
+				$item[0]    = str_replace( ' fs-sub ', ' ', (string) $item[0] );
+				$freemius[] = $item;
+			} else {
+				$own[] = $item;
+			}
+		}
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Alleen de volgorde van het eigen submenu.
+		$submenu[ self::MENU_PARENT ] = array_merge( $own, $freemius );
 	}
 
 	/**
@@ -167,7 +204,7 @@ class Chairit_Admin {
 	 * @param string        $capability Benodigde capability (standaard beheerders).
 	 */
 	public function add_page( $slug, $title, $render, $handle, $position = null, $capability = self::CAPABILITY ) {
-		$hook = add_submenu_page( self::MENU_SLUG, $title, $title, $capability, $slug, $render, $position );
+		$hook = add_submenu_page( self::MENU_PARENT, $title, $title, $capability, $slug, $render, $position );
 		if ( ! $hook ) {
 			return;
 		}
@@ -414,6 +451,98 @@ class Chairit_Admin {
 	}
 
 	/**
+	 * Tabbladen van de instellingen.
+	 *
+	 * @return string[] Sleutel => naam.
+	 */
+	public static function settings_tabs() {
+		return array(
+			'general'    => __( 'General', 'chairit' ),
+			'booking'    => __( 'Online booking', 'chairit' ),
+			'noshows'    => __( 'No-shows', 'chairit' ),
+			'payments'   => __( 'Online payments', 'chairit' ),
+			'gift_cards' => __( 'Gift cards', 'chairit' ),
+		);
+	}
+
+	/**
+	 * Op welk tabblad een sectie staat (ook de secties van Pro en de voorproefjes).
+	 *
+	 * @param string $section Id van de sectie.
+	 * @return string Sleutel van het tabblad.
+	 */
+	public static function settings_tab_of( $section ) {
+		$map = array(
+			'chairit_booking'            => 'booking',
+			'chairit_noshow'             => 'noshows',
+			'chairit_noshow_preview'     => 'noshows',
+			'chairit_messages_preview'   => 'booking',
+			'chairit_payments'           => 'payments',
+			'chairit_payments_preview'   => 'payments',
+			'chairit_gift_cards'         => 'gift_cards',
+			'chairit_gift_cards_preview' => 'gift_cards',
+		);
+
+		/**
+		 * Tabblad van een sectie in de instellingen (onbekende secties: Algemeen).
+		 *
+		 * @param string $tab     Sleutel van het tabblad.
+		 * @param string $section Id van de sectie.
+		 */
+		$tab = (string) apply_filters( 'chairit_settings_section_tab', isset( $map[ $section ] ) ? $map[ $section ] : 'general', $section );
+		return array_key_exists( $tab, self::settings_tabs() ) ? $tab : 'general';
+	}
+
+	/**
+	 * De secties van de instellingen, per tabblad. Alle tabbladen staan in hetzelfde formulier (elk onderdeel krijgt bij
+	 * het opslaan zijn velden), alleen het gekozen tabblad is zichtbaar. De tabbladen zijn gewone links (&tab=…), zodat
+	 * ze ook zonder JavaScript werken; chairit-admin.js wisselt zonder te herladen en onthoudt het tabblad na opslaan.
+	 */
+	public function render_settings_tabs() {
+		global $wp_settings_sections;
+		$sections = isset( $wp_settings_sections[ self::SETTINGS_SLUG ] ) ? (array) $wp_settings_sections[ self::SETTINGS_SLUG ] : array();
+		$groups   = array();
+		foreach ( $sections as $section ) {
+			$groups[ self::settings_tab_of( $section['id'] ) ][] = $section;
+		}
+		$tabs = array_intersect_key( self::settings_tabs(), $groups );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Alleen het zichtbare tabblad.
+		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+		$active = isset( $tabs[ $active ] ) ? $active : (string) key( $tabs );
+
+		echo '<nav class="nav-tab-wrapper chairit-settings__tabs" data-chairit-settings-tabs>';
+		foreach ( $tabs as $key => $label ) {
+			printf(
+				'<a href="%1$s" class="nav-tab%2$s" data-tab="%3$s"%4$s>%5$s</a>',
+				esc_url( add_query_arg( 'tab', $key, admin_url( 'admin.php?page=' . self::SETTINGS_SLUG ) ) ),
+				$key === $active ? ' nav-tab-active' : '',
+				esc_attr( $key ),
+				$key === $active ? ' aria-current="page"' : '',
+				esc_html( $label )
+			);
+		}
+		echo '</nav>';
+
+		foreach ( $tabs as $key => $label ) {
+			printf( '<div class="chairit-settings__panel" data-chairit-settings-panel="%1$s"%2$s>', esc_attr( $key ), $key === $active ? '' : ' hidden' );
+			foreach ( $groups[ $key ] as $section ) {
+				// Zoals do_settings_sections(), met een id per sectie (voor links als #chairit_gift_cards).
+				printf( '<div class="chairit-settings__section" id="%s">', esc_attr( $section['id'] ) );
+				if ( $section['title'] ) {
+					echo '<h2>' . wp_kses_post( $section['title'] ) . '</h2>';
+				}
+				if ( $section['callback'] ) {
+					call_user_func( $section['callback'], $section );
+				}
+				echo '<table class="form-table" role="presentation">';
+				do_settings_fields( self::SETTINGS_SLUG, $section['id'] );
+				echo '</table></div>';
+			}
+			echo '</div>';
+		}
+	}
+
+	/**
 	 * Toont de instellingenpagina.
 	 */
 	public function render_settings_page() {
@@ -436,7 +565,7 @@ class Chairit_Admin {
 		wp_enqueue_script( 'chairit-admin', CHAIRIT_PLUGIN_URL . 'admin/js/chairit-admin.js', array(), chairit_asset_version( 'admin/js/chairit-admin.js' ), true );
 
 		// Mediabibliotheek voor foto's en het logo (alleen op de pagina's Behandelaren, Vestigingen en E-mails).
-		$with_photos = array_intersect_key( $this->page_hooks, array_flip( array( self::MENU_SLUG, self::LOCATIONS_SLUG, self::EMAILS_SLUG ) ) );
+		$with_photos = array_intersect_key( $this->page_hooks, array_flip( array( self::MENU_SLUG, self::LOCATIONS_SLUG, self::MESSAGES_SLUG ) ) );
 		if ( in_array( $hook, $with_photos, true ) && current_user_can( 'upload_files' ) ) {
 			wp_enqueue_media();
 		}

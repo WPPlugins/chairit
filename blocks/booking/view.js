@@ -101,7 +101,14 @@
 				sms: true,
 				remember: !! remembered.remember,
 				payment: 'online',
+				code: '',
+				birthday_day: '',
+				birthday_month: '',
 			},
+			// Gecontroleerde code (Pro: cadeaubon), voor de behandelingen in key.
+			code: null,
+			codeError: '',
+			codeBusy: false,
 		};
 
 		var params = new URLSearchParams( window.location.search );
@@ -612,6 +619,12 @@
 					case 'cancel-confirm':
 						self.cancel();
 						break;
+					case 'code-apply':
+						self.applyCode();
+						break;
+					case 'code-remove':
+						self.removeCode( value );
+						break;
 				}
 			} );
 
@@ -649,8 +662,138 @@
 
 			this.root.addEventListener( 'submit', function ( event ) {
 				event.preventDefault();
+				// Enter in het codeveld controleert de code in plaats van te boeken.
+				if ( document.activeElement && 'code' === document.activeElement.name ) {
+					self.applyCode();
+					return;
+				}
 				self.submit( event.target );
 			} );
+		},
+
+		// ==== Codes (Pro: kortingscode en cadeaubon) ====
+
+		// Uitkomst van de gecontroleerde codes (items, due, due_value, note), als die nog bij de gekozen behandelingen hoort.
+		appliedCode: function () {
+			var code = this.state.code;
+			return code && code.key === this.state.services.join( ',' ) && code.items.length ? code : null;
+		},
+
+		// Codes laten controleren (alle tegelijk: de server rekent eerst de korting, dan de bon).
+		checkCodes: function ( codes, focus ) {
+			var self = this;
+			this.state.codeBusy = true;
+			this.state.codeError = '';
+			this.renderForm();
+			this.request( 'POST', 'codes/check', { codes: codes, services: this.state.services, email: String( this.state.form.email || '' ).trim() } ).then(
+				function ( result ) {
+					self.state.codeBusy = false;
+					if ( result.ok ) {
+						self.state.code = result.json;
+						self.state.code.key = self.state.services.join( ',' );
+						self.state.code.codes = codes;
+						self.state.form.code = '';
+					} else {
+						self.state.codeError = result.json && result.json.message ? result.json.message : self.data.codes.texts.error;
+					}
+					self.renderForm();
+					var element = self.root.querySelector( focus && self.appliedCode() ? '[data-action="code-remove"]' : '[name="code"]' );
+					if ( element ) {
+						element.focus();
+					}
+				},
+				function () {
+					self.state.codeBusy = false;
+					self.state.codeError = self.data.codes.texts.error;
+					self.renderForm();
+				}
+			);
+		},
+
+		applyCode: function () {
+			var value = String( this.state.form.code || '' ).trim();
+			if ( ! value || this.state.codeBusy ) {
+				return;
+			}
+			var applied = this.appliedCode();
+			this.checkCodes( ( applied ? applied.codes : [] ).concat( [ value ] ), true );
+		},
+
+		// Hoofdletters, spaties en streepjes maken niet uit (zoals op de server).
+		removeCode: function ( remove ) {
+			var key = function ( code ) {
+				return String( code ).replace( /[^a-z0-9]/gi, '' ).toUpperCase();
+			};
+			var applied = this.appliedCode();
+			var codes = applied ? applied.codes.filter( function ( code ) {
+				return key( code ) !== key( remove );
+			} ) : [];
+			this.state.code = null;
+			this.state.codeError = '';
+			if ( codes.length ) {
+				this.checkCodes( codes, false );
+			} else {
+				this.renderForm();
+			}
+		},
+
+		// Formulier en samenvatting opnieuw tekenen (de ingevulde velden staan in state.form).
+		renderForm: function () {
+			this.render();
+			this.ensureTimes();
+		},
+
+		// Verjaardag (Pro, optioneel): alleen dag en maand.
+		birthdayBody: function () {
+			var config = this.data.birthday;
+			if ( ! config ) {
+				return '';
+			}
+			var form = this.state.form;
+			var days = '<option value="">' + esc( config.day ) + '</option>';
+			for ( var day = 1; day <= 31; day++ ) {
+				days += '<option value="' + day + '"' + ( String( day ) === String( form.birthday_day ) ? ' selected' : '' ) + '>' + day + '</option>';
+			}
+			var months = '<option value="">' + esc( config.month ) + '</option>';
+			config.months.forEach( function ( name, index ) {
+				months += '<option value="' + ( index + 1 ) + '"' + ( String( index + 1 ) === String( form.birthday_month ) ? ' selected' : '' ) + '>' + esc( name ) + '</option>';
+			} );
+			return (
+				'<fieldset class="' + P + 'birthday"><legend>' + esc( config.label ) + '</legend>' +
+				'<span class="' + P + 'birthday-row"><select name="birthday_day" aria-label="' + esc( config.day ) + '">' + days + '</select>' +
+				'<select name="birthday_month" aria-label="' + esc( config.month ) + '">' + months + '</select></span>' +
+				'<span class="' + P + 'help">' + esc( config.help ) + '</span></fieldset>'
+			);
+		},
+
+		codeBody: function () {
+			if ( ! this.data.codes ) {
+				return '';
+			}
+			var texts = this.data.codes.texts;
+			var applied = this.appliedCode();
+			var html = '';
+			if ( applied ) {
+				html += '<div class="' + P + 'code is-applied">';
+				applied.items.forEach( function ( item ) {
+					html +=
+						'<p class="' + P + 'code-line"><strong>' + esc( item.label ) + ' · ' + esc( item.code ) + '</strong> <span>' + esc( item.amount ) +
+						' <button type="button" class="' + P + 'link" data-action="code-remove" data-value="' + esc( item.code ) + '">' + esc( texts.remove ) + '</button></span></p>';
+				} );
+				html += ( applied.note ? '<p class="' + P + 'help">' + esc( applied.note ) + '</p>' : '' ) + '</div>';
+				// Hooguit één kortingscode en één cadeaubon.
+				if ( applied.items.length >= 2 ) {
+					return html;
+				}
+			}
+			return (
+				html +
+				'<div class="' + P + 'code"><p class="' + P + 'field"><label for="chairit-code">' + esc( applied ? texts.another : texts.label ) + '</label>' +
+				'<span class="' + P + 'code-row"><input id="chairit-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="' + esc( this.state.form.code ) + '" aria-describedby="chairit-code-help chairit-code-error"' + ( this.state.codeError ? ' aria-invalid="true"' : '' ) + '>' +
+				'<button type="button" class="' + P + 'button is-secondary" data-action="code-apply"' + ( this.state.codeBusy ? ' disabled' : '' ) + '>' + esc( this.state.codeBusy ? texts.checking : texts.apply ) + '</button></span>' +
+				'<span class="' + P + 'help" id="chairit-code-help">' + esc( texts.help ) + '</span>' +
+				'<span class="' + P + 'field-error" id="chairit-code-error" aria-live="polite">' + esc( this.state.codeError ) + '</span></p></div>'
+			);
 		},
 
 		// Keuze van behandelingen bevestigen en verder naar behandelaar (of tijd).
@@ -844,7 +987,9 @@
 				this.state.services.every( function ( id ) {
 					return -1 !== payments.services.indexOf( id );
 				} );
-			if ( ! all ) {
+			// Betaalt een cadeaubon alles, dan valt er niets online te betalen.
+			var code = this.appliedCode();
+			if ( ! all || ( code && code.due_value <= 0 ) ) {
 				return '';
 			}
 			return payments.required || this.payRequiredFor === this.payKey() ? 'required' : 'choice';
@@ -917,6 +1062,9 @@
 				newsletter: !! ( this.data.newsletter && this.state.form.newsletter ),
 				sms: this.data.sms ? !! this.state.form.sms : true,
 				payment: this.paymentMode() ? ( this.paysOnline() ? 'online' : 'salon' ) : '',
+				// De gecontroleerde codes, plus een code die wel is ingevuld maar niet toegepast (de server controleert hem).
+				codes: ( this.appliedCode() ? this.appliedCode().codes : [] ).concat( String( this.state.form.code || '' ).trim() ? [ String( this.state.form.code ).trim() ] : [] ),
+				birthday: this.data.birthday && this.state.form.birthday_day && this.state.form.birthday_month ? ( '0' + this.state.form.birthday_month ).slice( -2 ) + '-' + ( '0' + this.state.form.birthday_day ).slice( -2 ) : '',
 				website: form.elements.website.value,
 				page: window.location.href.split( '#' )[ 0 ],
 			} ).then(
@@ -930,6 +1078,8 @@
 					}
 					if ( result.ok ) {
 						self.rememberDetails();
+						self.state.code = null;
+						self.state.form.code = '';
 						self.state.result = result.json;
 						self.state.step = 'done';
 						self.render();
@@ -1429,6 +1579,8 @@
 				field( 'phone', 'tel', t.phone, 'autocomplete="tel" maxlength="50"' + ( this.data.phoneRequired ? ' required' : '' ), this.data.phoneRequired ? t.phoneHelpNeeded : t.phoneHelp ) +
 				field( 'notes', 'textarea', t.notes, '' ) +
 				'</div>' +
+				this.birthdayBody() +
+				this.codeBody() +
 				this.paymentBody() +
 				'<div class="' + P + 'optins">' +
 				( this.data.sms ? check( 'sms', this.data.sms.label ) : '' ) +
@@ -1500,6 +1652,13 @@
 			} else {
 				rows += '<div class="' + P + 'summary-service"><span class="' + P + 'summary-name">' + esc( service.name ) + '</span><span class="' + P + 'summary-price">' + esc( service.price ) + '</span></div>';
 			}
+			var code = this.appliedCode();
+			if ( code ) {
+				code.items.forEach( function ( item ) {
+					rows += '<div class="' + P + 'summary-service"><span class="' + P + 'summary-name">' + esc( item.label ) + '</span><span class="' + P + 'summary-price">' + esc( item.amount ) + '</span></div>';
+				} );
+				rows += '<div class="' + P + 'summary-service is-total"><span class="' + P + 'summary-name">' + esc( this.data.codes.texts.toPay ) + '</span><span class="' + P + 'summary-price">' + esc( code.due ) + '</span></div>';
+			}
 			rows += '<dl>';
 			rows += row( t.duration, esc( service.duration ), '' );
 			if ( null !== this.state.staff && this.eligibleStaff().length > 1 ) {
@@ -1520,6 +1679,7 @@
 
 		details: function ( result ) {
 			var t = this.t;
+			var self = this;
 			return (
 				'<dl class="' + P + 'details">' +
 				'<div><dt>' + esc( t.stepService ) + '</dt><dd>' +
@@ -1535,6 +1695,13 @@
 				'<div><dt>' + esc( t.with ) + '</dt><dd>' + esc( result.staff ) + '</dd></div>' +
 				'<div><dt>' + esc( t.at ) + '</dt><dd>' + esc( result.location ) + ( result.address ? '<br><span class="' + P + 'muted">' + esc( result.address ).replace( /\n/g, ', ' ) + '</span>' : '' ) + '</dd></div>' +
 				'<div><dt>' + esc( t.price ) + '</dt><dd>' + esc( result.price ) + '</dd></div>' +
+				( result.adjustments
+					? result.adjustments
+							.map( function ( item ) {
+								return '<div><dt>' + esc( item.label ) + '</dt><dd>' + esc( item.amount ) + '</dd></div>';
+							} )
+							.join( '' ) + ( self.data.codes ? '<div><dt>' + esc( self.data.codes.texts.toPay ) + '</dt><dd>' + esc( result.due ) + '</dd></div>' : '' )
+					: '' ) +
 				( result.payment ? '<div><dt>' + esc( result.payment.title ) + '</dt><dd>' + esc( result.payment.label ) + ' · ' + esc( result.payment.amount ) + '</dd></div>' : '' ) +
 				'</dl>'
 			);
@@ -1606,7 +1773,7 @@
 				html +=
 					'<div class="' + P + 'cancel">' +
 					'<button type="button" class="' + P + 'button is-secondary" data-action="cancel-ask">' + esc( t.cancel ) + '</button>' +
-					'<div class="' + P + 'cancel-confirm"><p>' + esc( t.cancelSure ) + ( payment && payment.refund_note ? ' ' + esc( payment.refund_note ) : '' ) + '</p>' +
+					'<div class="' + P + 'cancel-confirm"><p>' + esc( t.cancelSure ) + ( payment && payment.refund_note ? ' ' + esc( payment.refund_note ) : '' ) + ( result.restore_note ? ' ' + esc( result.restore_note ) : '' ) + '</p>' +
 					'<button type="button" class="' + P + 'button is-danger" data-action="cancel-confirm">' + esc( t.cancelConfirm ) + '</button> ' +
 					'<button type="button" class="' + P + 'button is-secondary" data-action="cancel-keep">' + esc( t.keep ) + '</button></div>' +
 					'</div>';

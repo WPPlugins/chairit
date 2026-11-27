@@ -11,7 +11,7 @@
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "Location": [
-                "Vestiging"
+                "Locatie"
             ],
             "Treatments": [
                 "Behandelingen"
@@ -20,7 +20,7 @@
                 "Behandeling"
             ],
             "Everything, with tabs": [
-                "Alles, met tabbladen"
+                "Alles, met tabs"
             ],
             "Women only": [
                 "Alleen dames"
@@ -32,16 +32,16 @@
                 "Alleen kinderen"
             ],
             "All locations": [
-                "Alle vestigingen"
+                "Alle locaties"
             ],
             "Staff member": [
-                "Behandelaar"
+                "Personeelslid"
             ],
             "Date and time": [
                 "Datum en tijd"
             ],
             "Your details": [
-                "Je gegevens"
+                "Je details"
             ],
             "Booking": [
                 "Boeken"
@@ -53,13 +53,13 @@
                 "Accentkleur"
             ],
             "Book an appointment": [
-                "Afspraak maken"
+                "Een afspraak boeken"
             ],
             "Visitors book a treatment here. The booking form is shown on the website.": [
-                "Hier boeken bezoekers een behandeling. Het boekingsformulier verschijnt op de website."
+                "Hier boeken bezoekers een behandeling. Het boekingsformulier verschijnt op de site."
             ],
             "Layout": [
-                "Opbouw"
+                "Lay-out"
             ],
             "Steps: one choice per screen": [
                 "Stappen: \u00e9\u00e9n keuze per scherm"
@@ -68,7 +68,7 @@
                 "Alles op \u00e9\u00e9n scherm"
             ],
             "Visitors book a treatment here, with everything on one screen. The booking form is shown on the website.": [
-                "Hier boeken bezoekers een behandeling, met alles op \u00e9\u00e9n scherm. Het boekingsformulier verschijnt op de website."
+                "Hier boeken bezoekers een behandeling, met alles op \u00e9\u00e9n scherm. Het boekingsformulier verschijnt op de site."
             ],
             "Display": [
                 "Weergave"

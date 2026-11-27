@@ -1,0 +1,24 @@
+{
+    "translation-revision-date": "YEAR-MO-DA HO:MI+ZONE",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "pro__premium_only\/blocks\/gift-card\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Accent colour": [
+                "Akzentfarbe"
+            ],
+            "Gift card": [
+                "Gutschein"
+            ],
+            "Amounts, validity and online sales are set in ChairIt > Settings > Gift cards.": [
+                "Betr\u00e4ge, G\u00fcltigkeit und Online-Verkauf stellst du unter ChairIt > Einstellungen > Gutscheine ein."
+            ]
+        }
+    }
+}

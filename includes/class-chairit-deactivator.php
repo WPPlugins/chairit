@@ -25,5 +25,6 @@ class Chairit_Deactivator {
 		wp_clear_scheduled_hook( 'chairit_send_review_emails' );
 		wp_clear_scheduled_hook( 'chairit_check_payments' );
 		wp_clear_scheduled_hook( 'chairit_send_sms' );
+		wp_clear_scheduled_hook( 'chairit_send_messages' );
 	}
 }

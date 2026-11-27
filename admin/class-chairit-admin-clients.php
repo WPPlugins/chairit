@@ -127,6 +127,13 @@ class Chairit_Admin_Clients {
 			$this->error = $result;
 			return;
 		}
+
+		/**
+		 * Klantkaart opgeslagen (Pro: de verjaardag). De nonce is hierboven al gecontroleerd.
+		 *
+		 * @param int $id Klant.
+		 */
+		do_action( 'chairit_client_saved', $id );
 		$this->notice( 'success', __( 'Client saved.', 'chairit' ) );
 		wp_safe_redirect(
 			$this->url(
@@ -370,6 +377,12 @@ class Chairit_Admin_Clients {
 			esc_html__( 'Has given permission to receive the newsletter', 'chairit' ),
 			(int) $client->newsletter && $client->newsletter_at ? '<br><span class="description">' . esc_html( sprintf( /* translators: %s: date. */ __( 'Permission given on %s.', 'chairit' ), self::date( $client->newsletter_at, true ) ) ) . '</span>' : ''
 		);
+		/**
+		 * Extra velden op de klantkaart, in het formulier (Pro: de verjaardag).
+		 *
+		 * @param object $client Klant.
+		 */
+		do_action( 'chairit_client_fields', $client );
 		printf( '<p class="submit">%s</p></form>', get_submit_button( __( 'Save', 'chairit' ), 'primary', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Knop van WordPress.
 
 		$this->render_history( $client );

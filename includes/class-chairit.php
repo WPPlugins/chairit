@@ -48,6 +48,7 @@ class Chairit {
 		require_once CHAIRIT_PLUGIN_DIR . 'admin/class-chairit-admin-clients.php';
 		require_once CHAIRIT_PLUGIN_DIR . 'admin/class-chairit-admin-upgrade.php';
 		require_once CHAIRIT_PLUGIN_DIR . 'admin/class-chairit-admin-pro-previews.php';
+		require_once CHAIRIT_PLUGIN_DIR . 'admin/class-chairit-admin-review-notice.php';
 		require_once CHAIRIT_PLUGIN_DIR . 'admin/class-chairit-admin.php';
 		require_once CHAIRIT_PLUGIN_DIR . 'public/class-chairit-public.php';
 		require_once CHAIRIT_PLUGIN_DIR . 'public/class-chairit-blocks.php';
@@ -77,6 +78,7 @@ class Chairit {
 	private function define_admin_hooks() {
 		$admin = new Chairit_Admin();
 		$this->loader->add_action( 'admin_menu', $admin, 'add_menu' );
+		$this->loader->add_action( 'admin_menu', $admin, 'tidy_menu', PHP_INT_MAX );
 		$this->loader->add_action( 'admin_init', $admin, 'register_settings' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $admin, 'enqueue_assets' );
 		$this->loader->add_filter( 'plugin_action_links_' . plugin_basename( CHAIRIT_PLUGIN_FILE ), $admin, 'action_links' );
@@ -84,6 +86,10 @@ class Chairit {
 		// Grijze voorproefjes van Pro-functies (alleen zonder Pro).
 		$previews = new Chairit_Admin_Pro_Previews();
 		$previews->register();
+
+		// Eenmalige vraag om een review op WordPress.org (pas na echt gebruik).
+		$review_notice = new Chairit_Admin_Review_Notice( $admin );
+		$review_notice->register();
 	}
 
 	/**

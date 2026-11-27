@@ -11,10 +11,10 @@
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "Locations": [
-                "Vestigingen"
+                "Locaties"
             ],
             "Show whether the location is open now": [
-                "Tonen of de vestiging nu open is"
+                "Tonen of de locatie nu open is"
             ],
             "Columns": [
                 "Kolommen"
@@ -35,7 +35,7 @@
                 "Laat leeg om de pagina met het boekingsformulier te gebruiken."
             ],
             "Link to the page with the \"Book an appointment\" block.": [
-                "Link naar de pagina met het blok \"Afspraak maken\"."
+                "Link naar de pagina met het blok \"Een afspraak boeken\"."
             ]
         }
     }

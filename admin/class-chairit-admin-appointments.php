@@ -276,7 +276,11 @@ class Chairit_Admin_Appointments {
 				'' === $appointment->notes ? '' : '<br><span class="chairit-muted chairit-note" title="' . esc_attr( $appointment->notes ) . '">“' . esc_html( wp_trim_words( $appointment->notes, 12 ) ) . '”</span>',
 				empty( $no_shows[ (int) $appointment->client_id ] ) ? '' : ' ' . self::no_show_badge( $no_shows[ (int) $appointment->client_id ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no_show_badge() escapet zelf.
 			);
-			printf( '<td>%1$s<br><span class="chairit-muted">%2$s</span></td>', esc_html( $summary['service'] ), esc_html( $summary['price'] ) );
+			$price_lines = '';
+			foreach ( Chairit_Appointments::price_lines( $appointment ) as $line ) {
+				$price_lines .= sprintf( '<br><span class="chairit-price-line">%1$s: %2$s</span>', esc_html( $line['label'] ), esc_html( $line['value'] ) );
+			}
+			printf( '<td>%1$s<br><span class="chairit-muted">%2$s</span>%3$s</td>', esc_html( $summary['service'] ), esc_html( $summary['price'] ), $price_lines ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Opgebouwd met esc_html.
 			printf(
 				'<td class="column-staff"><span class="chairit-staff-chip"><span class="chairit-avatar" style="--chairit-avatar:%1$s" aria-hidden="true">%2$s</span>%3$s</span></td>',
 				esc_attr( '' !== $summary['staff_color'] ? $summary['staff_color'] : '#9ca3af' ),

@@ -11,10 +11,10 @@
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "Location": [
-                "Vestiging"
+                "Locatie"
             ],
             "All locations": [
-                "Alle vestigingen"
+                "Alle locaties"
             ],
             "Team": [
                 "Team"
@@ -26,7 +26,7 @@
                 "Verhaal tonen"
             ],
             "Show locations": [
-                "Vestigingen tonen"
+                "Locaties tonen"
             ]
         }
     }

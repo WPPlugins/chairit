@@ -369,11 +369,13 @@ class Chairit_Booking {
 	/**
 	 * Maakt een afspraak.
 	 *
-	 * @param array $input service_ids (of service_id), location_id, staff_id (0 = geen voorkeur), date, time, name, email, phone, notes, newsletter (bool), payment ('', online of salon), sms (bool: sms over de afspraak, standaard ja).
+	 * @param array $input service_ids (of service_id), location_id, staff_id (0 = geen voorkeur), date, time, name, email, phone, notes, newsletter (bool), payment ('', online of salon), sms (bool: sms over de afspraak, standaard ja),
+	 *                     codes (cadeaubon en/of kortingscode; code mag ook voor één), birthday (MM-DD of '').
+	 *                     Pro verwerkt codes en verjaardag via de filters hieronder en chairit_appointment_created.
 	 * @return object|WP_Error De afspraak.
 	 */
 	public function book( array $input ) {
-		$input = wp_parse_args(
+		$input             = wp_parse_args(
 			$input,
 			array(
 				'service_id'  => 0,
@@ -389,8 +391,14 @@ class Chairit_Booking {
 				'newsletter'  => false,
 				'payment'     => '',
 				'sms'         => true,
+				'code'        => '',
+				'codes'       => array(),
+				'birthday'    => '',
 			)
 		);
+		$input['codes']    = self::sanitize_codes( array_merge( (array) $input['codes'], array( $input['code'] ) ) );
+		$input['code']     = $input['codes'] ? $input['codes'][0] : '';
+		$input['birthday'] = self::sanitize_birthday( $input['birthday'] );
 
 		$customer = $this->sanitize_customer( $input );
 		if ( is_wp_error( $customer ) ) {
@@ -513,10 +521,52 @@ class Chairit_Booking {
 		 * Nieuwe afspraak.
 		 *
 		 * @param object $appointment Afspraak.
-		 * @param array  $context     by (customer of salon) en notify (klant mailen; alleen bij salon).
+		 * @param array  $context     by (customer of salon), notify (klant mailen; alleen bij salon), codes (ingevulde codes; Pro:
+		 *                            cadeaubon en kortingscode), email en birthday (MM-DD of ''; Pro bewaart hem bij de klant).
 		 */
-		do_action( 'chairit_appointment_created', $appointment, array( 'by' => 'customer' ) );
+		do_action(
+			'chairit_appointment_created',
+			$appointment,
+			array(
+				'by'       => 'customer',
+				'codes'    => $input['codes'],
+				'email'    => $customer['customer_email'],
+				'birthday' => $input['birthday'],
+			)
+		);
 		return $appointment;
+	}
+
+	/**
+	 * Codes uit het boekingsformulier: hooguit drie, uniek, elk hooguit 40 tekens.
+	 *
+	 * @param array $codes Codes.
+	 * @return string[]
+	 */
+	public static function sanitize_codes( array $codes ) {
+		$clean = array();
+		foreach ( $codes as $code ) {
+			$code = mb_substr( trim( sanitize_text_field( (string) $code ) ), 0, 40 );
+			if ( '' !== $code && ! in_array( strtoupper( $code ), array_map( 'strtoupper', $clean ), true ) ) {
+				$clean[] = $code;
+			}
+		}
+		return array_slice( $clean, 0, 3 );
+	}
+
+	/**
+	 * Verjaardag als MM-DD (zonder jaar), of '' als hij niet klopt.
+	 *
+	 * @param string $birthday Invoer (MM-DD).
+	 * @return string
+	 */
+	public static function sanitize_birthday( $birthday ) {
+		$birthday = trim( (string) $birthday );
+		if ( ! preg_match( '/^(\d{2})-(\d{2})$/', $birthday, $match ) ) {
+			return '';
+		}
+		// 2024 is een schrikkeljaar: 29 februari mag.
+		return checkdate( (int) $match[1], (int) $match[2], 2024 ) ? $birthday : '';
 	}
 
 	/**

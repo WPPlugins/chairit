@@ -1349,6 +1349,11 @@
 				( a.no_shows ? ' <span class="' + P + 'badge is-no_show">' + a.no_shows + '× ' + esc( t.noShows ) + '</span>' : '' ) +
 				'<p class="' + P + 'meta">' + esc( a.date_label + ' · ' + a.time_label ) + '<br>' + esc( a.service ) + ( a.price ? ' · ' + esc( a.price ) : '' ) + '<br>' +
 				esc( 'salon' === a.source ? ( a.created_by ? format( t.plannedBy, a.created_by ) : t.plannedBySalon ) : t.bookedOnline ) + '</p>' +
+				( a.price_lines && a.price_lines.length
+					? '<dl class="' + P + 'price-lines">' + a.price_lines.map( function ( line ) {
+						return '<dt>' + esc( line.label ) + '</dt><dd>' + esc( line.value ) + '</dd>';
+					} ).join( '' ) + '</dl>'
+					: '' ) +
 				'<p class="' + P + 'contact">' +
 				( a.phone ? '<a href="tel:' + esc( a.phone.replace( /[^0-9+]/g, '' ) ) + '">' + esc( a.phone ) + '</a>' : '' ) +
 				( a.email ? '<a href="mailto:' + esc( a.email ) + '">' + esc( a.email ) + '</a>' : '' ) +

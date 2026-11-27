@@ -300,6 +300,7 @@ class Chairit_Agenda {
 			'notes'         => $appointment->notes,
 			'service'       => $appointment->service_name,
 			'price'         => Chairit_Format::price( $appointment->price, $appointment->price_type ),
+			'price_lines'   => Chairit_Appointments::price_lines( $appointment ),
 			'source'        => isset( $appointment->source ) ? $appointment->source : 'online',
 			'created_by'    => $creator ? $creator->display_name : '',
 			'no_shows'      => (int) $no_shows,

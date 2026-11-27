@@ -25,7 +25,10 @@ class Chairit_Uninstaller {
 		delete_option( 'chairit_version' );
 		delete_option( 'chairit_booking_url' );
 		delete_option( 'chairit_email_templates' );
+		delete_option( 'chairit_messages' );
+		delete_option( 'chairit_email_design' );
 		delete_option( 'chairit_sms' );
+		delete_option( 'chairit_review_notice' );
 
 		// Rol en recht van de teamagenda.
 		remove_role( 'chairit_staff' );

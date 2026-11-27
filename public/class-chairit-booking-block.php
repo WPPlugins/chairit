@@ -311,6 +311,18 @@ class Chairit_Booking_Block {
 			 * @param array|null $payments Standaard null.
 			 */
 			'payments'      => apply_filters( 'chairit_booking_payments', null ),
+			/**
+			 * Codeveld in het boekingsblok (Pro: cadeaubonnen). Null = geen veld; anders texts.
+			 *
+			 * @param array|null $codes Standaard null.
+			 */
+			'codes'         => apply_filters( 'chairit_booking_codes', null ),
+			/**
+			 * Veld "Verjaardag" in het boekingsblok (Pro: alleen met een actief verjaardagsbericht). Null = geen veld; anders label, help, months.
+			 *
+			 * @param array|null $birthday Standaard null.
+			 */
+			'birthday'      => apply_filters( 'chairit_booking_birthday', null ),
 			'texts'         => $this->texts(),
 		);
 	}

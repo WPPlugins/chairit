@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Plugin Name:       ChairIt
+ * Plugin Name:       ChairIt – Salon Booking & Appointment Scheduling
  * Plugin URI:        https://chair-it.nl
  * Description:       Online booking and appointment management for hair salons, barbershops and beauty, nail and lash studios.
- * Version:           1.0.6
+ * Version:           1.1.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Ton Bogers
@@ -22,7 +22,7 @@ if ( function_exists( 'chairit_fs' ) ) {
     // De gratis en de Pro-versie tegelijk actief: Freemius zet de andere uit.
     chairit_fs()->set_basename( false, __FILE__ );
 } else {
-    defined( 'CHAIRIT_VERSION' ) || define( 'CHAIRIT_VERSION', '1.0.6' );
+    defined( 'CHAIRIT_VERSION' ) || define( 'CHAIRIT_VERSION', '1.1.2' );
     defined( 'CHAIRIT_PLUGIN_DIR' ) || define( 'CHAIRIT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     defined( 'CHAIRIT_PLUGIN_URL' ) || define( 'CHAIRIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
     defined( 'CHAIRIT_PLUGIN_FILE' ) || define( 'CHAIRIT_PLUGIN_FILE', __FILE__ );
@@ -52,6 +52,9 @@ if ( function_exists( 'chairit_fs' ) ) {
                     'is_org_compliant' => true,
                     'menu'             => array(
                         'slug'       => 'chairit',
+                        'parent'     => array(
+                            'slug' => 'chairit-agenda',
+                        ),
                         'first-path' => 'admin.php?page=chairit-settings',
                         'pricing'    => false,
                         'contact'    => false,

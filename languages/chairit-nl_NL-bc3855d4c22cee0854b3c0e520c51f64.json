@@ -11,7 +11,7 @@
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "Location": [
-                "Vestiging"
+                "Locatie"
             ],
             "Accent colour": [
                 "Accentkleur"
@@ -20,19 +20,19 @@
                 "Teamagenda"
             ],
             "The location shown first. Staff members can switch locations in the agenda.": [
-                "De vestiging die eerst wordt getoond. Medewerkers kunnen in de agenda van vestiging wisselen."
+                "De locatie die eerst wordt getoond. Personeelsleden kunnen in de agenda tussen locaties wisselen."
             ],
             "Their own location": [
-                "Hun eigen vestiging"
+                "Hun eigen locatie"
             ],
             "Only logged-in staff members (role \"Salon staff\" or administrators) see the agenda. Everyone else sees a login button. This page is never cached.": [
-                "Alleen ingelogde medewerkers (rol \"Salonmedewerker\" of beheerders) zien de agenda. Alle anderen zien een knop om in te loggen. Deze pagina wordt nooit gecachet."
+                "Alleen ingelogde personeelsleden (rol \"Salonmedewerker\" of beheerders) zien de agenda. Alle anderen zien een loginknop. Deze pagina wordt nooit gecachet."
             ],
             "Colour": [
                 "Kleur"
             ],
             "The agenda of all staff members appears here for logged-in staff. Visitors and clients see a login button.": [
-                "Hier verschijnt de agenda van alle behandelaren voor ingelogde medewerkers. Bezoekers en klanten zien een knop om in te loggen."
+                "Hier verschijnt de agenda van alle personeelsleden voor ingelogde personeelsleden. Bezoekers en klanten zien een loginknop."
             ]
         }
     }

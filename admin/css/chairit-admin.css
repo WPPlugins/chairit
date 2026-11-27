@@ -55,6 +55,12 @@
 	margin: 0 0 12px;
 }
 
+/* Online betalen: alleen de rijen van de gekozen betaalprovider. */
+.form-table:has(#chairit-payment_provider-mollie:checked) tr.chairit-provider-stripe,
+.form-table:has(#chairit-payment_provider-stripe:checked) tr.chairit-provider-mollie {
+	display: none;
+}
+
 .chairit-panel {
 	overflow: hidden;
 	background: #fff;
@@ -859,6 +865,133 @@
 	box-shadow: inset 0 0 0 1px #fecaca;
 }
 
+/* Vergelijking van betaalmethoden (Pro) */
+.chairit-methods {
+	margin-top: 12px;
+	max-width: 760px;
+}
+
+.chairit-methods summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.chairit-methods__table {
+	margin: 8px 0;
+}
+
+/* Binnen .form-table krijgt een th van WordPress geen ruimte links; hier alle cellen dezelfde binnenruimte. */
+.form-table .chairit-methods__table th,
+.form-table .chairit-methods__table td,
+.chairit-methods__table th,
+.chairit-methods__table td {
+	padding: 8px 12px;
+	vertical-align: middle;
+}
+
+.chairit-methods__table td:nth-child(3),
+.chairit-methods__table td:nth-child(4),
+.chairit-methods__table th:nth-child(3),
+.chairit-methods__table th:nth-child(4) {
+	width: 22%;
+	text-align: center;
+}
+
+.chairit-methods__where td {
+	font-size: 12px;
+	text-align: left !important;
+}
+
+.chairit-methods__table tr.is-local th,
+.chairit-methods__table tr.is-local td {
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 8%, #fff);
+}
+
+.chairit-methods__yes {
+	color: #166534;
+	font-weight: 700;
+}
+
+.chairit-methods__no {
+	color: #9ca3af;
+}
+
+/* Cadeaubonnen (Pro) */
+.chairit-badge.is-gift-active {
+	color: #166534;
+	background: #f0fdf4;
+	box-shadow: inset 0 0 0 1px #bbf7d0;
+}
+
+.chairit-badge.is-gift-awaiting_payment {
+	color: #854d0e;
+	background: #fefce8;
+	box-shadow: inset 0 0 0 1px #fde68a;
+}
+
+.chairit-badge.is-gift-used,
+.chairit-badge.is-gift-expired,
+.chairit-badge.is-gift-cancelled,
+.chairit-badge.is-gift-failed {
+	color: #374151;
+	background: #f3f4f6;
+	box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+/* Kortingscodes (Pro) */
+.chairit-badge.is-discount-active {
+	color: #166534;
+	background: #f0fdf4;
+	box-shadow: inset 0 0 0 1px #bbf7d0;
+}
+
+.chairit-badge.is-discount-scheduled {
+	color: #854d0e;
+	background: #fefce8;
+	box-shadow: inset 0 0 0 1px #fde68a;
+}
+
+.chairit-badge.is-discount-expired,
+.chairit-badge.is-discount-used,
+.chairit-badge.is-discount-off {
+	color: #374151;
+	background: #f3f4f6;
+	box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.chairit-discounts .search-box {
+	margin: 8px 0 12px;
+}
+
+.chairit-discount-form__treatments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	max-width: 720px;
+}
+
+.chairit-discount-form__choice {
+	min-width: 200px;
+}
+
+.chairit-gift-cards .search-box {
+	margin: 8px 0 12px;
+}
+
+.chairit-gift-cards__balance {
+	font-size: 16px;
+}
+
+.chairit-gift-cards__actions {
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	margin: 16px 0 24px;
+}
+
+.chairit-gift-cards__action h2 {
+	margin-top: 0;
+	font-size: 14px;
+}
+
 .chairit-appointments .column-actions {
 	white-space: nowrap;
 }
@@ -1655,17 +1788,199 @@
 	font-size: 10px;
 }
 
-/* E-mails (Pro): per e-mail een kaart met onderwerp, kop en tekst. */
-.chairit-emails__intro {
+/* Berichten (Pro): lijst, formulier, opmaak met voorbeeld en logboek. */
+.chairit-messages__intro,
+.chairit-sms__intro {
 	max-width: 800px;
 }
 
-.chairit-emails .chairit-photo.chairit-emails__logo {
+.chairit-messages__guide .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	vertical-align: -2px;
+}
+
+.chairit-messages__tabs {
+	margin-bottom: 16px;
+}
+
+.chairit-messages__table,
+.chairit-messages__log {
+	max-width: 1100px;
+	margin-bottom: 24px;
+}
+
+.chairit-messages__table td {
+	vertical-align: middle;
+}
+
+.chairit-messages__table .chairit-badge {
+	margin: 2px 4px 2px 0;
+}
+
+.chairit-inline-form {
+	display: inline;
+	margin: 0;
+}
+
+.chairit-toggle {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.9;
+	cursor: pointer;
+}
+
+.chairit-toggle.is-on {
+	background: #edfaef;
+	color: #00632b;
+}
+
+.chairit-toggle:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 2px;
+}
+
+.chairit-message-form {
+	max-width: 900px;
+}
+
+.chairit-message-form__choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Keuzes naast elkaar met ruimte ertussen (WordPress zet zelf een marge met !important op labels in een fieldset). */
+.chairit-message-form .form-table td fieldset {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 28px;
+}
+
+.chairit-message-form .form-table td fieldset .chairit-message-form__choice input {
+	margin: 0;
+}
+
+/* Verborgen velden (per kanaal en ontvanger) ook echt verbergen, ook met display: flex hierboven. */
+.chairit-message-form [hidden] {
+	display: none !important;
+}
+
+.chairit-message-form__time {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin-left: 6px;
+}
+
+.chairit-message-form__section {
+	margin-top: 8px;
+	padding: 0 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.chairit-message-form__section h2 {
+	margin: 16px 0 0;
+}
+
+.chairit-messages__design {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	max-width: 1300px;
+}
+
+.chairit-message-form__editor .wp-editor-wrap {
+	max-width: 800px;
+}
+
+.chairit-sms-count {
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.chairit-sms-count.is-long {
+	color: #996800;
+}
+
+.chairit-sms-preview {
+	max-width: 360px;
+	margin-top: 12px;
+	padding: 10px 14px;
+	border-radius: 16px 16px 16px 4px;
+	background: #f0f0f1;
+}
+
+.chairit-sms-preview__label {
+	display: block;
+	margin-bottom: 4px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.chairit-sms-preview p {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.chairit-messages__preview {
+	display: block;
+	width: 100%;
+	max-width: 640px;
+	height: 640px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+@media (max-width: 1100px) {
+	.chairit-messages__design {
+		grid-template-columns: 1fr;
+	}
+}
+
+.chairit-messages__filters {
+	margin: 0 0 12px;
+}
+
+.chairit-messages__status {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+.chairit-messages__status.is-sent {
+	background: #edfaef;
+	color: #00632b;
+}
+
+.chairit-messages__status.is-failed {
+	background: #fcf0f1;
+	color: #b32d2e;
+}
+
+.chairit-emails .chairit-photo.chairit-emails__logo,
+.chairit-messages .chairit-photo.chairit-emails__logo {
 	background: #fff;
 	border: 1px solid #dcdcde;
 }
 
-.chairit-emails .chairit-photo.chairit-emails__logo img {
+.chairit-messages .chairit-photo.chairit-emails__logo img {
 	object-fit: contain;
 }
 
@@ -1681,104 +1996,6 @@
 
 .chairit-emails__placeholders table {
 	margin-top: 8px;
-}
-
-.chairit-email {
-	max-width: 800px;
-	margin: 0 0 16px;
-	padding: 4px 16px 8px;
-	border: 1px solid #dcdcde;
-	border-radius: 8px;
-	background: #fff;
-}
-
-.chairit-email h3 {
-	margin: 12px 0 0;
-}
-
-.chairit-email .form-table th {
-	width: 120px;
-}
-
-.chairit-email__badge {
-	display: inline-block;
-	margin-left: 6px;
-	padding: 0 8px;
-	border-radius: 999px;
-	background: #edfaef;
-	color: #00632b;
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 1.8;
-	vertical-align: middle;
-}
-
-.chairit-email__reset {
-	margin-left: 8px;
-}
-
-/* SMS (Pro): triggers, koppeling en logboek. */
-.chairit-sms__intro {
-	max-width: 800px;
-}
-
-.chairit-sms__triggers,
-.chairit-sms__log {
-	max-width: 1000px;
-}
-
-.chairit-sms__text {
-	color: #50575e;
-}
-
-.chairit-sms__actions {
-	white-space: nowrap;
-	text-align: right;
-}
-
-.chairit-sms__delete {
-	display: inline;
-	margin-left: 8px;
-}
-
-.chairit-sms__status {
-	display: inline-block;
-	padding: 0 8px;
-	border-radius: 999px;
-	background: #f0f0f1;
-	color: #50575e;
-	font-size: 12px;
-	line-height: 1.8;
-}
-
-.chairit-sms__status.is-on {
-	background: #edfaef;
-	color: #00632b;
-}
-
-.chairit-sms__log .is-failed td:last-child {
-	color: #b32d2e;
-}
-
-.chairit-sms__event {
-	display: block;
-	margin-bottom: 6px;
-}
-
-.chairit-sms__hours {
-	margin-top: 8px;
-}
-
-.chairit-sms__placeholders {
-	margin-top: 8px;
-}
-
-.chairit-sms__placeholders summary {
-	cursor: pointer;
-}
-
-.chairit-sms__placeholders ul {
-	margin: 8px 0 0;
 }
 
 /* Behandelaar: gekoppelde gebruiker kan de agenda nog niet openen. */
@@ -1804,4 +2021,10 @@
 .chairit-break-field .description {
 	flex-basis: 100%;
 	margin: 0;
+}
+
+/* Cadeaubon, kortingscode en wat er nog te betalen is, onder de prijs (Pro). */
+.chairit-price-line {
+	color: #166534;
+	font-size: 12px;
 }

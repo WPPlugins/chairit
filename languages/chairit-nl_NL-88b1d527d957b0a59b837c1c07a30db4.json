@@ -11,7 +11,7 @@
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
             "Location": [
-                "Vestiging"
+                "Locatie"
             ],
             "Category": [
                 "Categorie"
@@ -23,7 +23,7 @@
                 "Tonen"
             ],
             "Everything, with tabs": [
-                "Alles, met tabbladen"
+                "Alles, met tabs"
             ],
             "Women only": [
                 "Alleen dames"
@@ -38,16 +38,16 @@
                 "Alle categorie\u00ebn"
             ],
             "Only treatments offered at this location.": [
-                "Alleen behandelingen die op deze vestiging worden aangeboden."
+                "Alleen behandelingen die op deze locatie worden aangeboden."
             ],
             "All locations": [
-                "Alle vestigingen"
+                "Alle locaties"
             ],
             "Show duration": [
                 "Duur tonen"
             ],
             "Show description": [
-                "Omschrijving tonen"
+                "Beschrijving tonen"
             ]
         }
     }

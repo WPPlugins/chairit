@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Chairit_DB {
 
-	const VERSION        = '16';
+	const VERSION        = '20';
 	const VERSION_OPTION = 'chairit_db_version';
 
 	/**
@@ -50,9 +50,14 @@ class Chairit_DB {
 			self::table( 'clients' ),
 			self::table( 'payments' ),
 			self::table( 'sms_log' ),
+			self::table( 'message_log' ),
 			self::table( 'time_blocks' ),
 			self::table( 'appointment_services' ),
 			self::table( 'staff_breaks' ),
+			self::table( 'gift_cards' ),
+			self::table( 'gift_card_ledger' ),
+			self::table( 'appointment_adjustments' ),
+			self::table( 'discount_codes' ),
 		);
 	}
 
@@ -77,9 +82,14 @@ class Chairit_DB {
 		$clients         = self::table( 'clients' );
 		$payments        = self::table( 'payments' );
 		$sms_log         = self::table( 'sms_log' );
+		$message_log     = self::table( 'message_log' );
 		$time_blocks     = self::table( 'time_blocks' );
 		$appt_services   = self::table( 'appointment_services' );
 		$staff_breaks    = self::table( 'staff_breaks' );
+		$gift_cards      = self::table( 'gift_cards' );
+		$gift_ledger     = self::table( 'gift_card_ledger' );
+		$adjustments     = self::table( 'appointment_adjustments' );
+		$discounts       = self::table( 'discount_codes' );
 
 		dbDelta(
 			array(
@@ -224,18 +234,20 @@ class Chairit_DB {
 				notes text NOT NULL,
 				newsletter tinyint(1) NOT NULL DEFAULT 0,
 				newsletter_at datetime DEFAULT NULL,
+				birthday char(5) NOT NULL DEFAULT '',
 				created_at datetime NOT NULL,
 				updated_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				UNIQUE KEY email (email),
 				KEY newsletter (newsletter)
 			) $charset_collate;",
-				// Online betalingen (Pro): één rij per betaling bij een betaalprovider.
+				// Online betalingen (Pro): één rij per betaling bij een betaalprovider, voor een afspraak of een cadeaubon.
 				"CREATE TABLE $payments (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				appointment_id bigint(20) unsigned NOT NULL,
+				gift_card_id bigint(20) unsigned NOT NULL DEFAULT 0,
 				provider varchar(20) NOT NULL,
-				provider_id varchar(64) NOT NULL DEFAULT '',
+				provider_id varchar(191) NOT NULL DEFAULT '',
 				mode varchar(10) NOT NULL DEFAULT 'live',
 				amount decimal(10,2) NOT NULL,
 				currency char(3) NOT NULL,
@@ -249,6 +261,7 @@ class Chairit_DB {
 				updated_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				KEY appointment_id (appointment_id),
+				KEY gift_card_id (gift_card_id),
 				KEY provider_id (provider_id),
 				KEY status (status)
 			) $charset_collate;",
@@ -264,6 +277,26 @@ class Chairit_DB {
 				created_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				UNIQUE KEY appointment_trigger (appointment_id,trigger_id),
+				KEY created_at (created_at)
+			) $charset_collate;",
+				// Berichtencentrum (Pro): één rij per verstuurd bericht en kanaal. De unieke sleutel (met het begin van
+				// de afspraak) zorgt dat niemand hetzelfde bericht twee keer krijgt, ook niet na een verplaatsing.
+				"CREATE TABLE $message_log (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				appointment_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				client_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				message_id varchar(40) NOT NULL,
+				channel varchar(10) NOT NULL,
+				start_at datetime DEFAULT NULL,
+				recipient varchar(191) NOT NULL DEFAULT '',
+				subject varchar(255) NOT NULL DEFAULT '',
+				status varchar(20) NOT NULL DEFAULT 'sending',
+				parts tinyint(3) unsigned NOT NULL DEFAULT 0,
+				error text NOT NULL,
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY once (appointment_id,message_id,channel,start_at),
+				KEY client_message (client_id,message_id),
 				KEY created_at (created_at)
 			) $charset_collate;",
 				// Geblokkeerde tijd in de agenda (pauze, overleg); staff_id 0 = iedereen op de vestiging.
@@ -307,6 +340,90 @@ class Chairit_DB {
 				PRIMARY KEY  (id),
 				UNIQUE KEY staff_day (staff_id,location_id,date),
 				KEY date (date)
+			) $charset_collate;",
+				// Cadeaubonnen (Pro): code zonder streepjes, saldo en vervaldatum (NULL = onbeperkt geldig).
+				"CREATE TABLE $gift_cards (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				code varchar(20) NOT NULL,
+				token char(32) NOT NULL,
+				amount decimal(10,2) NOT NULL,
+				balance decimal(10,2) NOT NULL DEFAULT 0,
+				currency char(3) NOT NULL,
+				status varchar(20) NOT NULL DEFAULT 'active',
+				source varchar(10) NOT NULL DEFAULT 'salon',
+				expires_at date DEFAULT NULL,
+				buyer_name varchar(191) NOT NULL DEFAULT '',
+				buyer_email varchar(191) NOT NULL DEFAULT '',
+				recipient_name varchar(191) NOT NULL DEFAULT '',
+				recipient_email varchar(191) NOT NULL DEFAULT '',
+				message text NOT NULL,
+				deliver_to varchar(10) NOT NULL DEFAULT 'recipient',
+				sent_at datetime DEFAULT NULL,
+				created_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY code (code),
+				KEY token (token),
+				KEY status (status),
+				KEY buyer_email (buyer_email),
+				KEY recipient_email (recipient_email)
+			) $charset_collate;",
+				// Mutaties van een cadeaubon: uitgifte, inwisselen, teruggeven, intrekken (amount = verandering van het saldo).
+				"CREATE TABLE $gift_ledger (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				gift_card_id bigint(20) unsigned NOT NULL,
+				appointment_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				type varchar(20) NOT NULL,
+				amount decimal(10,2) NOT NULL,
+				balance decimal(10,2) NOT NULL,
+				note varchar(191) NOT NULL DEFAULT '',
+				created_by bigint(20) unsigned DEFAULT NULL,
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY gift_card_id (gift_card_id),
+				KEY appointment_id (appointment_id)
+			) $charset_collate;",
+				// Verrekeningen bij een afspraak (Pro): een cadeaubon, straks ook een kortingscode. Te betalen = prijs − verrekeningen.
+				"CREATE TABLE $adjustments (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				appointment_id bigint(20) unsigned NOT NULL,
+				type varchar(20) NOT NULL,
+				reference_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				code varchar(40) NOT NULL DEFAULT '',
+				amount decimal(10,2) NOT NULL,
+				restored_at datetime DEFAULT NULL,
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY appointment_id (appointment_id),
+				KEY reference (type,reference_id)
+			) $charset_collate;",
+				// Kortingscodes (Pro): door de salon (ZOMER10) of persoonlijk per klant vanuit een bericht (client_id, source).
+				// code_key = de code in hoofdletters zonder spaties en streepjes; gebruik = verrekeningen van type discount.
+				"CREATE TABLE $discounts (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				code varchar(40) NOT NULL,
+				code_key varchar(40) NOT NULL,
+				description varchar(191) NOT NULL DEFAULT '',
+				type varchar(10) NOT NULL DEFAULT 'percent',
+				value decimal(10,2) NOT NULL,
+				starts_at date DEFAULT NULL,
+				ends_at date DEFAULT NULL,
+				max_uses int(10) unsigned NOT NULL DEFAULT 0,
+				max_per_client int(10) unsigned NOT NULL DEFAULT 1,
+				new_clients_only tinyint(1) NOT NULL DEFAULT 0,
+				min_amount decimal(10,2) NOT NULL DEFAULT 0,
+				service_ids text NOT NULL,
+				category_ids text NOT NULL,
+				client_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				source varchar(40) NOT NULL DEFAULT '',
+				active tinyint(1) NOT NULL DEFAULT 1,
+				created_at datetime NOT NULL,
+				updated_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY code_key (code_key),
+				KEY client_id (client_id),
+				KEY source (source)
 			) $charset_collate;",
 			)
 		);

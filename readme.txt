@@ -1,14 +1,14 @@
 === ChairIt – Salon Booking & Appointment Scheduling ===
 Contributors: tonbogers, freemius
-Tags: appointment booking, salon, barber, beauty salon, online booking
+Tags: salon booking, hair salon, barber, hair stylist, beauty salon
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Online booking for hair salons, barbers and beauty studios: team agenda, staff schedules and price list. Pro adds SMS reminders and online payments.
+Barber and hair stylist appointment booking: clients book online, your team shares one agenda. For hair salons, barbershops and beauty studios.
 
 == Description ==
 
@@ -47,16 +47,18 @@ Try it yourself in the live demo salon: [demo.chair-it.nl](https://demo.chair-it
 * Every block also works as a shortcode, so ChairIt fits any theme and page builder.
 * About 20 currencies, and translated into 10 languages: Dutch (Netherlands and Belgium), German, French, Spanish, Portuguese (Brazil), Polish, Swedish, Danish and Norwegian.
 
-= ChairIt Pro: payments, SMS and more =
+= ChairIt Pro: messages, payments and more =
 
 Everything above stays free. ChairIt Pro adds tools for growing salons:
 
-* **Online payments with Mollie**: cards, Apple Pay, PayPal and the other methods you enable in Mollie. Let clients choose between paying online or at the salon, or require payment in advance for everyone, for new clients or for clients who did not show up before. Refunds are automatic when a client cancels in time or you cancel. Uses your own Mollie account; the client pays on Mollie's payment page and ChairIt only sends the amount and a description of the appointment to Mollie (https://www.mollie.com, privacy: https://www.mollie.com/privacy).
-* **SMS text messages** through your own Twilio account, with your own triggers: a reminder 24 hours before, a message on confirmation or cancellation, or a follow-up after the visit. Only clients who leave a phone number and keep the SMS checkbox ticked receive them; ChairIt only sends the phone number and the message text to Twilio (https://www.twilio.com, privacy: https://www.twilio.com/legal/privacy).
-* **Reminder emails** with a cancel button, and a **no-show rule** for repeat no-shows.
-* A **review request**: a thank-you email after the visit that invites clients to leave a review, for example on Google.
+* **Online payments with Mollie or Stripe**: cards, Apple Pay, Google Pay, PayPal and the other methods you enable in your Mollie or Stripe account. Let clients choose between paying online or at the salon, or require payment in advance for everyone, for new clients or for clients who did not show up before. Refunds are automatic when a client cancels in time or you cancel. Uses your own Mollie or Stripe account; the client pays on the payment page of Mollie or Stripe, and ChairIt only sends the amount and a description of the appointment to the provider you choose (Mollie: https://www.mollie.com, privacy: https://www.mollie.com/privacy; Stripe: https://stripe.com, privacy: https://stripe.com/privacy).
+* **Gift cards**: sell them on your website with the Gift card block (paid online through your own Mollie or Stripe account, the code arrives by email straight away) or at the desk. Clients enter the code when they book online; whatever is left stays on the card for next time. Choose the amounts, an own amount between a minimum and maximum, and how long gift cards are valid. Look up a gift card by code, name or email, deduct an amount at the salon, change the expiry date, send it again or cancel it.
+* **Discount codes** with your own rules: a percentage or a fixed amount, a start and end date, how often in total and per client, only for new clients, a minimum amount, or only for certain treatments or categories. Clients enter the code when they book online, in the same field as a gift card.
+* **Client moments** with a personal discount code: a birthday message (clients can add their birthday, day and month only, when they book and agree to receive offers), a yearly thank-you on the anniversary of the first visit, a "we miss you" message when a client has not been in for a while, and campaigns on a date you choose. Only for clients who agreed to receive offers, with an unsubscribe link.
+* A **message centre** for all emails and text messages: choose when each message goes out (when an appointment is confirmed, changed or cancelled, or any number of hours or days before or after it), to the client or the salon, by email or by SMS, in your own words (emails with simple formatting: bold, italic, lists and links). Each text message shows how long it will be once the details are filled in. Ready to use: a reminder 48 hours before, a thank-you with a review button for Google, and an invitation to book again 60 days later (only to clients who agreed to offers, with an unsubscribe link). Your own **email design** (logo, colours, font, footer) and a **log** of everything that was sent, kept as long as you choose.
+* **SMS text messages** through your own Twilio account, from the message centre. Only clients who leave a phone number and keep the SMS checkbox ticked receive them; ChairIt only sends the phone number and the message text to Twilio (https://www.twilio.com, privacy: https://www.twilio.com/legal/privacy).
+* A **no-show rule** for repeat no-shows.
 * **Statistics**: revenue, occupancy, busiest times, popular treatments, staff performance and a CSV export.
-* Your own **email texts and logo**, with a test email for every message.
 * A **Locations** block with photo, "open now", route and booking button for each location.
 * Export newsletter subscribers (CSV).
 
@@ -108,11 +110,43 @@ No. Staff members are part of ChairIt, not WordPress users. Only staff who want 
 
 = Can clients pay online? =
 
-Yes, with ChairIt Pro and your own Mollie account. Clients pay by card, Apple Pay, PayPal or any other method you enable in Mollie, including local payment methods. Mollie is available for businesses in Europe (the EU, the UK and Switzerland). You decide whether online payment is optional, or required for everyone, for new clients or for clients who did not show up before. When a client cancels in time, the refund is automatic.
+Yes, with ChairIt Pro and your own Mollie or Stripe account. Clients pay by card, Apple Pay, Google Pay or any other method you enable, including local payment methods such as iDEAL and Bancontact. Mollie is available for businesses in Europe (the EU, the UK and Switzerland); Stripe works in many more countries, including the United States, Canada and Australia. You decide whether online payment is optional, or required for everyone, for new clients or for clients who did not show up before. When a client cancels in time, the refund is automatic.
+
+= Can I sell gift cards? =
+
+Yes, with ChairIt Pro. Add the Gift card block to a page: visitors choose an amount, fill in who it is for and pay online with Mollie or Stripe. The gift card with its code goes to the recipient or the buyer by email. You can also make gift cards yourself, for example when a client buys one at the desk. Clients use the code when they book online (for treatments with a fixed price) or show it at the salon; the rest of the value stays on the card. When an appointment paid with a gift card is cancelled in time, the amount goes back on the card.
+
+= Can I give discount codes, for example on birthdays? =
+
+Yes, with ChairIt Pro. Make your own codes, such as SUMMER10, with the rules you want. In the message centre you can also send every client a personal code: on their birthday, every year on the day of their first visit, when they have not been in for a while, or on a date you choose. Each personal code works once, for that client only, and is valid for as many days as you choose.
+
+= Which payment methods can my clients use? =
+
+That depends on the provider you choose and the methods you switch on in your Mollie or Stripe account. Cards (Visa, Mastercard, American Express), Apple Pay and Google Pay work almost everywhere. Local payment methods:
+
+* Netherlands: iDEAL (Mollie and Stripe)
+* Belgium: Bancontact (Mollie and Stripe), KBC/CBC and Belfius (Mollie)
+* Germany, France, Italy, Ireland: cards, Apple Pay, Google Pay and PayPal (Mollie and Stripe)
+* Austria: EPS (Mollie and Stripe)
+* Poland: BLIK and Przelewy24 (Mollie and Stripe)
+* Switzerland: TWINT (Mollie and Stripe)
+* Sweden: Swish (Mollie and Stripe)
+* Denmark and Finland: MobilePay (Mollie and Stripe)
+* Norway: Vipps (Mollie)
+* Spain: Bizum (Mollie)
+* Portugal: MB WAY (Mollie and Stripe)
+* United Kingdom: cards, Apple Pay, Google Pay and PayPal (Mollie and Stripe)
+* United States, Canada, Australia and other countries outside Europe: cards, Apple Pay, Google Pay and Link (Stripe), plus Cash App Pay in the United States
+
+Methods where the client pays later (such as bank transfer, vouchers or direct debit) are not suitable, because ChairIt only holds the time slot for one hour while the client pays.
 
 = Can I send SMS reminders? =
 
-Yes, with ChairIt Pro and your own Twilio account. You set your own triggers, such as a reminder 24 hours before the appointment, a confirmation, or a thank-you message afterwards. Only clients who leave a phone number and agree receive text messages.
+Yes, with ChairIt Pro and your own Twilio account. In the message centre you choose for every message whether it goes by email or by SMS, and when: for example a reminder 24 hours before the appointment, a confirmation, or a thank-you afterwards. Only clients who leave a phone number and agree receive text messages.
+
+= Can I send a message weeks after an appointment? =
+
+Yes. In the ChairIt Pro message centre a message can go out up to 365 days after the appointment, for example an invitation to book again after 60 days. Mark it as an offer or invitation: it then only goes to clients who agreed to receive news and offers, with an unsubscribe link, and you can skip clients who already booked a new appointment.
 
 = How does ChairIt help against no-shows? =
 
@@ -128,7 +162,7 @@ Yes. Client data stays in your own WordPress database and is never sent to exter
 
 = Is the free version really free? =
 
-Yes. There are no limits on staff, locations, treatments or bookings, and no trial period. ChairIt Pro is optional, for salons that want online payments, SMS, reminders, statistics and their own email texts.
+Yes. There are no limits on staff, locations, treatments or bookings, and no trial period. ChairIt Pro is optional, for salons that want online payments, gift cards, discount codes, a message centre with reminders and SMS, and statistics.
 
 == Privacy ==
 
@@ -139,7 +173,12 @@ When a client books an appointment, ChairIt stores the name, email address, opti
 * The team agenda shows client details only to logged-in staff members; its pages are never cached.
 * ChairIt works with the WordPress privacy tools (Tools > Export / Erase Personal Data) and suggests a text for your privacy policy.
 * "Remember my details on this device" stores the details only in the client's own browser (localStorage), and only when ticked.
-* Uninstalling the plugin removes all clients and appointments.
+* With ChairIt Pro, the message centre keeps a log of the emails and text messages it sent (email address or partly hidden phone number, and the subject). You choose how long: 30, 90 (default), 180 or 365 days. Erasing a client also removes their lines from the log.
+* Offers and invitations from the message centre only go to clients who gave newsletter permission, and always contain an unsubscribe link that withdraws the permission without logging in.
+* With ChairIt Pro, clients can add their birthday (day and month, no year) when they book, but only when they also give newsletter permission. It is stored in the client record and deleted with it.
+* With ChairIt Pro, a gift card stores the name and email address of the buyer and the recipient, and the personal message. These details are removed once the gift card can no longer be used and the retention period has passed, or earlier with Tools > Erase Personal Data; the code and the balance stay for your bookkeeping.
+* Personal discount codes from the message centre are linked to the client and deleted when the client is erased.
+* Uninstalling the plugin removes all clients, appointments, gift cards, discount codes and the message log.
 
 == External services ==
 
@@ -151,6 +190,34 @@ ChairIt uses Freemius (https://freemius.com) for the optional usage opt-in and f
 
 Freemius terms of service: https://freemius.com/terms/
 Freemius privacy policy: https://freemius.com/privacy/
+
+== Changelog ==
+
+= 1.1.2 =
+* Security: updated the Freemius SDK to 2.13.5.
+
+= 1.1.1 =
+* New (Pro): the agenda and the appointments list show a gift card or discount code used for an appointment, and what is left to pay.
+* Fixed: the Account page of the ChairIt menu no longer shows an arrow in front of it, and now sits at the bottom of the menu.
+
+= 1.1.0 =
+* New (Pro): message centre for all emails and text messages. Choose the moment (when something happens, or hours or days before or after the appointment), the recipient (client or salon) and the channel (email or SMS) for every message, and add your own messages.
+* New (Pro): email editor with simple formatting (bold, italic, lists, links and a heading), placeholders and a preview with sample details.
+* New (Pro): text messages with a counter and a preview that use the sample details, so you see the real length.
+* New (Pro): invitation to book again, for example 60 days after the visit. Only for clients who agreed to offers, with an unsubscribe link, and skipped for clients who already booked again.
+* New (Pro): your own email design (logo, main colour, background colour, font and footer) and a log of everything that was sent, kept as long as you choose.
+* New (Pro): Stripe as a second payment provider next to Mollie, for salons in and outside Europe.
+* New (Pro): gift cards. Sell them online with the Gift card block or at the desk, let clients pay with them when booking online, and manage them on the new Gift cards page.
+* New (Pro): discount codes with your own rules, on the new Discount codes page. Clients can use one discount code and one gift card per appointment.
+* New (Pro): client moments in the message centre: birthday, anniversary of the first visit, "we miss you" and campaigns on a date, each with an optional personal discount code. Clients can add their birthday (day and month) when they book, if the booking form asks for permission to send news and offers.
+* New (Pro): an overview of the payment methods of Mollie and Stripe per country, right where you choose the provider, with your own country highlighted.
+* New: a list of the payment methods per country in the FAQ.
+* New: after ten completed appointments, ChairIt asks once whether you would like to leave a review (only on the ChairIt pages, and you can say "Maybe later" or "Don't ask again").
+* Changed (Pro): the reminder, the thank-you email, your own email texts and the SMS triggers are now part of the message centre. Your settings and texts are taken over automatically.
+* Changed (Pro): the SMS connection moved to Messages > Settings; there is no separate SMS page anymore.
+* Changed: the ChairIt menu follows the order of daily use. Clicking ChairIt opens the agenda, followed by appointments and clients, and the setup pages and settings come last.
+* Changed: the settings are divided over tabs: General, Online booking, No-shows, Online payments and Gift cards. After saving you stay on the same tab.
+* Changed: the Dutch translation now uses the same words as the Dutch WordPress translation team (for example "locatie" and "personeelslid").
 
 == Screenshots ==
 

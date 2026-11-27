@@ -249,6 +249,24 @@ class Chairit_Appointments {
 	}
 
 	/**
+	 * Regels onder de prijs voor de salon (agenda, lijst met afspraken), elk met label en value.
+	 * Pro vult ze: een cadeaubon of kortingscode en wat er nog te betalen is.
+	 *
+	 * @param object $appointment Afspraak.
+	 * @return array[]
+	 */
+	public static function price_lines( $appointment ) {
+		/**
+		 * Regels onder de prijs van een afspraak.
+		 *
+		 * @param array[] $lines       Elk array( 'label' => …, 'value' => … ), standaard leeg.
+		 * @param object  $appointment Afspraak.
+		 */
+		$lines = apply_filters( 'chairit_appointment_price_lines', array(), $appointment );
+		return is_array( $lines ) ? array_values( $lines ) : array();
+	}
+
+	/**
 	 * Duur van een afspraak in minuten.
 	 *
 	 * @param object $appointment Afspraak (start_at, end_at).
@@ -426,5 +444,28 @@ class Chairit_Appointments {
 		return (int) $wpdb->get_var(
 			$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s AND start_at >= %s', $this->table(), 'pending', Chairit_Booking::now()->format( 'Y-m-d H:i:s' ) )
 		);
+	}
+
+	/**
+	 * Aantal bevestigde afspraken die al voorbij zijn.
+	 *
+	 * @return int
+	 */
+	public function completed_count() {
+		global $wpdb;
+		return (int) $wpdb->get_var(
+			$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s AND end_at <= %s', $this->table(), 'confirmed', Chairit_Booking::now()->format( 'Y-m-d H:i:s' ) )
+		);
+	}
+
+	/**
+	 * Moment waarop de eerste afspraak is aangemaakt.
+	 *
+	 * @return string|null Y-m-d H:i:s, of null als er nog geen afspraken zijn.
+	 */
+	public function first_created_at() {
+		global $wpdb;
+		$first = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(created_at) FROM %i', $this->table() ) );
+		return $first ? (string) $first : null;
 	}
 }

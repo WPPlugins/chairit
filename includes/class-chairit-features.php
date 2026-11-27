@@ -37,13 +37,9 @@ class Chairit_Features {
 				'tier'  => 'pro',
 				'label' => __( 'Statistics: revenue, occupancy, busiest times, staff performance and CSV export', 'chairit' ),
 			),
-			'reminders'         => array(
+			'messages'          => array(
 				'tier'  => 'pro',
-				'label' => __( 'Reminder emails with a cancel button', 'chairit' ),
-			),
-			'review_emails'     => array(
-				'tier'  => 'pro',
-				'label' => __( 'Thank-you email after the visit, with an invitation to leave a review', 'chairit' ),
+				'label' => __( 'Message centre: your own emails and text messages at moments you choose, such as a reminder 48 hours before or an invitation 60 days after the visit, with your own email design and a log', 'chairit' ),
 			),
 			'noshow_rule'       => array(
 				'tier'  => 'pro',
@@ -53,17 +49,21 @@ class Chairit_Features {
 				'tier'  => 'pro',
 				'label' => __( 'Export newsletter subscribers (CSV)', 'chairit' ),
 			),
-			'email_templates'   => array(
-				'tier'  => 'pro',
-				'label' => __( 'Your own email texts and logo, with a test email', 'chairit' ),
-			),
 			'sms'               => array(
 				'tier'  => 'pro',
-				'label' => __( 'Text messages (SMS) via Twilio: set your own triggers, such as a reminder 24 hours before', 'chairit' ),
+				'label' => __( 'Text messages (SMS) via Twilio, sent from the message centre', 'chairit' ),
 			),
 			'online_payments'   => array(
 				'tier'  => 'pro',
-				'label' => __( 'Online payments with Mollie when booking, with automatic refunds when clients cancel in time', 'chairit' ),
+				'label' => __( 'Online payments with Mollie or Stripe when booking, with automatic refunds when clients cancel in time', 'chairit' ),
+			),
+			'gift_cards'        => array(
+				'tier'  => 'pro',
+				'label' => __( 'Gift cards: sell them on your website or at the desk, and let clients pay with them when booking online', 'chairit' ),
+			),
+			'discount_codes'    => array(
+				'tier'  => 'pro',
+				'label' => __( 'Discount codes with your own rules, and personal codes in birthday, anniversary, comeback and campaign messages', 'chairit' ),
 			),
 		);
 	}

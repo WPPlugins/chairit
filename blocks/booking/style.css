@@ -1105,6 +1105,73 @@
 	display: block;
 }
 
+/* ==== Verjaardag (Pro) ==== */
+.chairit-booking__birthday {
+	margin: 4px 0 16px;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.chairit-booking__birthday legend {
+	margin: 0 0 6px;
+	padding: 0;
+}
+
+.chairit-booking__birthday-row {
+	display: flex;
+	gap: 8px;
+}
+
+.chairit-booking__birthday-row select {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.chairit-booking__birthday .chairit-booking__help {
+	display: block;
+	margin-top: 4px;
+}
+
+/* ==== Codes: kortingscode en cadeaubon (Pro) ==== */
+.chairit-booking__code {
+	margin: 4px 0 16px;
+}
+
+.chairit-booking__code-row {
+	display: flex;
+	gap: 8px;
+}
+
+.chairit-booking__code-row input {
+	flex: 1 1 auto;
+	min-width: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.chairit-booking__code-row .chairit-booking__button {
+	flex: 0 0 auto;
+}
+
+.chairit-booking__code.is-applied {
+	padding: 12px 14px;
+	border-radius: var(--chairit-radius);
+	background: rgba(22, 163, 74, 0.1);
+}
+
+.chairit-booking__code-line {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+}
+
+.chairit-booking__code.is-applied .chairit-booking__help {
+	display: block;
+	margin: 4px 0 0;
+}
+
 /* ==== Online betalen (Pro) ==== */
 .chairit-booking__pay {
 	display: flex;

@@ -207,6 +207,10 @@ class Chairit_Mailer {
 	 * @param array  $context     by (customer of salon) en notify.
 	 */
 	public function on_created( $appointment, $context = array() ) {
+		// Pro: het berichtencentrum verstuurt deze berichten.
+		if ( ! self::default_emails() ) {
+			return;
+		}
 		// Eerst online betalen: de mails volgen als de betaling binnen is.
 		if ( 'awaiting_payment' === $appointment->status ) {
 			return;
@@ -238,6 +242,10 @@ class Chairit_Mailer {
 	 * @param array  $context     notify = false: de klant geen e-mail sturen (agenda).
 	 */
 	public function on_status_changed( $appointment, $old, $by = 'salon', $context = array() ) {
+		// Pro: het berichtencentrum verstuurt deze berichten.
+		if ( ! self::default_emails() ) {
+			return;
+		}
 		if ( isset( $context['notify'] ) && ! $context['notify'] ) {
 			return;
 		}
@@ -281,6 +289,10 @@ class Chairit_Mailer {
 	 * @param array  $context     notify: de klant mailen.
 	 */
 	public function on_rescheduled( $appointment, $old, $context = array() ) {
+		// Pro: het berichtencentrum verstuurt deze berichten.
+		if ( ! self::default_emails() ) {
+			return;
+		}
 		if ( empty( $context['notify'] ) || 'confirmed' !== $appointment->status ) {
 			return;
 		}
@@ -338,41 +350,80 @@ class Chairit_Mailer {
 		if ( ! $template ) {
 			return false;
 		}
-		$summary = $this->booking->summary( $appointment );
-		$values  = $this->values( $appointment, $summary );
-		$subject = trim( (string) preg_replace( '/\s+/', ' ', strtr( $template['subject'], $values ) ) );
-		$heading = strtr( $template['heading'], $values );
-		$body    = strtr( $template['body'], $values );
+		$mail = $this->compose( $template, $appointment, $to, $key );
+		return $mail ? $this->deliver( $mail ) : false;
+	}
+
+	/**
+	 * Stelt een e-mail samen volgens een sjabloon (ook voor de berichten van Pro).
+	 *
+	 * @param array  $template    to (client/salon), subject, heading, body, ics, details; optioneel button
+	 *                            ([ url, tekst ] of null; ontbreekt = de standaardknop), unsubscribe (URL van een afmeldlink)
+	 *                            en html (true: body is opgemaakte tekst uit de editor, zie format_html()).
+	 * @param object $appointment Afspraak.
+	 * @param string $to          Ander adres ('' = de klant of de salon).
+	 * @param string $key         Sleutel van het sjabloon (voor het filter chairit_email_button).
+	 * @return array|null to, subject, html, ics; null als er geen adres is.
+	 */
+	public function compose( array $template, $appointment, $to = '', $key = '' ) {
+		$template = array_merge(
+			array(
+				'to'      => 'client',
+				'subject' => '',
+				'heading' => '',
+				'body'    => '',
+			),
+			$template
+		);
+		$summary  = $this->booking->summary( $appointment );
+		$values   = $this->values( $appointment, $summary );
+		$subject  = trim( (string) preg_replace( '/\s+/', ' ', strtr( $template['subject'], $values ) ) );
+		$heading  = strtr( $template['heading'], $values );
+		$is_html  = ! empty( $template['html'] );
+		// In opgemaakte tekst worden de waarden ge-escaped ingevuld (een naam is nooit HTML).
+		$body = strtr( $template['body'], $is_html ? array_map( 'esc_html', $values ) : $values );
 
 		if ( 'salon' === $template['to'] ) {
-			$html = $this->layout(
+			$rows = isset( $template['details'] ) && ! $template['details'] ? array() : $this->details( $summary, true, $appointment );
+			$html = self::layout(
 				$heading,
 				$body,
-				$this->details( $summary, true, $appointment ),
+				$rows,
 				array( admin_url( 'admin.php?page=' . Chairit_Admin::APPOINTMENTS_SLUG ), __( 'Open appointments', 'chairit' ) ),
-				''
+				'',
+				'',
+				$is_html
 			);
-			return $this->send( '' !== $to ? $to : Chairit_Settings::notify_email(), $subject, $html, '' );
+			return array(
+				'to'      => '' !== $to ? $to : Chairit_Settings::notify_email(),
+				'subject' => $subject,
+				'html'    => $html,
+				'ics'     => '',
+			);
 		}
 
 		// Afspraak zonder e-mailadres (bijv. telefonisch ingepland): niets te versturen.
 		if ( '' === $to && '' === (string) $appointment->customer_email ) {
-			return false;
+			return null;
 		}
 
-		$button = null;
-		if ( $summary['can_cancel'] ) {
-			$button = array( self::manage_url( $appointment->token ), __( 'View or cancel appointment', 'chairit' ) );
-		}
+		if ( array_key_exists( 'button', $template ) ) {
+			$button = $template['button'];
+		} else {
+			$button = null;
+			if ( $summary['can_cancel'] ) {
+				$button = array( self::manage_url( $appointment->token ), __( 'View or cancel appointment', 'chairit' ) );
+			}
 
-		/**
-		 * Knop onder een e-mail aan de klant (Pro: "Schrijf een review").
-		 *
-		 * @param array|null $button      [ url, tekst ], of null (geen knop).
-		 * @param string     $key         Sleutel van het sjabloon.
-		 * @param object     $appointment Afspraak.
-		 */
-		$button = apply_filters( 'chairit_email_button', $button, $key, $appointment );
+			/**
+			 * Knop onder een e-mail aan de klant.
+			 *
+			 * @param array|null $button      [ url, tekst ], of null (geen knop).
+			 * @param string     $key         Sleutel van het sjabloon.
+			 * @param object     $appointment Afspraak.
+			 */
+			$button = apply_filters( 'chairit_email_button', $button, $key, $appointment );
+		}
 		$footer = '';
 		if ( '' !== $summary['phone'] ) {
 			/* translators: %s: phone number of the location. */
@@ -380,9 +431,141 @@ class Chairit_Mailer {
 		}
 
 		$rows = isset( $template['details'] ) && ! $template['details'] ? array() : $this->details( $summary, false, $appointment );
-		$html = $this->layout( $heading, $body, $rows, is_array( $button ) ? $button : null, $footer );
-		$ics  = ! empty( $template['ics'] ) ? $this->ics( $appointment, $summary ) : '';
-		return $this->send( '' !== $to ? $to : $appointment->customer_email, $subject, $html, $ics );
+		$html = self::layout( $heading, $body, $rows, is_array( $button ) ? $button : null, $footer, isset( $template['unsubscribe'] ) ? (string) $template['unsubscribe'] : '', $is_html );
+		return array(
+			'to'      => '' !== $to ? $to : $appointment->customer_email,
+			'subject' => $subject,
+			'html'    => $html,
+			'ics'     => ! empty( $template['ics'] ) ? $this->ics( $appointment, $summary ) : '',
+		);
+	}
+
+	/**
+	 * Verstuurt een samengestelde e-mail (zie compose()).
+	 *
+	 * @param array $mail to, subject, html, ics.
+	 * @return bool
+	 */
+	public function deliver( array $mail ) {
+		return $this->send( $mail['to'], $mail['subject'], $mail['html'], $mail['ics'] );
+	}
+
+	/**
+	 * Mogen de vaste e-mails bij nieuwe, gewijzigde en geannuleerde afspraken uit? Pro schakelt ze uit als het
+	 * berichtencentrum die berichten verstuurt.
+	 *
+	 * @return bool
+	 */
+	public static function default_emails() {
+		/**
+		 * Verstuurt ChairIt de vaste e-mails bij gebeurtenissen (false: een ander onderdeel doet het).
+		 *
+		 * @param bool $enabled Standaard true.
+		 */
+		return (bool) apply_filters( 'chairit_default_emails', true );
+	}
+
+	/**
+	 * Toegestane opmaak in de tekst van een e-mail (de beperkte werkbalk van de editor): alinea's, een tussenkop,
+	 * vet, cursief, lijsten en links. Alles wat e-mailprogramma's slecht tonen (afbeeldingen, tabellen, kleuren) valt weg.
+	 *
+	 * @return array Toegestane tags en attributen voor wp_kses().
+	 */
+	public static function allowed_html() {
+		return array(
+			'p'      => array(),
+			'br'     => array(),
+			'h3'     => array(),
+			'strong' => array(),
+			'b'      => array(),
+			'em'     => array(),
+			'i'      => array(),
+			'ul'     => array(),
+			'ol'     => array(),
+			'li'     => array(),
+			'a'      => array( 'href' => true ),
+		);
+	}
+
+	/**
+	 * Inline-stijlen per tag: e-mailprogramma's negeren stylesheets.
+	 */
+	const STYLES = array(
+		'p'  => 'margin:0 0 12px;font-size:15px;line-height:1.6;color:#374151',
+		'h3' => 'margin:20px 0 8px;font-size:17px;line-height:1.4;color:#111827',
+		'ul' => 'margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.6;color:#374151',
+		'ol' => 'margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.6;color:#374151',
+		'li' => 'margin:0 0 4px',
+	);
+
+	/**
+	 * Gewone tekst (één alinea per regel) als opgemaakte tekst.
+	 *
+	 * @param string $text Tekst.
+	 * @return string HTML.
+	 */
+	public static function text_to_html( $text ) {
+		$html = '';
+		foreach ( explode( "\n", str_replace( "\r\n", "\n", (string) $text ) ) as $line ) {
+			if ( '' !== trim( $line ) ) {
+				$html .= '<p>' . esc_html( trim( $line ) ) . '</p>';
+			}
+		}
+		return $html;
+	}
+
+	/**
+	 * Is dit opgemaakte tekst (met HTML-tags) of gewone tekst?
+	 *
+	 * @param string $text Tekst.
+	 * @return bool
+	 */
+	public static function is_html( $text ) {
+		return (bool) preg_match( '/<(p|br|h3|strong|b|em|i|ul|ol|li|a)[\s>\/]/i', (string) $text );
+	}
+
+	/**
+	 * Opgemaakte tekst klaar voor een e-mail: alleen de toegestane tags, lege alinea's weg (bijv. een plaatshouder
+	 * zonder waarde) en inline-stijlen, met links in de hoofdkleur.
+	 *
+	 * @param string $html   Opgemaakte tekst.
+	 * @param string $accent Hoofdkleur.
+	 * @return string
+	 */
+	public static function format_html( $html, $accent ) {
+		$html = wp_kses( (string) $html, self::allowed_html() );
+		$html = (string) preg_replace( '#<(p|h3|li)>(\s|&nbsp;|<br\s*/?>)*</\1>#i', '', $html );
+		foreach ( self::STYLES as $tag => $style ) {
+			$html = (string) preg_replace( '#<' . $tag . '>#i', '<' . $tag . ' style="' . $style . '">', $html );
+		}
+		return (string) preg_replace( '#<a href=#i', '<a style="color:' . esc_attr( $accent ) . ';text-decoration:underline" href=', $html );
+	}
+
+	/**
+	 * Opmaak van de e-mails: hoofdkleur (kop-lijn en knop), achtergrond, lettertype en een voettekst.
+	 *
+	 * @return array accent, background, font (sans of serif), footer.
+	 */
+	public static function design() {
+		$default = array(
+			'accent'     => '#111827',
+			'background' => '#f3f4f6',
+			'font'       => 'sans',
+			'footer'     => '',
+		);
+
+		/**
+		 * Opmaak van de e-mails (Pro: de huisstijl van de salon).
+		 *
+		 * @param array $design accent, background, font, footer.
+		 */
+		$design = (array) apply_filters( 'chairit_email_design', $default );
+		foreach ( array( 'accent', 'background' ) as $color ) {
+			$design[ $color ] = isset( $design[ $color ] ) && sanitize_hex_color( $design[ $color ] ) ? $design[ $color ] : $default[ $color ];
+		}
+		$design['font']   = isset( $design['font'] ) && 'serif' === $design['font'] ? 'serif' : 'sans';
+		$design['footer'] = isset( $design['footer'] ) ? (string) $design['footer'] : '';
+		return $design;
 	}
 
 	/**
@@ -471,18 +654,40 @@ class Chairit_Mailer {
 	 * @param string     $heading Kop.
 	 * @param string     $intro   Inleiding (nieuwe regels worden alinea's).
 	 * @param array      $rows    Gegevens.
-	 * @param array|null $button  [ url, tekst ].
-	 * @param string     $footer  Voettekst.
+	 * @param array|null $button      [ url, tekst ].
+	 * @param string     $footer      Voettekst.
+	 * @param string     $unsubscribe URL van een afmeldlink ('' = geen).
+	 * @param bool       $is_html     $intro is opgemaakte tekst (alinea's, vet, lijsten, links) in plaats van gewone regels.
 	 * @return string
 	 */
-	private function layout( $heading, $intro, array $rows, $button, $footer ) {
+	public static function layout( $heading, $intro, array $rows, $button, $footer, $unsubscribe = '', $is_html = false ) {
+		$design = self::design();
+		$font   = 'serif' === $design['font'] ? 'Georgia,Cambria,\'Times New Roman\',serif' : '-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+
 		$paragraphs = '';
-		foreach ( explode( "\n", $intro ) as $line ) {
-			// Lege regels overslaan (bijv. een plaatshouder zonder waarde).
-			if ( '' === trim( $line ) ) {
-				continue;
+		if ( $is_html ) {
+			$paragraphs = self::format_html( $intro, $design['accent'] );
+		} else {
+			foreach ( explode( "\n", $intro ) as $line ) {
+				// Lege regels overslaan (bijv. een plaatshouder zonder waarde).
+				if ( '' === trim( $line ) ) {
+					continue;
+				}
+				$paragraphs .= '<p style="' . self::STYLES['p'] . '">' . esc_html( $line ) . '</p>';
 			}
-			$paragraphs .= '<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#374151">' . esc_html( $line ) . '</p>';
+		}
+
+		// Onderaan: telefoonnummer, de voettekst van de salon en eventueel de afmeldlink.
+		$bottom = '';
+		foreach ( array_filter( array( $footer, $design['footer'] ) ) as $text ) {
+			$bottom .= '<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#6b7280">' . nl2br( esc_html( $text ) ) . '</p>';
+		}
+		if ( '' !== $unsubscribe ) {
+			$bottom .= sprintf(
+				'<p style="margin:12px 0 0;font-size:12px;color:#9ca3af"><a href="%1$s" style="color:#9ca3af">%2$s</a></p>',
+				esc_url( $unsubscribe ),
+				esc_html__( 'Unsubscribe from offers and invitations', 'chairit' )
+			);
 		}
 
 		// Bovenaan het logo, of anders de naam van de salon.
@@ -503,20 +708,24 @@ class Chairit_Mailer {
 		$cta = '';
 		if ( $button ) {
 			$cta = sprintf(
-				'<p style="margin:24px 0 0"><a href="%1$s" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#111827;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">%2$s</a></p>',
+				'<p style="margin:24px 0 0"><a href="%1$s" style="display:inline-block;padding:12px 20px;border-radius:8px;background:%3$s;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">%2$s</a></p>',
 				esc_url( $button[0] ),
-				esc_html( $button[1] )
+				esc_html( $button[1] ),
+				esc_attr( $design['accent'] )
 			);
 		}
 
 		return sprintf(
-			'<!doctype html><html><body style="margin:0;padding:24px;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;padding:32px"><tr><td>%1$s<h1 style="margin:0 0 16px;font-size:22px;color:#111827">%2$s</h1>%3$s<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin-top:16px">%4$s</table>%5$s%6$s</td></tr></table></td></tr></table></body></html>',
+			'<!doctype html><html><body style="margin:0;padding:24px;background:%7$s;font-family:%8$s"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td align="center"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;border-top:4px solid %9$s;padding:32px"><tr><td>%1$s<h1 style="margin:0 0 16px;font-size:22px;color:#111827">%2$s</h1>%3$s<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin-top:16px">%4$s</table>%5$s%6$s</td></tr></table></td></tr></table></body></html>',
 			$top,
 			esc_html( $heading ),
 			$paragraphs,
 			$table,
 			$cta,
-			'' === $footer ? '' : '<p style="margin:24px 0 0;font-size:13px;color:#6b7280">' . esc_html( $footer ) . '</p>'
+			'' === $bottom ? '' : '<div style="margin-top:24px">' . $bottom . '</div>',
+			esc_attr( $design['background'] ),
+			esc_attr( $font ),
+			esc_attr( $design['accent'] )
 		);
 	}
 

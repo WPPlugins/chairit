@@ -138,6 +138,12 @@ class Chairit_Privacy {
 				),
 			),
 		);
+		if ( ! empty( $client->birthday ) ) {
+			$items[ count( $items ) - 1 ]['data'][] = array(
+				'name'  => __( 'Birthday', 'chairit' ),
+				'value' => wp_date( 'j F', ( new DateTimeImmutable( '2024-' . $client->birthday . ' 12:00', wp_timezone() ) )->getTimestamp() ),
+			);
+		}
 
 		$labels = Chairit_Appointments::status_labels();
 		foreach ( $this->clients->appointments( $client->id ) as $appointment ) {

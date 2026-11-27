@@ -1038,6 +1038,32 @@
 	text-transform: uppercase;
 }
 
+/* Cadeaubon, kortingscode en wat er nog te betalen is (Pro). */
+.chairit-agenda__price-lines {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 2px 12px;
+	margin: 8px 0 0 !important;
+	padding-top: 8px;
+	border-top: 1px solid var(--chairit-gray-200);
+	font-size: 13px;
+}
+
+.chairit-agenda__price-lines dt {
+	color: var(--chairit-gray-700);
+}
+
+.chairit-agenda__price-lines dd {
+	margin: 0;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.chairit-agenda__price-lines dt:last-of-type,
+.chairit-agenda__price-lines dd:last-of-type {
+	font-weight: 600;
+}
+
 .chairit-agenda__contact {
 	display: flex;
 	flex-wrap: wrap;
